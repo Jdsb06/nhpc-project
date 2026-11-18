@@ -1,0 +1,12 @@
+#!/bin/bash
+#PBS -N lci_smoke
+#PBS -q workq
+#PBS -l select=1:ncpus=20:mpiprocs=20:mem=16gb:host=compute01+1:ncpus=20:mpiprocs=20:mem=16gb:host=compute05
+#PBS -l place=scatter:excl
+#PBS -l walltime=00:15:00
+#PBS -S /bin/bash
+#PBS -o /home/student4/IMT2024022/lci-reproduction/logs/smoke.pbs.out
+#PBS -e /home/student4/IMT2024022/lci-reproduction/logs/smoke.pbs.err
+#PBS -m n
+export NHPC_SUITE=smoke
+exec bash /home/student4/IMT2024022/lci-reproduction/jobs/benchmarks.pbs

@@ -1,0 +1,27 @@
+src/lcw/examples/pingpong_mt.cpp: OK
+COMPILATION_LOG_LOCAL=/tmp/IMT2024022/lci-build-30845.master.local/make-30873.master.local-lcw--j.log
+[ 84%] Built target lcw
+Scanning dependencies of target pingpong_mt
+[ 92%] Building CXX object examples/CMakeFiles/pingpong_mt.dir/pingpong_mt.cpp.o
+[100%] Linking CXX executable lcw_pingpong_mt
+[100%] Built target pingpong_mt
+-- Install configuration: "Release"
+-- Installing: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lcw/lib64/liblcw.so
+-- Set runtime path of "/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lcw/lib64/liblcw.so" to ""
+-- Up-to-date: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lcw/include
+-- Up-to-date: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lcw/include/lcw.hpp
+-- Up-to-date: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lcw/include
+-- Up-to-date: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lcw/include/CMakeFiles
+-- Up-to-date: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lcw/include/lcw_config.hpp
+-- Up-to-date: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lcw/lib64/pkgconfig/liblcw.pc
+-- Up-to-date: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lcw/lib64/cmake/LCW/LCWTargets.cmake
+-- Up-to-date: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lcw/lib64/cmake/LCW/LCWTargets-release.cmake
+-- Up-to-date: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lcw/lib64/cmake/LCWConfig.cmake
+-- Up-to-date: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lcw/lib64/cmake/LCWConfigVersion.cmake
+-- Up-to-date: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lcw/bin/lcw_hello_world
+-- Installing: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lcw/bin/lcw_pingpong_mt
+-- Set runtime path of "/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lcw/bin/lcw_pingpong_mt" to ""
+-- Installing: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lcw/bin/lcw_mpi_hello_world
+-- Set runtime path of "/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lcw/bin/lcw_mpi_hello_world" to ""
+LINKAGE_AND_HASHES_OK
+LCW_REBUILD_SUCCESS

@@ -1,0 +1,21 @@
+make[2]: Entering directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/src/pm/hydra'
+Making install in .
+make[3]: Entering directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/src/pm/hydra'
+make[4]: Entering directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/src/pm/hydra'
+ mkdir -p '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/mpi/bin'
+  /bin/sh ./libtool   --mode=install /usr/bin/install -c mpiexec.hydra hydra_pmi_proxy hydra_nameserver hydra_persist '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/mpi/bin'
+libtool: install: /usr/bin/install -c mpiexec.hydra /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/mpi/bin/mpiexec.hydra
+libtool: install: /usr/bin/install -c hydra_pmi_proxy /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/mpi/bin/hydra_pmi_proxy
+libtool: install: /usr/bin/install -c hydra_nameserver /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/mpi/bin/hydra_nameserver
+libtool: install: /usr/bin/install -c hydra_persist /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/mpi/bin/hydra_persist
+/usr/bin/make  install-exec-hook
+make[5]: Entering directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/src/pm/hydra'
+if [ -x /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/mpi/bin/mpiexec.hydra ] ; then \
+    cd /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/mpi/bin && ln -f -s mpiexec.hydra mpiexec ; \
+    cd /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/mpi/bin && ln -f -s mpiexec.hydra mpirun ; \
+fi
+make[5]: Leaving directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/src/pm/hydra'
+make[4]: Nothing to be done for `install-data-am'.
+make[4]: Leaving directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/src/pm/hydra'
+make[3]: Leaving directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/src/pm/hydra'
+make[2]: Leaving directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/src/pm/hydra'

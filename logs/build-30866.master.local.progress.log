@@ -1,0 +1,132 @@
+2026-11-18T02:44:24+0530
+compute00.local
+g++ (GCC) 9.3.1 20200408 (Red Hat 9.3.1-2)
+Copyright (C) 2019 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+TOOLCHAIN_OK
+cmake version 3.19.4
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+<stdin>: In function 'int main()':
+<stdin>:2:31: error: 'ibv_td_init_attr' was not declared in this scope; did you mean 'ibv_qp_init_attr'?
+fatal: Not a git repository: ../.git/modules/lci
+-- Could NOT find PMI (missing: PMI_LIBRARY PMI_INCLUDE_DIR) 
+-- Could NOT find PMI2 (missing: PMI2_LIBRARY PMI2_INCLUDE_DIR) 
+-- Could NOT find PMIx (missing: PMIX_LIBRARY PMIX_INCLUDE_DIR) 
+-- Looking for network backends 
+-- Looking for ibv backend
+-- Found IBV backend
+-- Could NOT find PAPI (missing: PAPI_LIBRARY PAPI_INCLUDE_DIR) 
+-- Could NOT find Python3 (missing: Python3_EXECUTABLE Interpreter) (Required is at least version "3.8")
+    Reason given by package: 
+        Interpreter: Wrong major version for the interpreter "/usr/bin/python"
+
+CMake Warning at src/binding/CMakeLists.txt:7 (message):
+  Python executable not found
+
+
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/IMT2024022/lci-build-30845.master.local/build/lci
+COMPILATION_LOG_LOCAL=/tmp/IMT2024022/lci-build-30845.master.local/make-30866.master.local-lci--j.log
+[ 81%] Building CXX object CMakeFiles/LCI.dir/src/collective/collective.cpp.o
+[ 83%] Building CXX object CMakeFiles/LCI.dir/src/collective/alltoall.cpp.o
+[ 85%] Building CXX object CMakeFiles/LCI.dir/src/collective/barrier.cpp.o
+[ 87%] Building CXX object CMakeFiles/LCI.dir/src/collective/broadcast.cpp.o
+[ 88%] Building CXX object CMakeFiles/LCI.dir/src/collective/gather.cpp.o
+[ 90%] Building CXX object CMakeFiles/LCI.dir/src/collective/reduce_scatter.cpp.o
+[ 92%] Building CXX object CMakeFiles/LCI.dir/src/collective/allreduce.cpp.o
+[ 94%] Building CXX object CMakeFiles/LCI.dir/src/collective/reduce.cpp.o
+[ 96%] Building CXX object CMakeFiles/LCI.dir/src/network/ibv/backend_ibv.cpp.o
+[ 98%] Building CXX object CMakeFiles/LCI.dir/src/network/ibv/backend_ibv_detail.cpp.o
+[100%] Linking CXX shared library liblci.so
+[100%] Built target LCI
+-- Install configuration: "Release"
+-- Up-to-date: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/lib64/liblct.so
+-- Up-to-date: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/include
+-- Up-to-date: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/include/lct.h
+-- Up-to-date: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/include
+-- Up-to-date: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/include/CMakeFiles
+-- Up-to-date: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/include/lct_config.h
+-- Installing: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/lib64/liblci.so
+-- Set runtime path of "/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/lib64/liblci.so" to ""
+-- Up-to-date: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/include
+-- Up-to-date: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/include/lci.hpp
+-- Up-to-date: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/include
+-- Up-to-date: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/include/CMakeFiles
+-- Installing: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/include/lci_config.hpp
+-- Up-to-date: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/include
+-- Installing: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/include/lci_binding_pre.hpp
+-- Installing: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/include/lci_binding_post.hpp
+-- Up-to-date: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/lib64/pkgconfig/liblci.pc
+-- Up-to-date: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/lib64/cmake/LCI
+-- Up-to-date: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/lib64/cmake/LCI/FindPMI2.cmake
+-- Up-to-date: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/lib64/cmake/LCI/FindPAPI.cmake
+-- Up-to-date: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/lib64/cmake/LCI/CudaHelpers.cmake
+-- Up-to-date: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/lib64/cmake/LCI/FindPMI.cmake
+-- Up-to-date: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/lib64/cmake/LCI/CheckStructMember.cmake
+-- Up-to-date: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/lib64/cmake/LCI/TargetSourcesRelative.cmake
+-- Up-to-date: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/lib64/cmake/LCI/FindOFI.cmake
+-- Up-to-date: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/lib64/cmake/LCI/FindTCMalloc.cmake
+-- Up-to-date: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/lib64/cmake/LCI/FindPMIx.cmake
+-- Up-to-date: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/lib64/cmake/LCI/AddLCI.cmake
+-- Up-to-date: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/lib64/cmake/LCI/FindPSM2.cmake
+-- Up-to-date: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/lib64/cmake/LCI/FindIBV.cmake
+-- Up-to-date: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/lib64/cmake/LCI/FindArgobots.cmake
+-- Up-to-date: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/bin/lcrun
+-- Up-to-date: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/lib64/cmake/LCI/LCITargets.cmake
+-- Installing: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/lib64/cmake/LCI/LCITargets-release.cmake
+-- Up-to-date: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/lib64/cmake/LCIConfig.cmake
+-- Up-to-date: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/lib64/cmake/LCIConfigVersion.cmake
+CMake Warning at src/CMakeLists.txt:37 (message):
+  LCI is not found.  The LCI backend if not enabled.
+
+
+-- Found MPI_CXX: /home/student4/IMT2024022/lci-reproduction/install/mpi/lib/libmpi.so (found version "4.1") 
+-- Found MPI: TRUE (found version "4.1")  
+-- Looking for C++ include pthread.h
+-- Looking for C++ include pthread.h - found
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Failed
+-- Looking for pthread_create in pthreads
+-- Looking for pthread_create in pthreads - not found
+-- Looking for pthread_create in pthread
+-- Looking for pthread_create in pthread - found
+-- Found Threads: TRUE  
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/IMT2024022/lci-build-30845.master.local/build/lcw
+COMPILATION_LOG_LOCAL=/tmp/IMT2024022/lci-build-30845.master.local/make-30866.master.local-lcw--j.log
+[ 70%] Building CXX object src/CMakeFiles/lcw.dir/backend/mpi/comp_manager/manager_cont.cpp.o
+[ 70%] Building CXX object src/CMakeFiles/lcw.dir/backend/mpi/comp_manager/manager_req.cpp.o
+[ 76%] Linking CXX shared library liblcw.so
+[ 76%] Built target lcw
+Scanning dependencies of target hello_world
+[ 82%] Building CXX object examples/CMakeFiles/hello_world.dir/hello_world.cpp.o
+[ 88%] Linking CXX executable lcw_hello_world
+Scanning dependencies of target pingpong_mt
+[ 94%] Building CXX object examples/CMakeFiles/pingpong_mt.dir/pingpong_mt.cpp.o
+[ 94%] Built target hello_world
+[100%] Linking CXX executable lcw_pingpong_mt
+[100%] Built target pingpong_mt
+-- Install configuration: "Release"
+-- Installing: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lcw/lib64/liblcw.so
+-- Set runtime path of "/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lcw/lib64/liblcw.so" to ""
+-- Installing: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lcw/include
+-- Installing: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lcw/include/lcw.hpp
+-- Up-to-date: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lcw/include
+-- Installing: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lcw/include/CMakeFiles
+-- Installing: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lcw/include/lcw_config.hpp
+-- Installing: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lcw/lib64/pkgconfig/liblcw.pc
+-- Installing: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lcw/lib64/cmake/LCW/LCWTargets.cmake
+-- Installing: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lcw/lib64/cmake/LCW/LCWTargets-release.cmake
+-- Installing: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lcw/lib64/cmake/LCWConfig.cmake
+-- Installing: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lcw/lib64/cmake/LCWConfigVersion.cmake
+-- Installing: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lcw/bin/lcw_hello_world
+-- Set runtime path of "/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lcw/bin/lcw_hello_world" to ""
+-- Installing: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lcw/bin/lcw_pingpong_mt
+-- Set runtime path of "/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lcw/bin/lcw_pingpong_mt" to ""
+-- Installing: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lcw/bin/lcw_mpi_hello_world
+-- Set runtime path of "/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lcw/bin/lcw_mpi_hello_world" to ""

@@ -1,0 +1,32 @@
+{
+  "job_id": "30875.master.local",
+  "completion": {
+    "failures": 0,
+    "job_id": "30875.master.local",
+    "configurations": 78
+  },
+  "launches": 624,
+  "phases": {
+    "validation": 78,
+    "warmup": 78,
+    "measurement": 468
+  },
+  "configurations_by_figure": {
+    "3": 14,
+    "4": 28,
+    "5": 36
+  },
+  "successful_measurements": 468,
+  "complete_points": 78,
+  "repetitions_per_point": 6,
+  "placement": "compute01/compute05; distinct physical CPUs 0..19; socket 0 for bandwidth",
+  "mpi_thread_multiple_and_vci_probes": {
+    "1": "passed",
+    "4": "passed",
+    "20": "passed"
+  },
+  "launches_with_preserved_ucx_warnings": 312,
+  "manifest_sha256": "c1d87d21b400932b61c6e1ebf7894de0a1c354975b334250c049ab8852cbb710",
+  "statistics_sha256": "d5e6afb1551a9c756164e974757d40164c955c907d2e6879a1dcf2e8ddcd77ac",
+  "status": "PASS"
+}

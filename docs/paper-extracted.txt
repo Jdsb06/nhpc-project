@@ -1,0 +1,1180 @@
+         LCI: a Lightweight Communication Interface for Efficient
+               Asynchronous Multithreaded Communication
+                                    Jiakun Yan                                                                     Marc Snir
+             Siebel School of Computing and Data Science                                       Siebel School of Computing and Data Science
+               University of Illinois Urbana-Champaign                                           University of Illinois Urbana-Champaign
+                            Urbana, IL, USA                                                                   Urbana, IL, USA
+                        jiakuny3@illinois.edu                                                                snir@illinois.edu
+
+Abstract                                                                                  scheduling are becoming more popular [5, 8, 12, 31]. These trends
+The evolution of architectures, programming models, and algo-                             are leading to a shift of application communication characteris-
+rithms is driving communication towards greater asynchrony and                            tics: Multiple threads can logically initiate communications si-
+concurrency, usually in multithreaded environments. We present                            multaneously; more asynchronous point-to-point communications
+LCI, a communication library designed for efficient asynchronous                          are being used, as opposed to collective communication of bulk-
+multithreaded communication. LCI provides a concise interface                             synchronous styles; and there can be more simultaneously pending
+that supports common point-to-point primitives and diverse com-                           fine-grained communications and more opportunities for compu-
+pletion mechanisms, along with flexible controls for incrementally                        tation-communication overlap.
+fine-tuning communication resources and runtime behavior. It fea-                            These characteristics fall out of the original focus of MPI, the de
+tures a threading-efficient runtime built on atomic data structures,                      facto standard HPC communication library designed over 30 years
+fine-grained non-blocking locks, and low-level network insights.                          ago. Since then, new communication libraries and MPI features
+We evaluate LCI on both Infiniband and Slingshot-11 clusters with                         have been introduced to enhance support for asynchrony. Multiple
+microbenchmarks and two application-level benchmarks. Exper-                              research efforts, mainly by the MPI community, have also attempted
+imental results show that LCI significantly outperforms existing                          to address the challenges of multithreaded communication. How-
+communication libraries in various multithreaded scenarios, achiev-                       ever, they still fall short of the needs of applications due to limited
+ing performance that exceeds the traditional multi-process execu-                         flexibility and constrained design space.
+tion mode and unlocking new possibilities for emerging program-
+                                                                                          • Limited Flexibility: Each communication library only offers a
+ming models and applications. LCI is open-source and available at
+                                                                                            limited selection of communication mechanisms. However, mod-
+https://github.com/uiuc-hpc/lci.
+                                                                                            ern programming systems and/or applications can need com-
+CCS Concepts                                                                                binations of many communication mechanisms. Clients often
+                                                                                            must implement their communication mechanisms on top of the
+• Networks → Programming interfaces; • Computing method-                                    existing library interface. This requires a significant effort and is
+ologies → Parallel programming languages.                                                   not optimal when the library does not expose low-level network
+                                                                                            functionality.
+Keywords                                                                                  • Constrained Design Space: Most communication libraries were
+Communication Library, Multithreaded Message Passing, MPI, LCI,                             not designed with multithreaded performance in mind from the
+GASNet-EX                                                                                   beginning. Existing efforts to improve multithreaded communi-
+ACM Reference Format:                                                                       cation support (mainly for MPI) are hence handicapped by legacy
+Jiakun Yan and Marc Snir. 2025. LCI: a Lightweight Communication In-                        code base and backward compatibility concerns, resulting in a
+terface for Efficient Asynchronous Multithreaded Communication. In The                      solution that is not optimal in terms of both performance and
+International Conference for High Performance Computing, Networking, Stor-                  programmability.
+age and Analysis (SC ’25), November 16–21, 2025, St Louis, MO, USA. ACM,
+New York, NY, USA, 17 pages. https://doi.org/10.1145/3712285.3759881                      Suboptimal communication support, in turn, complicates the inno-
+                                                                                          vation of new programming models, forcing developers to adopt
+1    Introduction                                                                         workarounds such as funneling communication through a single
+High-performance computing (HPC) architectures have become                                thread [52], hacking into inner communication layers [14], or using
+increasingly heterogeneous with extensive on-node parallelism [28,                        proxy processes for communication progressing [62].
+34], while applications employ complex algorithms with sparsity or                           To address these issues, we present the Lightweight Commu-
+adaptivity [1, 27, 36]. In addition, new asynchronous, task-oriented                      nication Interface (LCI), a communication library designed from
+programming models with runtime resource management and                                   scratch with asynchronous multithreaded communication in mind.
+                                                                                          It provides a unified interface that supports flexible combinations
+                                                                                          of all common point-to-point communication primitives, includ-
+This work is licensed under a Creative Commons Attribution 4.0 International License.     ing send-receive, active messages, and RMA put/get (with/with-
+SC ’25, St Louis, MO, USA                                                                 out notification), and various built-in mechanisms to synchronize
+© 2025 Copyright held by the owner/author(s).
+ACM ISBN 979-8-4007-1466-5/25/11                                                          with pending communications, including counters, synchronizers,
+https://doi.org/10.1145/3712285.3759881                                                   completion queues, function handlers, and completion graphs. In
+
+
+
+
+                                                                                   1043
+SC ’25, November 16–21, 2025, St Louis, MO, USA                                                                            Jiakun Yan and Marc Snir
+
+
+addition, the interface offers both a simple starting point for pro-          UCX [45] and Libfabric [42] provide portable low-level abstrac-
+gramming and a wide range of options to incrementally fine-tune            tions across multiple interconnects. They offer more flexible inter-
+the communication resources and runtime behaviors, minimizing              faces, but at a much lower level. They also require manual bootstrap-
+interference between communication and computation. Finally, it is         ping. Their primary usage is to support communication libraries
+backed by a lightweight and efficient runtime optimized for thread-        rather than high-level programming systems or applications.
+ing efficiency and massive parallelism. The runtime is built with a           While these libraries have made significant progress in support-
+deep understanding of low-level network activities and employs             ing asynchronous communication, they often provide a limited
+optimizations such as atomic-based data structures, thread-local           selection of features that cannot fully fulfill the communication
+storage, and fine-grained nonblocking locks.                               needs of complicated runtime systems or applications. LCI improves
+   We evaluate LCI with microbenchmarks, a k-mer counting mini-            upon these libraries by providing a more comprehensive and flex-
+app, and an astrophysics AMT-based application on Infiniband               ible interface that allows for a broader range of communication
+and Slingshot-11 clusters. The results show that LCI outperforms           patterns and optimizations. It also has an additional performance
+existing communication libraries, including standard MPI, MPICH            focus on multithreaded communication.
+with the VCI extension, and GASNet-EX, by a large margin in                   Earlier work on LCI includes its integration into PaRSEC [37],
+multithreaded performance while maintaining comparable single-             resulting in a significant improvement in the performance of the
+threaded performance.                                                      HiCMA sparse Cholesky solver, and its integration into HPX re-
+   The rest of the paper is organized as follows: Section 2 discusses      leases [53, 54]. [50] used such a release to implement a 2D FFT
+related works. Section 3 provides an overview of LCI. Section 4            mini-app with HPX that outperforms the MPI counterpart and
+introduces LCI’s communication interface and shows how it can              the reference FFTW implementation by 5x. [55] presents an initial
+seamlessly support dynamic runtime systems. Section 5 presents the         overview and some considerations of the LCI interface in a work-
+key designs in the LCI runtime. Section 6 analyzes the evaluation          shop paper. This paper is the first full publication dedicated to LCI’s
+results. Section 7 concludes the paper and discusses future work.          interface and runtime design.
+
+
+                                                                           2.2    Multithreaded Communication
+2 Related Work                                                             All major communication libraries can be configured to be thread-
+                                                                           safe (e.g., MPI_THREAD_MULTIPLE), but the resulting performance
+2.1 Asynchronous Communication                                             is often suboptimal. The work on MPI and GASNet started when
+MPI-1 [46] was designed around coordinated communication para-             processors had a single core, so multithreading was not a con-
+digms, including two-sided send-receive and collective operations.         cern. Some aspects of the interface design proved problematic
+It was developed at a time when most HPC applications followed the         when multithreading was retrofitted. Furthermore, as early appli-
+Bulk-Synchronous Parallel (BSP) programming model, which alter-            cations were single-threaded, MPI implementers focused on single-
+nates computation and communication phases, effectively synchro-           threaded performance. Consequently, users kept communication
+nizing all cores in the system. The BSP model becomes increasingly         single-threaded (one process per core or one communication thread
+problematic as core counts increase, their compute speeds vary,            per process model), reinforcing the emphasis on single-threaded
+and applications become more irregular. In contrast, asynchronous          performance.
+models allow threads to issue communication in an uncoordinated               Most of the existing work related to multithreaded communica-
+manner.                                                                    tion optimization is based on MPI, primarily for MPICH. Assuming
+   Since then, new MPI features have been proposed to improve              that serialized access to some shared resources is unavoidable, a
+support for asynchronous communication. RMA operations have                line of work [3, 4, 7, 20, 43] studies various ways to reduce the lock
+been included in MPI since MPI-2, though its "window" abstraction          contention inside MPI, including minimizing the scope of critical
+still operates in a partially collective style. The MPI continuation       sections and smart lock management strategies that use priorities.
+proposal [44] recently introduced a way for clients to attach call-        Recent research has explored ways to remove the need for seri-
+backs to pending MPI operations, aiming for more efficient polling         alization by replicating low-level network resources. Some of it
+in the case of heavy communication overlapping.                            [43, 59, 60] conforms to the MPI specification by associating dis-
+   Other communication libraries have also been proposed. GAS-             tinct network resources with distinct communicators and/or tags.
+Net [11] and the later GASNet-EX [10] focus on one-sided active            Other research, including the endpoint proposal [18, 19, 48, 57]
+messages and RMA primitives. They are intended to be used by               and the later MPICH stream proposal [61], directly add new con-
+runtime developers or as a compilation target, so their interfaces are     structs to the MPI standard, giving users direct control over net-
+more complicated than MPI. At a higher level, PGAS libraries and           work resource mappings. Similar ideas have also been adopted
+languages, such as UPC [21], UPC++ [6], and OpenSHMEM[15],                 in OpenSHMEM [35] and GASNet-EX [29] to improve the multi-
+rely on RMA operations to implement a global address abstrac-              threaded performance of RMA operations (but not for GASNet-EX’s
+tion. Recently, new communication libraries have been proposed.            active message due to its progress semantics). Their approaches
+YGM [49] features a batch-processing active messages interface             are relatively more direct than those proposed for MPI, as RMA
+and utilizes aggregation for better throughput. UNR [22] empha-            operations generally do not need to bother with the progress guar-
+sizes notifiable RMA operations, optimizing them for multi-NIC             antee and matching semantics. [24, 25] use message aggregation
+aggregation and ease of use.                                               across threads to alleviate the multithreaded performance penalty.
+
+
+
+
+                                                                    1044
+LCI: a Lightweight Communication Interface for Efficient Asynchronous Multithreaded Communication                   SC ’25, November 16–21, 2025, St Louis, MO, USA
+
+
+                                                                                        (RPC) library. Finally, we discuss other important details of the LCI
+                                                                                        interface.
+
+                                                                                        4.1    Named Parameter Idiom
+                                                                                        The LCI interface is designed to be flexible and customizable. As a
+                                                                                        result, some LCI operations have many optional arguments. How-
+                                                                                        ever, C++’s default optional argument semantics are not flexible
+                                                                                        enough to handle them, as they only allow users to specify the
+                                                                                        optional arguments in the order they are defined, with no gaps.
+                                                                                           LCI adopts the C++ Named Parameter Idiom [13] to overcome
+                                                                                        this limitation. It allows users to specify the optional arguments in
+                                                                                        any order with their names. Listing 1 illustrates this idiom using
+                                                                                        the post_send operation in LCI as an example. Line 1 invokes the
+                                                                                        post_send operation in its standard form with only the positional
+                                                                                        arguments. Lines 2-3 invoke the named-parameter variant of the
+                       Figure 1: LCI Overview.                                          same operation. Line 2 associates the send with a specific device,
+                                                                                        and Line 3 further specifies a non-default matching engine.
+                                                                                           The named-parameter variants in LCI are suffixed with _x. Un-
+It has been included in the MPI 4.0 specification as partitioned                        like the original idiom, we use the () operator, instead of a special
+communication.                                                                          constructor of the returned object, to invoke the actual operation.
+   Our work builds upon the valuable insights of existing works                         This approach retains the ability to return scalar values directly
+and advances them through completely redesigning the commu-                             from the operations.
+nication interface and runtime, free from backward compatibility                    1   status = post_send(rank, buf, size, tag, comp);
+concerns. By adopting appropriate interface options and semantics,                  2   status = post_send_x(rank, buf, size, tag, comp).device(device)();
+                                                                                    3   status = post_send_x(rank, buf, size, tag, comp).matching_engine(
+decomposing the runtime into multiple independent components                                  matching_engine).device(device)();
+(referred to in LCI as resources), and applying various optimization
+techniques, we present a communication library that, to the best of                             Listing 1: Named Parameter Idiom Example.
+our knowledge, is the first to achieve multithreaded performance                          The Named Parameter idiom allows LCI to maintain the API’s
+surpassing multi-process performance in pure communication mi-                          conciseness while providing maximal flexibility. The user can start
+crobenchmarks.                                                                          with the simplest form and incrementally refine the communication
+                                                                                        behavior in any direction they need.
+3    LCI Overview
+Figure 1 shows the high-level architecture of LCI. LCI is a high-                       4.2    Example: LCI for iRPCLib
+level communication library for applications and runtimes with                          4.2.1 The iRPCLib Example. Remote Procedure Calls (RPCs) are a
+dynamic communication patterns. The LCI interface provides a                            popular programming paradigm allowing clients to invoke arbitrary
+set of operations for communication posting, completion checking,                       functions on a server. The main difference between RPCs and active
+progressing, and resource Management. The LCI runtime executes                          messages is that the active message handler is executed inside the
+these communication operations and is built on top of multiple                          low-level network context and thus is supposed to be short with
+internal components (resources), including network devices, match-                      restricted functionalities (e.g., cannot invoke another communica-
+ing engines, packet pools, completion objects, and backlog queues.                      tion). In contrast, RPC handlers usually have no restrictions. RPCs
+The runtime relies on optimized multi-producer-multi-consumer                           are used extensively in high-level programming models [6, 30, 38].
+(MPMC) data structures for efficient threading. LCI supports multi-                     This section illustrates the LCI interface by building an LCI backend
+ple bootstrap mechanisms, including PMI1, PMI2, PMIx, MPI, and                          for an imaginary RPC library (iRPCLib).
+Linux flock (file lock), allowing it to operate in a wide range of
+                                                                                    1   // shared resources
+environments. For the network backends, it supports libibverbs                      2   lci::comp_t shandler; // send completion handler
+for Infiniband and RoCE and libfabric for Slingshot-11 and other                    3   lci::comp_t rcq; // receive completion queue
+interconnects.                                                                      4   lci::rcomp_t rcomp; // remote completion handle for rcq
+                                                                                    5   // thread-local resources
+                                                                                    6   thread_local lci::device_t device;
+4    LCI Interface                                                                  7
+                                                                                    8   // callback for source-side completion
+The LCI interface is designed to be intuitive, flexible, and explicit,              9   void send_cb(status_t status) {
+allowing LCI to be seamlessly integrated into complicated runtimes                 10     // free the message buffer once the send is done
+                                                                                   11     std::free(status.get_buffer());
+with diverse communication needs. We first introduce the Named                     12   }
+Parameter Idiom, which allows users to specify optional arguments                  13
+
+in any order in a C++ function call. All LCI functions have variants               14   void global_init(int *rank_me, int *rank_n) {
+                                                                                   15     lci::g_runtime_init();
+using this idiom. We then walk through the core LCI interface                      16     *rank_me = lci::get_rank_me();
+by building an LCI backend for a simple Remote Procedure Call                      17     *rank_n = lci::get_rank_n();
+
+
+
+
+                                                                            1045
+     SC ’25, November 16–21, 2025, St Louis, MO, USA                                                                           Jiakun Yan and Marc Snir
+
+
+18       shandler = lci::alloc_handler(send_cb);                              (Line 33) during the initialization and finalization phases. All threads
+19       rcq = lci::alloc_cq();                                               can produce and consume communication (a.k.a. calling send_msg
+20       rcomp = lci::register_rcomp(rcq);
+21   }                                                                        and poll_msg). In addition, all threads will periodically call
+22                                                                            do_background_work (Line 68) to make progress on the pending
+23   void global_fina() {
+24     lci::free_comp(&shandler);
+                                                                              communication. The backend abstraction described here is concep-
+25     lci::free_comp(&rcq);                                                  tually a simplified version of the HPX parcelport abstraction [54]
+26     lci::g_runtime_fina();                                                 and the Charm++ Converse Machine Interface [32].
+27   }
+28
+29   void thread_init() {
+                                                                              4.2.2 Runtime Lifecycle. LCI does not have global initialization or
+30     device = lci::alloc_device();                                          finalization functions. Instead, it provides functions to (de)allocate
+31   }                                                                        a runtime object. The runtime object wraps default configura-
+32
+33   void thread_fina() {                                                     tions and communication resources for LCI to operate. Most LCI
+34     lci::free_device(&device);                                             operations accept runtime as an optional argument. In Listing 2,
+35   }                                                                        iRPCLib just uses the global default runtime (g_runtime) for sim-
+36
+37   bool send_msg(int rank, void* buf, size_t s, int tag) {                  plicity (Lines 15, 26). Once at least one runtime is active, the user
+38     lci::status_t status = lci::post_am_x(rank, buf, s, shandler,          can query the rank of the current process (Line 16) and the total
+           rcomp).tag(tag).device(device)();
+39     if (status.is_retry())
+                                                                              number of processes (Line 17).
+40       return false; // the send failed temporarily                            An LCI client typically allocates only one runtime object. How-
+41     else if (status.is_done())                                             ever, multiple runtime objects can exist due to library composition.
+42       send_cb(status); // the send immediately completed
+43     else                                                                   In these cases, the runtime abstraction enables different libraries to
+44       assert(status.is_posted());                                          use distinct configurations and resources without interfering with
+45     return true; // the send succeeded                                     one another.
+46   }
+47
+48   // msg_t is a message descriptor type                                    4.2.3 Resource. Communications operate on resources. LCI allows
+49   // defined in the upper layer                                            users to allocate resources explicitly and associate them with com-
+50   bool poll_msg(msg_t *msg) {
+51     lci::status_t status = lci::cq_pop(cq);
+                                                                              munications. Resources can have a list of attributes. Users can
+52     if (status.is_done()) {                                                explicitly set them during resource allocation and query them after-
+53       *msg = {                                                             ward. In Listing 2, iRPCLib uses one device per thread to improve
+54         .rank = status.get_rank(),
+55         .tag = status.get_tag(),                                           threading efficiency (Line 6). A device encapsulating a complete set
+56         .buf = status.get_buffer(),                                        of low-level network resources and LCI ensures threads operating
+57         .size = status.get_size(),                                         on different devices will not interfere with each other. In addition,
+58       }
+59       // the upper layer is responsible for freeing the                    iRPCLib uses a shared completion handler (shandler in Line 2) for
+60       // buffer once it consumes the message                               source completion and a shared completion queue (rcq in Line 3) for
+61       return true;
+62     } else {
+                                                                              target completion. Line 20 further registers the completion queue
+63       assert(status.is_retry());                                           into a remote completion handle (rcomp) for other processes to post
+64       return false;                                                        active messages to. (See Section 4.2.6 for more details.)
+65     }
+66   }                                                                           Other important LCI resources (not shown here) include (a)
+67                                                                            matching engines matching send and receive; (b) packet pools (de)allo-
+68   void do_background_work() {                                              cating fixed-sized pre-registered internal buffers (packets); and (c)
+69     lci::progress_x().device(device)();
+70   }                                                                        backlog queue storing temporarily postponed communication re-
+                                                                              quests. A communication operation is free to associate with any
+     Listing 2: The example implementation of the iRPCLib LCI                 combination of these resources. For example, if the iRPCLib also
+     backend.                                                                 uses send-receive, all threads can use a shared matching engine
+                                                                              while using per-thread devices. This way, it could achieve great
+        Listing 2 shows the example implementation of the iRPCLib LCI         threading efficiency while maintaining a global matching domain.
+     backend. We assume iRPCLib has two layers, the upper layer and           Section 5.1 discusses resources in more detail.
+     the backend layer. The upper layer is responsible for registering
+     the user-provided RPC handlers into indices and serializing and          4.2.4 Communication Posting. Line 38 uses the LCI active message
+     deserializing the RPC arguments into consecutive memory buffers          operation to send the message along with a tag to the target rank
+     (not shown here). The backend layer is responsible for sending the       using the thread-local device. LCI supports all commonly used
+     RPC handler index (tag) and serialized arguments (pointed to by          point-to-point communication paradigms, including send/receive,
+     buf) to the target rank (send_msg in Line 37) and delivering the         active message, and RMA put/get. It supports them in a unified
+     incoming messages to the upper layer (poll_msg in Line 50). For          manner to reduce the API’s complexity and allow users to switch
+     simplicity, we assume iRPCLib just wants the backend layer to free       between different communication models easily.
+     the message buffer once the send completes locally (send_cb in              LCI adopts the following communication abstractions: A com-
+     Line 9). We further assume iRPCLib is multithreaded. The main            munication moves the data from a source buffer to a target buffer.
+     thread will call global_init (Line 14) and global_fina (Line 23)         The communication is complete on the source side when the source
+     and all threads will call thread_init (Line 29) and thread_fina          buffer can be overwritten and on the target side when the target
+
+
+
+
+                                                                       1046
+LCI: a Lightweight Communication Interface for Efficient Asynchronous Multithreaded Communication                SC ’25, November 16–21, 2025, St Louis, MO, USA
+
+
+buffer can be read. When the communication is locally complete, a                    upper layer can do something meaningful, such as polling other
+completion object will be signaled. A communication posting opera-                   task queues or aggregating these messages. If the communication
+tion submits the parameters that specify the data movement and                       is immediately completed, the returned status object will contain
+completion signaling. A completion checking operation checks the                     valid information, and iRPCLib just manually invokes send_cb
+completion objects for the completion status of posted requests.                     (Line 41).
+   The parameters needed to specify a communication are mostly                           Compared to the binary return values of MPI nonblocking opera-
+the same across all point-to-point communication paradigms. The                      tions, the additional done and retry eliminate the blocking retrying
+communication paradigm dictates which side specifies the parame-                     loop inside common MPI_Isend implementations and unlock more
+ters. For example, send-recv specifies only the local parameters on                  optimization opportunities for applications.
+each side, while RMA put/get specifies all parameters only on the
+source/target side.                                                                  4.2.6 Completion Checking. Once a posted communication is com-
+   Therefore, LCI offers a generic communication posting opera-                      pleted, the completion object specified by the posting operation
+tion, post_comm. This operation takes the target rank, the local                     will be signaled with a completion descriptor (the status_t object).
+buffer, the message size, and the local completion object as po-                     In the case of Listing 2, the send_cb will be automatically invoked
+sitional arguments. It takes a wide range of optional arguments,                     when the send completes on the source side, and the messages
+among which the most important ones include the direction, the                       will be enqueued into the rcq when they arrive at the target rank.
+remote buffer, and the remote completion object. Table 1 shows how                   Line 51 shows how iRPCLib polls rcq for incoming messages and
+combining the three optional arguments can instantiate common                        decodes the status object. The returned buf is expected to be freed
+point-to-point communication paradigms.                                              by the upper layer with std::free.
+                                                                                        Under the hood, a completion object is a functor with a vir-
+ Direc- Remote      Remote                                                           tual signal method that takes a status_t object as an argument.
+ tion     buffer    completion Validity Description                                  Derived from it, LCI defines five built-in completion object types:
+ OUT      none      none       Yes      send                                         handler, queue, counter, synchronizer, and graph. Counter simply
+ OUT      none      specified  Yes      active message                               records the number of times it has been signaled. Synchronizer is
+ OUT      specified none       Yes      RMA put                                      similar to MPI requests but can accept multiple signals before be-
+ OUT      specified specified  Yes      RMA put w. signal                            coming ready. Graph is a more advanced completion object type
+ IN       none      none       Yes      receive                                      conceptually similar to CUDA Graph [40] that allows users to spec-
+ IN       none      specified  No                                                    ify a set of communication operations or user-provided functions
+ IN       specified none       Yes      RMA get                                      with a partial execution order. If operation 𝑢 precedes operation
+ IN       specified specified  Yes      RMA get w. signal                            𝑣 in that order, then 𝑣 will be started only after 𝑢 completes. The
+Table 1: How post_comm can be used to express all common                             local partial execution order and the ordering imposed by commu-
+communication paradigms.                                                             nication operations allow intuitive implementations of complex
+                                                                                     nonblocking collective algorithms. Users can also define their own
+                                                                                     custom completion types.
+   For convenience purposes, LCI also offers five derived commu-                     4.2.7 Progress. In MPI, communication progress happens as a side
+nication operations: post_send/recv/am/put/get. These oper-                          effect of certain MPI calls selected by the implementer (typically
+ations are just syntactic sugar for post_comm with the optional                      MPI_Test* and all blocking functions). In contrast, LCI offers an
+arguments set to the corresponding values.                                           explicit progress function. Users can decide whether progress is
+4.2.5 Operation Return Values. An LCI communication posting                          invoked by a distinct thread or as a side effect of other operations
+operation returns a status object in one of the four categories:                     and how frequently progress should be called. Line 69 shows how
+• done: The operation has been completed immediately, and the                        the backend layer uses the named-parameter version of the progress
+   completion objects will not be signaled.                                          function to make progress on the thread-local device.
+• posted: The operation has been posted, and the completion objects
+   will be signaled when the operation is complete.                                  4.3     Other Details
+• retry: The operation must be resubmitted due to temporary re-                      4.3.1 Other Advanced Features. Listing 2 assumes the upper layer
+   source unavailability.                                                            supplies plain send buffers, and LCI also uses plain buffers to deliver
+• error: The operation has failed due to an error.                                   incoming active messages. Alternatively, advanced users can explic-
+   Errors are reported through C++ exceptions. Applications can                      itly ask LCI for packets and directly assemble the message in them.
+catch these exceptions and continue execution. The returned sta-                     They can also instruct LCI to deliver incoming active messages in
+tus_t object reports the other three categories. Each category in-                   packets. These practices can save memory copy for the buffer-copy
+cludes multiple status codes to deliver more information (e.g., what                 protocol.
+resource is temporarily unavailable). When the status is done, the                       In addition, LCI follows the common practice of many low-level
+returned status object contains valid information about the com-                     communication libraries by providing an explicit memory registra-
+pleted operation.                                                                    tion function. Memory registration is optional for local buffers but
+   Line 39-44 shows how iRPCLib handles these return values. It                      mandatory for remote buffers. LCI can also use on-demand paging
+just returns false if it gets a retry error (Line 39). In this case, the             when the underlying hardware supports it.
+
+
+
+
+                                                                            1047
+SC ’25, November 16–21, 2025, St Louis, MO, USA                                                                           Jiakun Yan and Marc Snir
+
+
+4.3.2 Send-Receive Semantics. LCI adopts the send-receive seman-           performed at the tail end, and packet stealing is performed at the
+tics proposed in [17], namely, out-of-order delivery and restricted        head end to achieve better cache locality. Thread safety is achieved
+wildcard matching, to avoid sequential bottlenecks inside the run-         with a per-deque spinlock, so there should be no thread contention
+time. The in-order delivery and wildcard matching have long been           during normal put and get.
+seen as a stumbling block for efficient MPI_THREAD_MULTIPLE im-
+plementation, as they require centralized matching queues that             5.1.3 Matching Engine. The matching engine is responsible for
+are hard to parallelize. Relaxing them allows LCI to adopt a more          matching the incoming sends with user-posted receives at the tar-
+efficient hashtable-based matching engine. By default, LCI matches         get side. It contains two major methods: make_key generates a
+send and receive by the (matching engine, source rank, tag) tuple          matching key based on source rank, tag, and user-supplied match-
+on the target side. Users can still achieve in-order matching for          ing_policy; insert tries inserting a key-value pair with a type (send
+send-receives by encoding ordering information into the tag field.         or receive) and will either return 0, meaning the entry has been
+LCI supports MPI-like wildcard matching, but the sender must               inserted, or the matched values if an entry with the same key and a
+also inform the runtime that the message will be matched by a              complementary type has been found. The default implementation
+wildcard receive. This is done by setting the optional argument            is based on a hashtable where each bucket is a list of queues. Thread
+matching_policy to tag_only or rank_only in both post_send                 safety is achieved with a per-bucket spinlock, and we do not expect
+and post_recv. Under the hood, the matching_policy will in-                severe thread contention, given that the bucket number (by default
+struct the matching engine on how to make the insertion key based          65536) is significantly larger than the thread number (on the order
+on rank and tag. Users can also achieve more flexible matching             of tens to hundreds). Special optimization is applied when a bucket
+policies by supplying their own make_key function.                         contains no more than three queues and a queue contains no more
+                                                                           than two sends or receives, where we use fixed-size arrays instead
+5     LCI Runtime                                                          of linked lists for the buckets and queues. Therefore, when the load
+Communication activities inside the LCI runtime are carefully de-          factor is low, the hashtable can perform an insertion with a single
+composed into operations of multiple independent components,               cache miss.
+while each component is carefully optimized with threading effi-
+ciency in mind. Key optimizations include atomic-based data struc-         5.1.4 Completion Objects. All LCI built-in completion objects are
+tures, fine-grained locking, thread-local storage, and try-lock wrap-      atomic-based. Counter is implemented as an atomic integer. Syn-
+pers. LCI refers to these components as resources.                         chronizer is implemented as an atomic flag (when expecting one
+                                                                           signal) or a fixed-sized array protected by two atomic counters
+5.1     LCI Resources                                                      (when expecting multiple signals). Completion queue has two imple-
+5.1.1 Prerequisite: Multi-Producer-Multi-Consumer (MPMC) Array.            mentations: one based on the state-of-the-art LCRQ [39] and the
+We find it a common need for LCI to store certain resources in an          other based on a hand-written Fetch-And-Add-based fixed sized
+array for future reference. Such arrays are rarely written but fre-        array. Completion handler is essentially a function pointer and does
+quently read, and the array size is usually unknown at compilation         not need any special treatment. Every node in the completion graph
+time. For example, the remote completion handle array is only writ-        uses an atomic counter to track the number of received signals. Ev-
+ten (appended) during a new completion object registration (usually        ery ready node will be immediately fired, and a completed node
+not on the critical path), but is read whenever an active message          will signal all its descendants.
+or RMA with notification message is received. We do not want to
+preallocate a large array as it may waste memory and restrict the          5.1.5 Backlog Queue. The backlog queue is used to store commu-
+total number of remote completion handles.                                 nication requests that cannot be immediately submitted and cannot
+   We implement a simple MPMC array that supports dynamic                  be back-propagated to the user. For example, when the progress
+resizing and fast read to meet this need. It borrows a key idea from       engine wants to post a network send (e.g., in a rendezvous protocol),
+[2]: a write and append (and the potential resize) is protected by         but the underlying network send queue is full. Keep retrying such
+a lock to prevent missed writes, but read is lock-free. Every resize       sends inside the progress engine may cause deadlocks, so these
+swaps the old array with a new one that doubles the size, and the          operations are pushed to the backlog queue instead. LCI expects
+deallocation of the old array is postponed to prevent the read from        such scenarios to be rare, so we implement it with a simple C++
+reading invalid memory.                                                    queue with a spinlock. An atomic flag prevents the progress engine
+                                                                           from unnecessarily polling an empty backlog queue.
+5.1.2 Packet Pool. The packet pool is responsible for efficient al-
+location (get) and deallocation (put) of fixed-sized pre-registered
+buffers, referred to by LCI as packets. get can be nonblocking and         5.2    Network Backend
+will return a nullptr when it fails the first packet stealing attempts     5.2.1 The Network Backend Layer. LCI isolates different network
+(and post_comm returns retry). The packet pool is implemented              backends from its core runtime with a simple network backend
+as a collection of thread-local double-ended queues (deque). An            wrapper. The backend abstraction operates on two resources: net-
+MPMC array manages the list of thread-local deques. By default,            work context and network device. Each LCI runtime maps to a
+every thread puts and gets packets from its own deque. When the            network context, while each LCI device maps to a network de-
+local deque is empty, the thread will try stealing half of its pack-       vice. A network device contains network resources accessed on the
+ets from a randomly selected deque. Local packet put and get are           critical path.
+
+
+
+
+                                                                    1048
+LCI: a Lightweight Communication Interface for Efficient Asynchronous Multithreaded Communication                SC ’25, November 16–21, 2025, St Louis, MO, USA
+
+
+   All communication operations on the critical path are posted                      5.2.4 Libfabric Analysis. Libfabric is a portable low-level network
+to a network device. These operations include posting network-                       API that supports many network providers. It is also currently the
+layer send/recv/write/read, polling for completed operations, and                    lowest-level public API for HPE Slingshot-11. The LCI ofi backend is
+(de)registering memory. LCI does not require the ability to handle                   designed with the libfabric cxi provider and verbs provider in mind.
+tag matching and unexpected receive from the network backends.                       Both providers have similar lock granularity: every endpoint has a
+The LCI progress engine always ensures there are enough pre-                         single spin-lock; all post_send/recv on the endpoint and poll_cq
+posted receives in the device. LCI expects two threads operating                     on associated completion queues need to acquire the endpoint
+on different network devices not to interfere with each other.                       lock; the memory (de)registration function involves the use of a
+   Currently, LCI supports two full-fledged network backends: li-                    registration cache, which is allocated per domain and is protected
+bibverbs (ibv) [41] and libfabric (ofi) [42].                                        with a global pthread mutex. To make matters worse, there is no
+                                                                                     way to disable the usage of the registration cache in the libfabric
+                                                                                     interface, and the cxi provider appears to consult the registration
+5.2.2 Try-lock Wrapper. Lower-level network stacks such as ibv
+                                                                                     cache for almost every communication operation.
+and ofi generally use spin-locks to ensure thread safety, and they are
+                                                                                        The LCI ofi backend puts in a network device an ofi domain,
+usually blocked while acquiring them. To mitigate the cost of block-
+                                                                                     endpoint, and completion queue. It uses a single try-lock wrapper
+ing on these locks, we examine the backend source code to identify
+                                                                                     for each device (except its memory (de)registration functions) to
+the lock granularity and wrap all corresponding accesses with a
+                                                                                     mitigate the overhead of the libfabric endpoint spin-lock. We have
+try-lock. For example, an ibv completion queue is protected by a
+                                                                                     not found a way to mitigate the impact of the global mutex for the
+spin-lock, so we create a spin-lock for each ibv completion queue
+                                                                                     internal registration cache, and it has been a major performance
+at the LCI layer and try_lock the corresponding LCI-layer lock
+                                                                                     bottleneck in many of our evaluations.
+before we access the ibv completion queue through ibv_poll_cq.
+                                                                                        In general, the per-endpoint spinlock and the global registration
+If the try-lock fails, we will return the retry error code to the caller.
+                                                                                     cache mutex make libfabric less efficient in multi-threading scenar-
+This gives LCI clients more optimization opportunities during net-
+                                                                                     ios. However, the libfabric interface is general enough to accom-
+work contention.
+                                                                                     modate additional optimizations in the provider implementation.
+                                                                                     The global registration lock can be optimized into a private lock
+5.2.3 libibverbs Analysis. libibverbs is the lowest-level public API                 for each registration cache. Moreover, libfabric defines a more ad-
+for Infiniband. It can also be run on top of high-speed Ethernet                     vanced FI_THREAD_FID threading support level that only requires
+devices through RDMA over Converged Ethernet (RoCE). We focus                        serialization to individual libfabric objects. Combined with libfab-
+on its mlx5 provider here as it is the latest and most widely used one.              ric’s scalable endpoint, it could achieve lock granularity similar
+Each libibverbs queue pair, shared receive queue, and completion                     to libibverbs. Currently, providers do not exploit this threading
+queue is protected by its own spinlock. In addition, each queue                      support level with additional optimizations. The two providers also
+pair is associated with a set of hardware resources (micro User                      do not support the scalable endpoint feature.
+Access Region or uUAR) that are protected by their own lock on
+the host side. Different queue pairs may share the same uUAR [58].
+libibverbs users can use thread domains to explicitly associate queue                5.3     Communication Protocol
+pairs with uUARs. The memory (de)registration functions do not                       LCI adopts communication protocols similar to existing communica-
+acquire any locks in user space.                                                     tion libraries, so we will briefly mention them due to the page limit.
+    The LCI ibv backend puts an ibv completion queue, an ibv                         For the send-receive and active message operations, depending on
+shared receive queue, and a collection of ibv queue pairs in a                       the message size, LCI adopts three different communication proto-
+network device. LCI uses a try-lock wrapper for every ibv com-                       cols: inject, buffer-copy, and zero-copy (rendezvous). For put/get
+pletion queue and shared receive queue. An LCI device attribute                      operations, LCI directly translates them into the corresponding
+ibv_td_strategy controls how LCI uses thread domains. By de-                         low-level network operations. Due to the lack of support for RDMA
+fault, it will create a thread domain for every ibv queue pair (the                  read with notification in the interconnects we have access to, LCI
+per_qp strategy). Users can also ask LCI to allocate a single thread                 does not implement the get with signal communication operation
+domain for all queue pairs of a device (the all_qp strategy) or not                  for the time being.
+use thread domains at all (the none strategy). The all_qp strategy
+is recommended when each thread has a dedicated LCI device. LCI
+uses a try-lock wrapper for every queue pair in the per_qp case                      5.4     Putting Everything Together
+and a try-lock wrapper for all queue pairs of the device in the other                Figure 2 shows an overview of the LCI runtime architecture. When
+two cases.                                                                           the user posts a communication, (1) if it is a receive, a receive de-
+    With libibverbs, LCI avoids contention not only for threads oper-                scriptor will be inserted into the matching engine; (2) otherwise,
+ating on different devices but also for threads operating on different               the communication request will be posted to the device. When the
+ibv data structures (queue pairs, completion queues, shared receive                  user invokes the progress engine, it will (3) first check the backlog
+queues). This means there will be no interference between a worker                   queue and retry the communication requests in that queue; and
+thread posting communication and a background thread progress-                       (4) poll the device for completed operations and react accordingly.
+ing the network, typical in asynchronous programming systems                         The reaction may involve (5) inserting an incoming send into the
+such as AMTs [8].                                                                    matching engine, (6) signaling a completion object, (7) replenishing
+
+
+
+
+                                                                            1049
+SC ’25, November 16–21, 2025, St Louis, MO, USA                                                                              Jiakun Yan and Marc Snir
+
+
+                                                                                             Table 2: Platform Configuration.
+
+
+                                                                                  Platform          SDSC Expanse          NCSA Delta
+                                                                                  CPU               AMD EPYC 7742         AMD EPYC 7763
+                                                                                  sockets/node      2                     2
+                                                                                  cores/socket      64                    64
+                                                                                  NIC               Mellanox ConnectX-6   HPE Cassini
+                                                                                  Network           HDR InfiniBand        Slingshot-11
+                                                                                                    (2x50Gbps)            (200Gbps)
+                                                                                  Software          MPICH 4.3.0           MPICH 4.3.0
+                                                                                                    GASNet 2025.2.0       GASNet 2025.2.0
+Figure 2: LCI Runtime Architecture. Operations are repre-                                           UCX 1.17.0            Cray MPICH 8.1.27
+sented as circles and resources as rectangles. The packet pool                                      Libfabric 1.21.0      Libfabric 1.15.2.0
+is omitted for clarity.                                                                             Libibverbs 43.0
+
+
+the pre-posted receives, or (8) posting another communication re-
+quest to the device as part of the rendezvous protocol. When either        peer process/thread on the other node, and it performs ping-pongs
+the communication posting procedure or the progress engine finds           with the peer. Existing multithreaded applications can either share
+a match in the matching engine, it will either (9) signal the com-         a global set of communication resources or, if the application logic
+pletion object or (10) post another communication to continue the          and underlying communication library permit, allocate dedicated re-
+rendezvous protocol. (11) The completion checking procedure will           sources for each thread. Therefore, the thread-based mode is further
+query the completion object for the status of posted communication.        divided into two sub-modes according to the resource-sharing pat-
+   For simplicity, the figure omits the packet pool. The packet pool       tern: (a) in the dedicated resource mode, each thread allocates its com-
+can be involved in (2, 7, 8, 10) when either the user or the progress      munication resources; (b) in the shared resource mode, all threads
+function tries to post communication requests to the device. In            share a global set of communication resources. The dedicated re-
+addition, the communication request could be pushed into the               source mode is implemented with MPICH VCIs and LCI devices.
+backlog queue in (2) if the user disallows the retry return value          Cray-MPICH and GASNet-EX do not support this mode. We also set
+and in (7, 8, 10) as the progress engine cannot keep retrying the          mpi_assert_no_any_tag and mpi_assert_allow_overtaking to
+communication requests.                                                    true and configure MPIR_CVAR_CH4_GLOBAL_PROGRESS to 0 to min-
+                                                                           imize the thread contention on VCIs.
+5.5     Implementation Note                                                   To ensure uniformity across different communication libraries,
+                                                                           we build a simple layer (the Lightweight Communication Wrapper,
+LCI is implemented as a C++17 library with the CMake build sys-
+                                                                           or LCW) on top of LCI, MPI, and GASNet-EX and use it to write the
+tem. It is also available as a Spack package. It has been tested on
+                                                                           microbenchmarks. The microbenchmarks and the LCW layer are
+Infiniband, RoCE, Slingshot-11, and Ethernet networks. It is fully
+                                                                           open-sourced2 . LCW implements simple nonblocking active mes-
+open-source with the NCSA license.
+                                                                           sages and send-receive primitives. For MPI, it uses MPI_Isend/MPI_
+                                                                           Irecv for send-receive and MPI_Isend/pre-posted MPI_Irecv for
+6 Evaluation                                                               active messages. For GASNet-EX, it uses gex_AM_RequestMedium
+6.1 Experimental Setup                                                     for active messages and does not support send-receive due to im-
+We evaluate LCI on SDSC Expanse [51] and NCSA Delta [26]. Ta-              plementation complexity. We show the active message results in
+ble 2 shows their configuration. Expanse uses InfiniBand, which            the message rate microbenchmark and the send-receive results in
+is deployed in 61% of the Top500 systems. Delta uses Slingshot-11,         the bandwidth microbenchmark.
+which is increasingly popular and used in 7 of the top 10 systems.1        6.2.1 Single-thread Performance. Figure 3 shows the single-thread
+All experiments are conducted at least six times. The figures show         message rate results. We fixed the message size to 8 bytes and
+the average and standard deviation.                                        increased the process number from 1 to 128 per node. Each pro-
+                                                                           cess/thread runs 100k iterations. We report the unidirectional mes-
+6.2     Micro-benchmarks                                                   sage rate. LCI achieves performance comparable to that of the other
+In asynchronous multithreaded applications, message rate and band-         communication libraries. Figures for the single-thread bandwidth
+width are usually more critical than latency due to communication          results are omitted due to page limit, but the results are similar.
+overlapping and nonblocking execution. Therefore, we use these
+two metrics to compare LCI with standard MPI, MPICH with the               6.2.2 Multithreaded Performance. Figure 4 shows the multithreaded
+VCI extension, and GASNet-EX. Our micro-benchmarks run on two              message rate results. We fixed the message size to 8 bytes and in-
+nodes with two basic modes. The process-based mode uses one pro-           creased the thread number from 1 to 128 per node. LCI achieves
+cess on each core, while the thread-based setting uses one process         significant speedups in multithreaded performance on both plat-
+on each node with one thread per core. Each process/thread has a           forms (sometimes more than 10x). In particular, multithreaded LCI
+1 Statistics are based on the TOP500 List published in Nov. 2024.          2 https://github.com/JiakunYan/lcw
+
+
+
+
+                                                                    1050
+LCI: a Lightweight Communication Interface for Efficient Asynchronous Multithreaded Communication                SC ’25, November 16–21, 2025, St Louis, MO, USA
+
+
+                                                                                     Slingshot-11, so its results on Delta are unavailable. MPICH does
+                                                                                     not support more than 64 VCIs, so some data points are missing.
+                                                                                        We have also tested administrator-installed OpenMPI on Ex-
+                                                                                     panse. In the shared resource mode with 64 threads, it performs
+                                                                                     roughly 2x better than MPICH with UCX, but still 5x worse than
+                                                                                     LCI. It does not support the dedicated resource mode. Due to space
+                                                                                     constraints, we omit the full results from the figures.
+   (a) On Expanse (InfiniBand).            (b) On Delta (Slingshot-11).
+
+Figure 3: Process-based message rate micro-benchmark. We
+use one process per core, each with a single thread, across
+two nodes.
+
+
+
+
+                                                                                     (a) Dedicated resources (Expanse). (b) Shared resources (Expanse).
+
+
+
+
+(a) Dedicated resources (Expanse). (b) Shared resources (Expanse).
+
+
+
+
+                                                                                       (c) Dedicated resources (Delta).     (d) Shared resources (Delta).
+
+                                                                                     Figure 5: Thread-based bandwidth micro-benchmark. We use
+                                                                                     one process per node, with one thread per core, across two
+                                                                                     nodes. Dedicated resources uses one LCI device/MPICH VCI
+ (c) Dedicated resources (Delta).         (d) Shared resources (Delta).              per thread. Shared resources uses one set of resources for the
+                                                                                     entire process.
+Figure 4: Thread-based message rate micro-benchmark. We
+use one process per node, with one thread per core, across                              Figure 5 shows the multithreaded bandwidth results for various
+two nodes. Dedicated resources uses one LCI device/MPICH                             message sizes. We fix the thread number to 64 to avoid inter-socket
+VCI per thread. Shared resources uses one set of resources for                       overheads. We increase the message size from 16B to 1 MiB. Each
+the entire process.                                                                  process/thread runs 1k iterations. We report the unidirectional
+                                                                                     bandwidth. Similar to the message rate results, LCI also achieves
+                                                                                     significant speedup in multithreaded bandwidth. GASNet-EX is
+with dedicated devices achieves even slightly better performance
+                                                                                     absent here due to its lack of send-receive support.
+than multi-process LCI (around 15% at full scale). The MPICH VCI
+extension greatly helps multithreaded performance, but the overall                   6.2.3 Individual Resources. LCI communications involve opera-
+performance is still suboptimal. GASNet-EX shows good multi-                         tions on a variety of resources. Each resource is optimized for
+threaded performance in the shared resource mode, but its lack of                    threading efficiency, and users can explicitly allocate multiple repli-
+resource-replication support reduces its competencies if the appli-                  cas of them. Our next microbenchmark evaluates the threading
+cation can leverage more resources.                                                  efficiency of three major LCI resources: completion queue, match-
+   Even though we do not directly evaluate UCX and Libfabric                         ing engine, and packet pool. All microbenchmarks run on a single
+due to the difficulty of bootstrapping and the complexity of their                   node on Delta with different thread numbers. All threads perform
+APIs, the MPICH results on Expanse (particularly Figure 4a) give                     100k of key resource methods in the communication critical path
+hints at their multithreaded performance. UCX is generally faster                    (a pair of completion queue push/pop, matching engine inserts, or
+than libfabric on InfiniBand, but its performance degrades sharply                   packet pool get/put). Figure 6 shows the results. As we can see, the
+when there are more than 16 threads. Libfabric shows good scaling                    packet pool and matching engine scales well with thread number,
+results with dedicated resources at the cost of absolute performance                 achieving 800 Mops (Million operations per second) for the packet
+numbers. LCI achieves the best of both worlds by directly building                   pool or 260 Mops for the matching engine, with 128 threads. As
+on the lowest-level public API, libibverbs. UCX does not support                     a reference, our ping-pong microbenchmark achieves at most 22
+
+
+
+
+                                                                            1051
+SC ’25, November 16–21, 2025, St Louis, MO, USA                                                                          Jiakun Yan and Marc Snir
+
+
+
+
+Figure 6: Maximum throughput of individual resources over                   (a) Expanse (with InfiniBand)      (b) Delta (with Slingshot-11)
+different thread numbers.
+                                                                          Figure 7: K-mer counting strong scaling results comparing
+                                                                          multithreaded LCI, GASNet-EX, and single-threaded UPC++
+                                                                          (HipMer reference implementation). GASNet-EX (p1) means
+Million Messages per second (Figure 4a). This means allocating
+                                                                          dedicating one thread for network progress.
+one instance of these two resources per process is sufficient. The
+completion queue achieves 18 Mops with 128 threads, which means
+applications aiming for higher throughput may need to allocate
+                                                                          process. All threads can serve the incoming RPCs, resulting in
+multiple completion queues per process. The completion queue
+                                                                          improved load balance.
+throughput is primarily constrained by how fast threads can per-
+                                                                             We run the k-mer counting mini-app with the human chr14
+form the atomic fetch-and-add operation on a shared variable. Our
+                                                                          dataset (7.75GB). It contains 37 million reads and 1.8 billion k-mers
+message rate microbenchmark shown above uses one completion
+                                                                          (with k-mer length 𝑘 = 51). We run the multithreaded implementa-
+queue per thread.
+                                                                          tion with 2 processes per node to avoid the inter-socket overheads.
+                                                                          The aggregation buffer size is set to be 8KB per destination. Due to
+6.3     K-mer Counting                                                    the reduced destination number, the total aggregation buffer size
+Our first application-level benchmark is k-mer counting, an impor-        is always smaller than its HipMer counterpart. All threads run the
+tant step in bioinformatics for analyzing biological sequences. The       application logic and periodically progress the network backend
+mini-app used here is based on the version used in the de novo            (the all-worker setup). This is the best setup for LCI on both plat-
+genome assembler HipMer [23]. With error-prone reads of DNA               forms. However, when running GASNet-EX on Delta, the all-worker
+sequences as its input, the k-mer counting mini-app computes the          setup results in devastating performance (over 20x worse than LCI).
+histogram of the number of occurrences of k-mers. A read is a DNA         Therefore, we add a dedicated progress setup for GASNet-EX: We
+sequence that is shorter than the actual DNA strand, while a k-mer        use 63 threads for application logic and one thread for network
+is a short DNA sequence of a fixed size 𝑘.                                progress. We report the better of the two setups for GASNet-EX
+   In the k-mer counting step, HipMer traverses the dataset twice.        (the all-worker setup on Expanse and the dedicated progress setup
+The first traversal inserts the k-mers into a two-layer Bloom filter.     on Delta).
+A Bloom filter is a space-efficient data structure that tests whether        Figure 7 shows the strong scaling results of the mini-app on
+an element is in a set with a small false positive rate. The second       Expanse and Delta from 1 node (2 processes/128 cores) to 32 nodes
+traversal then consults the Bloom filter and inserts those with more      (64 processes/4096 cores). We also include the experimental re-
+than one occurrence into a HashMap. The HashMap maintains                 sults of the single-threaded reference implementation to highlight
+the actual count of the k-mers, while the two-layer Bloom filter          the performance benefits of efficient multithreaded communication
+reduces the memory footprint of the hashtable by filtering out those      over the traditional one-process-per-core model. Our multithreaded
+occurring only once (which are likely erroneous).                         implementation outperforms the single-threaded reference imple-
+   HipMer is written in UPC++ and has only one thread per process.        mentation by up to 60% on Expanse (8 nodes) and 40% on Delta (4
+Each k-mer is statically mapped to a process using a hash func-           nodes), at which point the reference implementation suffers from
+tion. Each process reads part of the dataset and sends the k-mers         severe load imbalance problems across 1024 (Expanse) or 512 (Delta)
+to the mapped processes via UPC++ RPCs. It further employs an             processes. In addition, the LCI backend outperforms its GASNet-EX
+aggregation buffer per target process to reduce communication             counterpart by 35% on Expanse (16 nodes) and 55% on Delta (16
+overhead.                                                                 nodes). Although not shown here, we also tried larger aggregation
+   We implement a multithreaded version of the HipMer k-mer               buffer sizes (up to 64KB), resulting in slightly smaller gaps between
+counting stage. The new implementation is also based on the RPC           GASNet-EX and LCI due to less frequent communication and lower
+abstraction and aggregation, with a libcuckoo hash table[33] and a        overall performance due to worse load balance.
+hand-written atomic-based Bloom filter. It supports two network              HipMer evaluation stops at 8 nodes on Expanse and 4 nodes
+backends, LCI and GASNet-EX, primarily leveraging their active            on Delta because UPC++ takes too long to bootstrap for larger
+message primitives. The LCI backend shares many similarities with         process counts. Investigation shows it was stuck inside the slow
+the one described in Section 4.2. Compared to the single-threaded         PMI2 fence operation. It reflects another common challenge of the
+implementation, multithreading reduces the number of aggregation          one-process-per-core running mode on modern HPC systems with
+targets by a factor of N, where N is the number of threads per            high intra-node parallelism.
+
+
+
+
+                                                                   1052
+LCI: a Lightweight Communication Interface for Efficient Asynchronous Multithreaded Communication                 SC ’25, November 16–21, 2025, St Louis, MO, USA
+
+
+                                                                                     7     Conclusion and Future Work
+                                                                                     We have presented LCI, a communication library designed for asyn-
+                                                                                     chronous multithreaded programming models and applications.
+                                                                                     LCI is designed to be flexible, easy to use, explicit, and efficient.
+                                                                                     It has shown significant performance improvements over exist-
+                                                                                     ing communication libraries such as MPICH and GASNet-EX in
+                                                                                     micro-benchmarks and applications.
+                                                                                        LCI is currently under active development. There are several
+  (a) Expanse (with InfiniBand)           (b) Delta (with Slingshot-11)              areas for future improvements. We list some of the most important
+                                                                                     ones below.
+Figure 8: Octo-Tiger strong scaling results comparing LCI,                              Native Network Layer Efficiency: While LCI’s communication
+standard MPI, and MPICH with the VCI extension (mpix).                               library layer is designed for threading efficiency, its performance is
+                                                                                     currently limited by the threading inefficiencies of the underlying
+                                                                                     native network layer, particularly libfabric. As discussed earlier,
+                                                                                     libfabric’s coarse-grained locking makes efficient multithreading
+                                                                                     difficult. Although LCI mitigates this through techniques such as
+                                                                                     replicated domains and try-lock wrappers, the resulting perfor-
+6.4     HPX and Octo-Tiger
+                                                                                     mance remains suboptimal. We hope to work with native network
+The Asynchronous Many-Task (AMT) model expresses applications                        layer developers to address these threading bottlenecks. Another
+as fine-grained tasks with dependencies, enabling better load bal-                   potential path is to build LCI directly on top of the lower-level libcxi
+ance and communication–computation overlap than bulk-synchron-                       layer, which is in the process of being open-sourced.
+ous approaches. HPX [30] is an established AMT runtime that ex-                         GPU Communication: The existing LCI focuses on CPU-CPU
+tends the C++ Standard APIs to distributed computing. [53] has                       communication, as it is the most common use case in asynchro-
+integrated a previous C version of LCI [47] into it. In this work, we                nous multithreaded applications and the backbone for most GPU
+upgrade the LCI support inside HPX to the latest C++ version. HPX                    communication libraries. However, we recognize that GPU-direct
+primarily uses LCI’s active message primitive for short control mes-                 communication is becoming increasingly popular and important for
+sages and its send-receive primitive for bulk data transfers. It issues              LCI’s future work. LCI already supports host-initiated GPU-Direct
+communications with aggressive asynchrony and concurrency and                        RDMA. We also have a prototype system for device-initiated LCI
+uses LCI completion queues for synchronization. All HPX threads                      operations and are actively looking for potential applications and
+can issue and progress communications, and they leverage multiple                    use cases.
+LCI devices to reduce contention.                                                       The efficient multithreaded communication and flexible asyn-
+    We evaluate this integration using Octo-Tiger [36], an astro-                    chronous primitives provided by LCI open up a significantly larger
+physics application simulating the evolution of stellar systems                      design space for developing new programming models and algo-
+based on adaptive octo-trees and fast multipole methods. Octo-                       rithms that can fully exploit these capabilities. We believe LCI can
+Tiger is built on top of HPX for fully asynchronous execution and                    serve as a foundation for future systems that push the boundaries
+communication overlapping. We use the "rotating star" scenarios                      of asynchronous and multithreaded computing. We look forward
+and report time per simulation step.                                                 to collaborating with researchers and developers of programming
+    Figure 8 presents the results. For comparison, we include HPX’s                  models and applications to explore and realize the full potential of
+original MPI backend (mpi) and an enhanced version with the                          these emerging paradigms.
+MPICH VCI extensions (mpix) [56], both using the MPICH libfab-
+ric backend, as prior experiments have shown it delivers better
+performance. Results reported here use the optimal VCI count for
+mpix and the optimal device count for lci. We also use replicated
+request pools for mpix to reduce thread contention on comple-
+tion polling. On Expanse, LCI outperforms mpi (standard MPI) by                      Acknowledgments
+30% and mpix by 10%. On Delta, LCI outperforms mpi by 3x and                         We thank Benjamin Brock and Aydin Buluç for their assistance in
+mpix by 35%. In addition, mpix needs 8 VCIs on both platforms to                     developing the initial multithreaded K-mer Counting Mini-app. We
+reach the optimal performance, while lci only needs 1 device on                      thank Rob Egan, Steven Hofmeyr, Dan Bonachea, Paul H. Hargrove,
+Expanse and 2 devices on Delta. This shows that LCI has better                       and Katherine A. Yelick for their assistance in running HipMer,
+intra-resource threading efficiency compared to MPICH, thanks to                     UPC++, and GASNet-EX. We thank Patrick Diehl and Hartmut
+its thread-efficient runtime design.                                                 Kaiser for their assistance in running OctoTiger and HPX. This
+    [16] scales Octo-Tiger to 1700+ GPU nodes (around 7000 GPUs/pro-                 work used Expanse at San Diego Supercomputer Center [51] and
+cesses) on Perlmutter and achieves 1.7x speedup compared to Cray                     Delta at National Center for Supercomputing Applications [26]
+MPICH at full scale by using LCI. We are unable to conduct similar                   through allocation CCR130058 and CIS250465 from the Advanced
+scaling experiments in this paper due to computational resource                      Cyberinfrastructure Coordination Ecosystem: Services & Support
+limitations, but we expect the latest version of LCI to have similar                 (ACCESS) program [9] supported by U.S. National Science Founda-
+scalability.                                                                         tion grants #2138259, #2138286, #2138307, #2137603, and #2138296.
+
+
+
+
+                                                                            1053
+SC ’25, November 16–21, 2025, St Louis, MO, USA                                                                                                         Jiakun Yan and Marc Snir
+
+
+References                                                                                  [18] E.D. Demaine, I. Foster, C. Kesselman, and M. Snir. 2001. Generalized Commu-
+ [1] Sameh Abdulah, Allison H. Baker, George Bosilca, Qinglei Cao, Stefano Castruc-              nicators in the Message Passing Interface. IEEE Transactions on Parallel and
+     cio, Marc G. Genton, David E. Keyes, Zubair Khalid, Hatem Ltaief, Yan Song,                 Distributed Systems 12, 6 (2001), 610–616. doi:10.1109/71.932714
+     Georgiy L. Stenchikov, and Ying Sun. 2024. Boosting Earth System Model Out-            [19] James Dinan, Pavan Balaji, David Goodell, Douglas Miller, Marc Snir, and Rajeev
+     puts And Saving PetaBytes in Their Storage Using Exascale Climate Emulators.                Thakur. 2013. Enabling MPI Interoperability through Flexible Communication
+     In Proceedings of the International Conference for High Performance Computing,              Endpoints. In Proceedings of the 20th European MPI Users’ Group Meeting (New
+     Networking, Storage, and Analysis (Atlanta, GA, USA) (SC ’24). IEEE Press, Article          York, NY, USA) (EuroMPI ’13). Association for Computing Machinery, 13–18.
+     2, 12 pages. doi:10.1109/SC41406.2024.00008                                                 doi:10.1145/2488551.2488553
+ [2] Andrei Alexandrescu and Maged M. Michael. 2004. Lock-Free Data Structures              [20] Gábor Dózsa, Sameer Kumar, Pavan Balaji, Darius Buntinas, David Goodell,
+     with Hazard Pointers. https://erdani.org/publications/cuj-2004-12.pdf                       William Gropp, Joe Ratterman, and Rajeev Thakur. 2010. Enabling Concurrent
+ [3] Abdelhalim Amer, Huiwei Lu, Pavan Balaji, Milind Chabbi, Yanjie Wei, Jeff                   Multithreaded MPI Communication on Multicore Petascale Systems. In Recent
+     Hammond, and Satoshi Matsuoka. 2019-01-08. Lock Contention Management in                    Advances in the Message Passing Interface (Berlin, Heidelberg) (Lecture Notes in
+     Multithreaded MPI. ACM Transactions on Parallel Computing 5, 3 (2019-01-08),                Computer Science), Rainer Keller, Edgar Gabriel, Michael Resch, and Jack Dongarra
+     12:1–12:21. doi:10.1145/3275443                                                             (Eds.). Springer, 11–20. doi:10.1007/978-3-642-15646-5_2
+ [4] Abdelhalim Amer, Huiwei Lu, Yanjie Wei, Pavan Balaji, and Satoshi Matsuoka.            [21] Tarek El-Ghazawi and Lauren Smith. 2006. UPC: Unified Parallel C. In Proceedings
+     2015-01-24. MPI+Threads: Runtime Contention and Remedies. In Proceedings of                 of the 2006 ACM/IEEE Conference on Supercomputing (Tampa, Florida) (SC ’06).
+     the 20th ACM SIGPLAN Symposium on Principles and Practice of Parallel Program-              Association for Computing Machinery, New York, NY, USA, 27–es. doi:10.1145/
+     ming (New York, NY, USA) (PPoPP 2015). Association for Computing Machinery,                 1188455.1188483
+     239–248. doi:10.1145/2688500.2688522                                                   [22] Guangnan Feng, Jiabin Xie, Dezun Dong, and Yutong Lu. 2024. UNR: Unified
+ [5] Cédric Augonnet, Andrei Alexandrescu, Albert Sidelnik, and Michael Garland.                 Notifiable RMA Library for HPC. In SC24: International Conference for High
+     2024. CUDASTF: Bridging the Gap Between CUDA and Task Parallelism. In SC24:                 Performance Computing, Networking, Storage and Analysis. 1–15. doi:10.1109/
+     International Conference for High Performance Computing, Networking, Storage                SC41406.2024.00111
+     and Analysis. 1–17. doi:10.1109/SC41406.2024.00049                                     [23] Evangelos Georganas, Aydın Buluç, Jarrod Chapman, Steven Hofmeyr, Chai-
+ [6] John Bachan, Scott B. Baden, Steven Hofmeyr, Mathias Jacquelin, Amir Kamil,                 tanya Aluru, Rob Egan, Leonid Oliker, Daniel Rokhsar, and Katherine Yelick.
+     Dan Bonachea, Paul H. Hargrove, and Hadia Ahmed. 2019. UPC++: A High-                       2015. HipMer: an extreme-scale de novo genome assembler. In Proceedings of the
+     Performance Communication Framework for Asynchronous Computation. In                        International Conference for High Performance Computing, Networking, Storage
+     2019 IEEE International Parallel and Distributed Processing Symposium (IPDPS).              and Analysis (Austin, Texas) (SC ’15). Association for Computing Machinery, New
+     963–973. doi:10.1109/IPDPS.2019.00104                                                       York, NY, USA, Article 14, 11 pages. doi:10.1145/2807591.2807664
+ [7] Pavan Balaji, Darius Buntinas, David Goodell, William Gropp, and Rajeev Thakur.        [24] Ryan Grant, Anthony Skjellum, and Purushotham V. Bangalore. 2015. Lightweight
+     2008. Toward Efficient Support for Multithreaded MPI Communication. In Recent               Threading with MPI Using Persistent Communications Semantics. Technical Report.
+     Advances in Parallel Virtual Machine and Message Passing Interface (Berlin, Hei-            Sandia National Lab.(SNL-NM), Albuquerque, NM (United States). https://www.
+     delberg) (Lecture Notes in Computer Science), Alexey Lastovetsky, Tahar Kechadi,            osti.gov/servlets/purl/1328651
+     and Jack Dongarra (Eds.). Springer, 120–129. doi:10.1007/978-3-540-87475-1_20          [25] Ryan E. Grant, Matthew G. F. Dosanjh, Michael J. Levenhagen, Ron Brightwell,
+ [8] Michael Bauer, Sean Treichler, Elliott Slaughter, and Alex Aiken. 2012-11. Legion:          and Anthony Skjellum. 2019. Finepoints: Partitioned Multithreaded MPI Com-
+     Expressing Locality and Independence with Logical Regions. In SC’12: Proceedings            munication. In High Performance Computing, Michèle Weiland, Guido Juckeland,
+     of the International Conference on High Performance Computing, Networking,                  Carsten Trinitis, and Ponnuswamy Sadayappan (Eds.). Vol. 11501. Springer Inter-
+     Storage and Analysis. 1–11. doi:10.1109/SC.2012.71                                          national Publishing, 330–350. doi:10.1007/978-3-030-20656-7-17
+ [9] Timothy J Boerner, Stephen Deems, Thomas R Furlani, Shelley L Knuth, and John          [26] William Gropp, Tim Boerner, Brett Bode, and Greg Bauer. 2023. Delta: Balancing
+     Towns. 2023. Access: Advancing innovation: Nsf’s advanced cyberinfrastruc-                  GPU Performance with Advanced System Interfaces. (2023).
+     ture coordination ecosystem: Services & support. In Practice and Experience in         [27] Steven Hofmeyr, Rob Egan, Evangelos Georganas, Alex C Copeland, Robert Riley,
+     Advanced Research Computing 2023: Computing for the Common Good. 173–176.                   Alicia Clum, Emiley Eloe-Fadrosh, Simon Roux, Eugene Goltsman, Aydın Buluç,
+     https://doi.org/10.1145/3569951.3597559                                                     et al. 2020. Terabase-scale metagenome coassembly with MetaHipMer. Scientific
+[10] Dan Bonachea and Paul H. Hargrove. 2018. GASNet-EX: A High-Performance,                     reports 10, 1 (2020), 10689. doi:10.1038/s41598-020-67416-5
+     Portable Communication Library for Exascale. In Languages and Compilers for            [28] HPCwire. 2024. Venado: The AI Supercomputer Built to Tackle Science’s
+     Parallel Computing: 31st International Workshop (LCPC 2018). Springer, 138–158.             Biggest Challenges.       https://www.hpcwire.com/2024/09/16/venado-the-ai-
+     doi:10.1007/978-3-030-34627-0_11                                                            supercomputer-built-to-tackle-sciences-biggest-challenges/
+[11] Dan Bonachea and Jaein Jeong. 2002. GASNet: A portable high-performance                [29] Khaled Z. Ibrahim and Katherine Yelick. 2014. On the Conditions for Efficient
+     communication layer for global address-space languages. CS258 Parallel Computer             Interoperability with Threads: An Experience with PGAS Languages Using Cray
+     Architecture Project, Spring 31 (2002), 17.                                                 Communication Domains. In Proceedings of the 28th ACM International Conference
+[12] George Bosilca, Aurelien Bouteiller, Anthony Danalis, Mathieu Faverge, Thomas               on Supercomputing (Munich, Germany) (ICS ’14). Association for Computing
+     Herault, and Jack J. Dongarra. 2013-11. PaRSEC: Exploiting Heterogeneity to                 Machinery, New York, NY, USA, 23–32. doi:10.1145/2597652.2597657
+     Enhance Scalability. Computing in Science & Engineering 15, 6 (2013-11), 36–45.        [30] Hartmut Kaiser et al. 2023. STEllAR-GROUP/hpx: HPX V1.9.0: The C++ Standard
+     doi:10.1109/MCSE.2013.98                                                                    Library for Parallelism and Concurrency. doi:10.5281/zenodo.598202
+[13] ISO C++. [n. d.]. Named Parameter Idiom. https://isocpp.org/wiki/faq/ctors#            [31] Hartmut Kaiser, Patrick Diehl, Adrian S. Lemoine, Bryce Adelstein Lelbach,
+     named-parameter-idiom                                                                       Parsa Amini, Agustín Berge, John Biddiscombe, Steven R. Brandt, Nikunj Gupta,
+[14] Emilio Castillo, Nikhil Jain, Marc Casas, Miquel Moreto, Martin Schulz, Ramon               Thomas Heller, Kevin Huck, Zahra Khatami, Alireza Kheirkhahan, Auriane
+     Beivide, Mateo Valero, and Abhinav Bhatele. 2019. Optimizing computation-                   Reverdell, Shahrzad Shirzad, Mikael Simberg, Bibek Wagle, Weile Wei, and Tianyi
+     communication overlap in asynchronous task-based programs. In Proceedings                   Zhang. 2020. HPX - The C++ Standard Library for Parallelism and Concurrency.
+     of the ACM International Conference on Supercomputing (Phoenix, Arizona) (ICS               Journal of Open Source Software 5, 53 (2020), 2352. doi:10.21105/joss.02352
+     ’19). Association for Computing Machinery, New York, NY, USA, 380–391. doi:10.         [32] L.V. Kale, M. Bhandarkar, N. Jagathesan, S. Krishnan, and J. Yelon. 1996. Converse:
+     1145/3330345.3330379                                                                        an interoperable framework for parallel programming. In Proceedings of Interna-
+[15] Barbara Chapman, Tony Curtis, Swaroop Pophale, Stephen Poole, Jeff Kuehn,                   tional Conference on Parallel Processing. 212–217. doi:10.1109/IPPS.1996.508060
+     Chuck Koelbel, and Lauren Smith. 2010. Introducing OpenSHMEM: SHMEM                    [33] Xiaozhou Li, David G. Andersen, Michael Kaminsky, and Michael J. Freedman.
+     for the PGAS Community. In Proceedings of the Fourth Conference on Partitioned              2014. Algorithmic improvements for fast concurrent Cuckoo hashing. In Proceed-
+     Global Address Space Programming Model (New York, New York, USA) (PGAS ’10).                ings of the Ninth European Conference on Computer Systems (Amsterdam, The
+     Association for Computing Machinery, New York, NY, USA, Article 2, 3 pages.                 Netherlands) (EuroSys ’14). Association for Computing Machinery, New York,
+     doi:10.1145/2020373.2020375                                                                 NY, USA, Article 27, 14 pages. doi:10.1145/2592798.2592820
+[16] Gregor Daiß, Patrick Diehl, Jiakun Yan, John K Holmen, Rahulkumar Gayatri,             [34] LLNL. [n. d.]. Lawrence Livermore National Laboratory’s El Capitan verified as
+     Christoph Junghans, Alexander Straub, Jeff R Hammond, Dominic Marcello,                     world’s fastest supercomputer. https://www.llnl.gov/article/52061/lawrence-
+     Miwako Tsuji, et al. 2024. Asynchronous-Many-Task Systems: Challenges and                   livermore-national-laboratorys-el-capitan-verified-worlds-fastest-
+     Opportunities–Scaling an AMR Astrophysics Code on Exascale machines using                   supercomputer
+     Kokkos and HPX. arXiv preprint arXiv:2412.15518 (2024).                                [35] Wenbin Lu, Tony Curtis, and Barbara Chapman. 2019. Enabling Low-Overhead
+[17] Hoang-Vu Dang, Marc Snir, and William Gropp. 2016. Towards millions of                      Communication in Multi-threaded OpenSHMEM Applications using Contexts. In
+     communicating threads. In Proceedings of the 23rd European MPI Users’ Group                 2019 IEEE/ACM Parallel Applications Workshop, Alternatives To MPI (PAW-ATM).
+     Meeting (Edinburgh, United Kingdom) (EuroMPI ’16). Association for Computing                47–57. doi:10.1109/PAW-ATM49560.2019.00010
+     Machinery, New York, NY, USA, 1–14. doi:10.1145/2966884.2966914                        [36] Dominic C Marcello, Sagiv Shiber, Orsola De Marco, Juhan Frank, Geoffrey C
+                                                                                                 Clayton, Patrick M Motl, Patrick Diehl, and Hartmut Kaiser. 2021. octo-tiger:
+
+
+
+
+                                                                                     1054
+LCI: a Lightweight Communication Interface for Efficient Asynchronous Multithreaded Communication                             SC ’25, November 16–21, 2025, St Louis, MO, USA
+
+
+     a new, 3D hydrodynamic code for stellar mergers that uses hpx paralleliza-             [54] Jiakun Yan, Hartmut Kaiser, and Marc Snir. 2025. Understanding the Communi-
+     tion. Monthly Notices of the Royal Astronomical Society 504, 4 (04 2021), 5345–             cation Needs of Asynchronous Many-Task Systems–A Case Study of HPX+ LCI.
+     5382. doi:10.1093/mnras/stab937 arXiv:https://academic.oup.com/mnras/article-               arXiv preprint arXiv:2503.12774 (2025).
+     pdf/504/4/5345/37975469/stab937.pdf                                                    [55] Jiakun Yan and Marc Snir. 2025. Contemplating a Lightweight Communication
+[37] Omri Mor, George Bosilca, and Marc Snir. 2023. Improving the Scaling of an                  Interface for Asynchronous Many-Task Systems. arXiv preprint arXiv:2503.15400
+     Asynchronous Many-Task Runtime with a Lightweight Communication Engine.                     (2025).
+     In Proceedings of the 52nd International Conference on Parallel Processing (New        [56] Jiakun Yan, Marc Snir, and Yanfei Guo. 2025. Examining MPI and its Extensions
+     York, NY, USA) (ICPP ’23). Association for Computing Machinery, 153–162. doi:10.            for Asynchronous Multithreaded Communication. In Recent Advances in the
+     1145/3605573.3605642                                                                        Message Passing Interface (Charlotte, NC, USA) (EuroMPI/USA ’25). Springer
+[38] Philipp Moritz, Robert Nishihara, Stephanie Wang, Alexey Tumanov, Richard                   Nature Switzerland.
+     Liaw, Eric Liang, Melih Elibol, Zongheng Yang, William Paul, Michael I. Jordan,        [57] Rohit Zambre and Aparna Chandramowlishwaran. 2022. Lessons Learned on
+     and Ion Stoica. 2018. Ray: A Distributed Framework for Emerging AI Applications.            MPI+Threads Communication. In SC22: International Conference for High Perfor-
+     In 13th USENIX Symposium on Operating Systems Design and Implementation                     mance Computing, Networking, Storage and Analysis. 1–16. doi:10.1109/SC41404.
+     (OSDI 18). USENIX Association, Carlsbad, CA, 561–577. https://www.usenix.                   2022.00082
+     org/conference/osdi18/presentation/moritz                                              [58] Rohit Zambre, Aparna Chandramowlishwaran, and Pavan Balaji. 2018. Scalable
+[39] Adam Morrison and Yehuda Afek. 2013. Fast concurrent queues for x86 processors.             Communication Endpoints for MPI+Threads Applications. In 2018 IEEE 24th
+     In Proceedings of the 18th ACM SIGPLAN Symposium on Principles and Practice of              International Conference on Parallel and Distributed Systems (ICPADS). IEEE, 803–
+     Parallel Programming (Shenzhen, China) (PPoPP ’13). Association for Computing               812. https://ieeexplore.ieee.org/abstract/document/8645059
+     Machinery, New York, NY, USA, 103–112. doi:10.1145/2442516.2442527                     [59] Rohit Zambre, Aparna Chandramowliswharan, and Pavan Balaji. 2020. How
+[40] NVIDIA. 2019. Getting Started with CUDA Graphs. https://developer.nvidia.                   I Learned to Stop Worrying about User-Visible Endpoints and Love MPI. In
+     com/blog/cuda-graphs/                                                                       Proceedings of the 34th ACM International Conference on Supercomputing (New
+[41] NVIDIA. 2025. RDMA Aware Networks Programming User Manual. https:                           York, NY, USA) (ICS ’20). Association for Computing Machinery, 1–13. doi:10.
+     //docs.nvidia.com/networking/display/rdmaawareprogrammingv17                                1145/3392717.3392773
+[42] OFI Working Group (OFIWG). 2024. Libfabric Programmer’s Manual.                        [60] Rohit Zambre, Damodar Sahasrabudhe, Hui Zhou, Martin Berzins, Aparna Chan-
+[43] Thananon Patinyasakdikul, David Eberius, George Bosilca, and Nathan Hjelm.                  dramowlishwaran, and Pavan Balaji. 2021. Logically Parallel Communication for
+     2019. Give MPI Threading a Fair Chance: A Study of Multithreaded MPI Designs.               Fast MPI+Threads Applications. IEEE Transactions on Parallel and Distributed
+     In 2019 IEEE International Conference on Cluster Computing (CLUSTER). 1–11.                 Systems 32, 12 (2021), 3038–3052. doi:10.1109/TPDS.2021.3075157
+     doi:10.1109/CLUSTER.2019.8891015                                                       [61] Hui Zhou, Ken Raffenetti, Yanfei Guo, and Rajeev Thakur. 2022. MPIX Stream:
+[44] Joseph Schuchart, Philipp Samfass, Christoph Niethammer, José Gracia, and                   An Explicit Solution to Hybrid MPI+X Programming. In Proceedings of the 29th
+     George Bosilca. 2021-09-01. Callback-Based Completion Notification Using MPI                European MPI Users’ Group Meeting (Chattanooga, TN, USA) (EuroMPI/USA ’22).
+     Continuations. Parallel Comput. 106 (2021-09-01), 102793. doi:10.1016/j.parco.              Association for Computing Machinery, New York, NY, USA, 1–10. doi:10.1145/
+     2021.102793                                                                                 3555819.3555820
+[45] Pavel Shamis, Manjunath Gorentla Venkata, M. Graham Lopez, Matthew B. Baker,           [62] Xingyu Zhu, Dan Huang, and Yutong Lu. 2023. Enhancing Distributed Graph
+     Oscar Hernandez, Yossi Itigin, Mike Dubman, Gilad Shainer, Richard L. Graham,               Matching Algorithm with MPI RMA based Active Messages. In 2023 9th In-
+     Liran Liss, Yiftah Shahar, Sreeram Potluri, Davide Rossetti, Donald Becker, Dun-            ternational Conference on Computer and Communications (ICCC). 1952–1961.
+     can Poole, Christopher Lamb, Sameer Kumar, Craig Stunkel, George Bosilca, and               doi:10.1109/ICCC59590.2023.10507290
+     Aurelien Bouteiller. 2015. UCX: An Open Source Framework for HPC Network
+     APIs and Beyond. In 2015 IEEE 23rd Annual Symposium on High-Performance
+     Interconnects. 40–43. doi:10.1109/HOTI.2015.13
+[46] Marc Snir. 1998. MPI–the Complete Reference: the MPI core. Vol. 1. MIT press.
+[47] Marc Snir, Hoang-Vu Dang, Omri Mor, and Jiakun Yan. 2023. LCI: A Lightweight
+     Communication Interface v1.7. https://github.com/uiuc-hpc/LC/blob/icpp23/
+     doc/LCI.pdf
+[48] Srinivas Sridharan, James Dinan, and Dhiraj D. Kalamkar. 2014. Enabling Efficient
+     Multithreaded MPI Communication through a Library-Based Implementation
+     of MPI Endpoints. In SC’14: Proceedings of the International Conference for High
+     Performance Computing, Networking, Storage and Analysis. 487–498. doi:10.1109/
+     SC.2014.45
+[49] Trevor Steil, Tahsin Reza, Benjamin Priest, and Roger Pearce. 2023. Embracing
+     Irregular Parallelism in HPC with YGM. In Proceedings of the International Confer-
+     ence for High Performance Computing, Networking, Storage and Analysis (Denver,
+     CO, USA) (SC ’23). Association for Computing Machinery, New York, NY, USA,
+     Article 35, 13 pages. doi:10.1145/3581784.3607103
+[50] Alexander Strack, Christopher Taylor, Patrick Diehl, and Dirk Pflüger. 2024.
+     Experiences Porting Shared and Distributed Applications to Asynchronous Tasks:
+     A Multidimensional FFT Case-Study. In Asynchronous Many-Task Systems and
+     Applications, Patrick Diehl, Joseph Schuchart, Pedro Valero-Lara, and George
+     Bosilca (Eds.). Springer Nature Switzerland, Cham, 111–122.
+[51] Shawn Strande, Haisong Cai, Mahidhar Tatineni, Wayne Pfeiffer, Christopher
+     Irving, Amit Majumdar, Dmitry Mishin, Robert Sinkovits, Mike Norman, Nicole
+     Wolter, Trevor Cooper, Ilkay Altintas, Marty Kandes, Ismael Perez, Manu Shan-
+     tharam, Mary Thomas, Subhashini Sivagnanam, and Thomas Hutton. 2021. Ex-
+     panse: Computing without Boundaries: Architecture, Deployment, and Early
+     Operations Experiences of a Supercomputer Designed for the Rapid Evolution
+     in Science and Engineering. In Practice and Experience in Advanced Research
+     Computing 2021: Evolution Across All Dimensions (Boston, MA, USA) (PEARC ’21).
+     Association for Computing Machinery, New York, NY, USA, Article 47, 4 pages.
+     doi:10.1145/3437359.3465588
+[52] Philippe Swartvagher. 2022. On the Interactions between HPC Task-based Run-
+     time Systems and Communication Libraries. Ph. D. Dissertation. Université de
+     Bordeaux.
+[53] Jiakun Yan, Hartmut Kaiser, and Marc Snir. 2023. Design and Analysis of the Net-
+     work Software Stack of an Asynchronous Many-task System – The LCI parcelport
+     of HPX. In Proceedings of the SC ’23 Workshops of The International Conference
+     on High Performance Computing, Network, Storage, and Analysis (Denver, CO,
+     USA) (SC-W ’23). Association for Computing Machinery, New York, NY, USA,
+     1151–1161. doi:10.1145/3624062.3624598
+
+
+
+
+                                                                                     1055
+SC ’25, November 16–21, 2025, St Louis, MO, USA                                                                             Jiakun Yan and Marc Snir
+
+
+
+                        Appendix: Artifact Description/Artifact Evaluation
+                   Artifact Description (AD)                                   All other software packages are installed with Spack and their
+                                                                            version requirements are embeded in the corresponding Spack
+A Overview of Contributions and Artifacts                                   recipes.
+A.1 Paper’s Main Contributions                                              Datasets / Inputs. The Human chr14 dataset used by the k-mer
+C1 We present a new communication library, the Lightweight                  counting benchmark can be downloaded from the following URL:
+     Communication Interface (LCI), designed to provide more                https://app.globus.org/file-manager?origin_id=a5849b74-699f-409e-
+     efficient asynchronous communication support in multi-                 aea7-0b23a5a12101&origin_path=%2F. We used the combined.fastq
+     threaded environments. We evaluate LCI on microbench-                  dataset in this paper. In addition, the NCBI SRA database contains
+     marks and application-level benchmarks and demonstrate                 many other genome fastq datasets. We do not expect the experiment
+     significant multithreaded performance improvements over                results to be sensitive to the specific dataset used.
+     existing communication libraries.                                         The rotating star dataset used by the OctoTiger benchmark can
+                                                                            be downloaded from the following URL: https://app.globus.org/file-
+A.2     Computational Artifacts                                             manager?origin_id=c5136885-4bd8-4b95-b0be-60eaf26d983d&origin_
+                                                                            path=%2F.
+A1 The LCI library, benchmarks, and scripts (https://doi.org/10.
+     5281/zenodo.16930346).                                                 Installation and Deployment. UPC++ must be manually installed on
+                                                                            the target cluster, which includes a bundled GASNet-EX installation.
+           Artifact ID      Contributions         Related                   Installation scripts are provided for SDSC Expanse and NCSA Delta.
+                            Supported             Paper Elements            We refer readers to their public documents (GASNet-EX Document
+                     𝐴1     𝐶1                    Figure 3-8                https://gasnet.lbl.gov/dist-ex/README; UPC++ Document https:
+                                                                            //bitbucket.org/berkeleylab/upcxx/src/master/INSTALL.md) for in-
+B Artifact Identification                                                   stallation instructions on other platforms After they are successfully
+                                                                            installed, we need to add both UPC++ and GASNet-EX as Spack
+B.1 Computational Artifact 𝐴1                                               external packages.
+Relation To Contributions                                                      We can install LCI and the associated benchmarks with Spack.
+                                                                            The artifact contains relevant spack package recipes and environ-
+The artifact contains the source code of LCI and all benchmarks,
+                                                                            ment recipe for SDSC Expanse and NCSA Delta. Other platforms
+and scripts used to generate the results in the paper.
+                                                                            should require no or only minor changes.
+                                                                               In general, reasonable familiarity with Spack is required. Please
+Expected Results                                                            refer to the Spack document for the details of how to use Spack
+LCI and benchmarks should install correctly on the target system.           (https://spack.readthedocs.io/en/latest/getting_started.html).
+LCI is expected to demonstrate performance comparable to or better
+than existing communication libraries (e.g., MPI, MPIx, GASNet-             Artifact Execution
+EX), depending on the benchmark.                                            The execution workflow for each benchmark is managed by two
+                                                                            Python scripts included in the artifact: run.py and slurm.py. The
+Expected Reproduction Time (in Minutes)                                     run.py script organizes the desired experiments as a list of Python
+Installing LCI and the microbenchmarks with Spack should take               directories (which we refer to as configs) and submits one or
+less than 60 minutes on normal systems. The experiments should              multiple SLURM jobs using slurm.py as the sbatch script. These
+take less than 90 minutes to run.                                           configs are passed to slurm.py via environment variables. The
+                                                                            slurm.py script then parses the configs and runs the correspond-
+Artifact Setup (incl. Inputs)                                               ing experiments with the specified parameters.
+Hardware. A system with InfiniBand, Slingshot-11, RoCE, or any                 Cluster-specific settings (such as cpus_per_node, partition, and
+other interconnects that support libibverbs or libfabric. InfiniBand        account) are encapsulated in a lightweight Python class. To support
+or Slingshot-11 systems are preferred. The artifact contains scripts        a new cluster, you can simply define an additional class with the
+that can be directly executed on SDSC Expanse and NCSA Delta.               appropriate configuration.
+Small modifications are needed to run on other systems.
+                                                                            Artifact Analysis (incl. Outputs)
+Software. The artifact relies on Spack (https://spack.io/) for software     The analysis workflow of each benchmark is driven by two Python
+building and Python for SLURM job submission and result analysis.           scripts available in the artifact: parse.py and draw.py. Once the
+It is recommended to use Spack v0.23 and Python newer than v3.8.            SLURM jobs finish, the parse.py script processes their output files
+    In addition, users need to manually install GASNet-EX (https:           and extracts the relevant data in a csv dataset. The draw.py script
+//gasnet.lbl.gov/) and UPC++ (https://bitbucket.org/berkeleylab/            generates plots based on the dataset.
+upcxx/wiki/Home) for benchmark comparison. The experiment
+results in the paper are generated with GASNet-EX 2025.2.0 and
+UPC++ 2023.9.0.
+
+
+
+
+                                                                     1056
+     LCI: a Lightweight Communication Interface for Efficient Asynchronous Multithreaded Communication                   SC ’25, November 16–21, 2025, St Louis, MO, USA
+
+
+                         Artifact Evaluation (AE)                                            are needed for different benchmarks and configurations. They are
+                                                                                             Spack development environments that build specific packages based
+     C.1 Computational Artifact 𝐴1                                                           on the source code provided in the artifact.
+     Artifact Setup (incl. Inputs)                                                       1   # Download the artifact
+                                                                                         2   wget ...
+     As described in the AD Appendix, UPC++ need to be manually                          3   cd /path/to/artifact
+     installed on the target clusters, and the UPC++ installation contains               4   # Add the custom package recipes
+                                                                                         5   spack repo add path/to/artifact/scripts/spack_env/custom_packages
+     a set of GASNet-EX installation. We provide the installation scripts                6   # Do this for all environments of the corresponding platform
+     for SDSC Expanse and NCSA Delta.                                                    7   spack env activate /path/to/artifact/scripts/spack_env/<
+                                                                                                   platform_name>/<env_name>
+ 1   # For SDSC Expanse                                                                  8   spack concretize
+ 2   path/to/artifact/scripts/install_upcxx/install-upcxx-expanse.sh                     9   # Check the concretized spec. You may want to add some external
+ 3   # For NCSA Delta                                                                              packages and concretize again.
+ 4   path/to/artifact/scripts/install_upcxx/install-upcxx-delta.sh                      10   spack install
+
+     Under the hood, they download the upcxx-utils repository from                             Please refer to the Spack document for the details of how to use
+     Bitbucket and run its contrib/install_upcxx.sh script with ap-                          Spack (https://spack.readthedocs.io/en/latest/getting_started.html).
+     propriate configuration for UPC++ and GASNet-EX. We refer read-
+     ers to their public documents for installation instructions on other                    Artifact Execution
+     platforms. 3                                                                            We use a Python-based workflow to execute the experiments. All
+        After successful installation, both UPC++ and GASNet-EX must                         relevant scripts are located in the artifact/scripts directory.
+     be added as Spack external packages by editing the $HOME/.spack/                        Readers only need to run the run.py script. Under the hood, the
+     packages.yaml file.                                                                     Python scripts will automatically detect the platform, retrieve the
+ 1   packages:                                                                               corresponding platform configuration, and submit the correspond-
+ 2     upcxx:                                                                                ing SLURM jobs to the cluster. The SLURM job script submitted is
+ 3       buildable: false
+ 4       externals:                                                                          slurm.py, which is also a Python script. run.py defines experiment
+ 5       - spec: upcxx@2023.9.0                                                              configurations as a list of dictionaries and passes them to slurm.py
+ 6         prefix: /path/to/home/opt/upcxx-2023.9 # Default path, may                        via environment variables. The slurm.py will then execute the
+           need to be changed
+ 7     gasnet:                                                                               corresponding benchmark with the specified configuration.
+ 8       buildable: false                                                                        The first step is to download the input datasets. The datasets are
+ 9       externals:
+10       - spec: gasnet@2025.2.0
+                                                                                             available at the following URLs.
+11         prefix: /path/to/home/opt/upcxx-2023.9/gasnet.opt # Default                       • Human chr14 dataset (for kmer-counting): https:
+           path, may need to be changed
+                                                                                                //app.globus.org/file-manager?origin_id=a5849b74-699f-
+        Note: GASNet-EX and UPC++ are only needed if you want to                                409e-aea7-0b23a5a12101&origin_path=%2F
+     compare LCI with them. If you only want to evaluate LCI, you can                        • Rotating star dataset (for OctoTiger): https://app.globus.org/file-
+     skip the above steps. Our Spack environment recipes assume that                            manager?origin_id=c5136885-4bd8-4b95-b0be-60eaf26d983d&
+     they are installed, so you need to remove the relevant dependencies                        origin_path=%2F
+     in the environment recipes before proceeding.                                               Use the Globus web interface to transfer datasets to the target
+        LCI and the associated benchmarks can then be installed via                          cluster. For more information, see the Globus user guide: https:
+     Spack. The artifact includes custom Spack package recipes and                           //docs.globus.org/.
+     environment configurations for SDSC Expanse and NCSA Delta.                                 Before running the scripts, update the configuration fields with
+     No or only minor adjustments should be needed for other platforms.                      appropriate values, such as the dataset path and the account to
+        Users are required to include platform-installed slurm, rdma-                        charge. You can perform a global search for FIXME Basic in the
+     core (for Infiniband platforms), and libfabric (for Slingshot-11) as                    artifact/scripts directory to identify the places to make changes.
+     Spack external packages. After running spack concretize, if                                 Once the scripts are configured, a typical execution workflow is
+     additional platform-available packages are detected, it is recom-                       as follows.
+     mended to register them as Spack external packages and rerun                        1   # Run the LCW ping-pong micro-benchmarks (Figure 3-5)
+     spack concretize.                                                                   2   cd /path/to/artifact/scripts/scripts/lcw_pingpong/sc25
+                                                                                         3   ./run.py
+ 1   # Let Spack automatically find all basic packages                                   4   # Run the LCI resource micro-benchmarks (Figure 6)
+ 2   spack external find                                                                 5   cd /path/to/artifact/scripts/scripts/lci/sc25
+ 3   # Find the following required packages                                              6   ./run.py
+ 4   spack external find slurm rdma-core libfabric                                       7   # Run the Kmer-counting benchmark (Figure 7)
+ 5   # Optionally, any other system-installed packages                                   8   cd /path/to/artifact/scripts/scripts/arl/sc25
+ 6   spack external find [packages]                                                      9   ./run.py
+                                                                                        10   # Run the OctoTiger benchmark (Figure 8)
+       We need to add some custom package recipes into Spack. Then,                     11   cd /path/to/artifact/scripts/scripts/octotiger/sc25
+     we can install the spack environments. The artifact contains ten                   12   ./run.py
+     environment recipes, five for each platform. These environments                            If you are using a platform other than the pre-configured ones,
+     3 GASNet-EX Document https://gasnet.lbl.gov/dist-ex/README; UPC++ Document              you must update the platform configuration files before starting
+     https://bitbucket.org/berkeleylab/upcxx/src/master/INSTALL.md                           the workflow. Each platform definition consists of a class that sets
+
+
+
+
+                                                                                 1057
+     SC ’25, November 16–21, 2025, St Louis, MO, USA                           Jiakun Yan and Marc Snir
+
+
+     a few self-explanatory variables (e.g., cpus_per_node, partition,
+     account, etc.).
+ 1   # Tell scripts how to identify your platforms
+ 2   vim path/to/artifact/scripts/include/platform_config_base.py
+ 3   # Create a file containing the actual configuration of your platform
+ 4   vim path/to/artifact/scripts/include/platforms/platform_config_[
+           platform_name].py
+
+     You can perform a global search for the keyword FIXME Platform
+     in the artifact/scripts directory to identify the places to make
+     changes.
+        All SLURM outputs will be stored in the run subdirectory.
+
+     Artifact Analysis (incl. Outputs)
+     In each benchmark directory, there is a parse.py script that parses
+     the slurm output into a CSV file. There is also a draw.py script that
+     generates figures based on the CSV file. Users can run them after
+     the SLURM jobs finish.
+        We typically download the log files and run the analysis scripts
+     on a local machine, since the cluster-installed Python may not
+     include all required packages.
+ 1   # Analyze the LCW ping-pong micro-benchmarks (Figure 3-5)
+ 2   cd /path/to/artifact/scripts/scripts/lcw_pingpong/sc25
+ 3   ./parse.py run
+ 4   ./draw.py data/run.csv
+ 5   # Analyze the LCI resource micro-benchmarks (Figure 6)
+ 6   cd /path/to/artifact/scripts/scripts/lci/sc25
+ 7   ./parse.py run
+ 8   ./draw.py data/run.csv
+ 9   # Analyze the Kmer-counting benchmark (Figure 7)
+10   cd /path/to/artifact/scripts/scripts/arl/sc25
+11   ./parse.py run
+12   ./draw.py data/run.csv
+13   # Analyze the OctoTiger benchmark (Figure 8)
+14   cd /path/to/artifact/scripts/scripts/octotiger/sc25
+15   ./parse.py run
+16   ./draw.py data/run.csv
+
+     All parsed CSV files are stored in the data directory. All generated
+     figures are saved in the draw subdirectory.
+
+
+
+
+                                                                        1058
+LCI: a Lightweight Communication Interface for Efficient Asynchronous Multithreaded Communication                                SC ’25, November 16–21, 2025, St Louis, MO, USA
+
+
+
+                                                           Reproducibility Report
+D      Overview of Reproduction of Artifacts                                                  this review and the compute resources available to the reviewers may have prevented
+The following table provides an overview of each computational                                a positive outcome. Furthermore, reviewers assess the reproducibility of the artifacts
+artifact’s reproducibility status. Artifact IDs correspond to those in                        provided by the authors; however, they are not accountable for verifying that the
+the AD/AE Appendices.                                                                         artifacts support the main claims of the paper.
+
+
+          Artifact ID          Available       Functional        Reproduced
+               𝐴1                   •                 •                  ◦
+       Badge awarded               yes              yes                 no
+
+E Reproduction of Computational Artifacts
+E.1 Timeline
+The artifact evaluation was conducted from August 29, 2025, to
+September 5, 2025.
+
+E.2      Computational Environment and Resources
+The artifact evaluation experiments were performed on a Slurm
+cluster with an InfiniBand interconnect.
+
+E.3      Details on Artifact Reproduction
+The artifact containing all the relevant scripts have been archived
+on Zenodo and could be run on our platform, justifying the award
+of the “Artifact Available” and “Artifacts Evaluated-Functional”
+badges.
+   The Artifact Setup step was reproduced without issue by fol-
+lowing the instructions detailed in the document. Note that some
+versions of Spack later than the recommended v0.23 will encounter
+an error. We were also able to configure the scripts for our platform
+and to run them. As suggested in the artifact, we then exported the
+resulting run/ output to a local machine to run the analysis step.
+   Unfortunately, reproducing the artifact analysis was unsuccess-
+ful and running the parse.py scripts resulted in an error in all
+four experiments. We were able to identify the problem in the case
+of the “LCW ping-pong” benchmark, as the Slurm jobs requested
+more processors than were available, despite our configuration file
+including the number of cores available on the nodes. This resulted
+in unexpected error lines in the output files. We could not identify
+any obvious issues with the other output files. As such, we were
+not able to reproduce the expected behavior and can not award the
+“Results Reproduced” badge.
+   We thank the authors for the efforts spent in preparing the
+artifact, and we wish them the best of luck for their future artifacts.
+
+
+
+    Disclaimer: This Reproducibility Report was crafted by volunteers with the goal
+of enhancing reproducibility in our research domain. The time period allocated for the
+reproducibility analysis was constrained by paper notification deadlines and camera-
+ready submission dates. Furthermore, the compute hours in the shared infrastructure
+(e.g., Chameleon Cloud) available to the authors of this report were limited and re-
+stricted the scope and quantity of experiments in the review phase. Consequently, the
+inability to reproduce certain artifacts within this evaluation should not be interpreted
+as definitive evidence of their irreproducibility. Limitations in the time allocated to
+
+
+
+
+                                                                                       1059
+

@@ -1,0 +1,22 @@
+ArgsParser: op = 0(send)
+ArgsParser: ndevices = 1
+ArgsParser: nthreads = 10
+ArgsParser: min-size = 1024
+ArgsParser: max-size = 1024
+ArgsParser: niters = 1000
+ArgsParser: test-mode = 0
+ArgsParser: pin-thread = 0
+ArgsParser: nprgthreads = 0
+ArgsParser: send-window = 1
+ArgsParser: recv-window = 1
+ArgsParser: compute-us = 0
+ArgsParser: compute-us-std = 0
+ArgsParser: max-progress-steps = 1000
+====================================
+Message size (B): 1024
+Total time (s): 0.176435
+Latency (us): 176.435
+Message Rate (K/s): 56.678
+Bandwidth (MB/s): 58.0383
+[1794954785.278868] [compute01:171040:0]           mpool.c:54   UCX  WARN  object 0x11ce7c0 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954137.031998] [compute05:90005:0]           mpool.c:54   UCX  WARN  object 0x1910700 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests

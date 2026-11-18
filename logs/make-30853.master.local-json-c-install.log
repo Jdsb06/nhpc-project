@@ -1,0 +1,14 @@
+make[2]: Entering directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/modules/json-c'
+Making install in .
+make[3]: Entering directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/modules/json-c'
+make[4]: Entering directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/modules/json-c'
+make[4]: Leaving directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/modules/json-c'
+make[3]: Leaving directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/modules/json-c'
+Making install in tests
+make[3]: Entering directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/modules/json-c/tests'
+make[4]: Entering directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/modules/json-c/tests'
+make[4]: Nothing to be done for `install-exec-am'.
+make[4]: Nothing to be done for `install-data-am'.
+make[4]: Leaving directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/modules/json-c/tests'
+make[3]: Leaving directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/modules/json-c/tests'
+make[2]: Leaving directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/modules/json-c'

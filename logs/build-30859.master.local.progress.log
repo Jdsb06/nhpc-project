@@ -1,0 +1,37 @@
+2026-11-18T02:35:45+0530
+compute00.local
+tar: generated/lci_binding_pre.hpp: time stamp 2026-11-18 03:12:40 is 2195.56492329 s in the future
+tar: generated/lci_binding_post.hpp: time stamp 2026-11-18 03:12:40 is 2195.56355602 s in the future
+tar: generated/binding.cpp: time stamp 2026-11-18 03:12:40 is 2195.563245673 s in the future
+tar: generated: time stamp 2026-11-18 03:12:40 is 2195.01363068 s in the future
+g++ (GCC) 9.3.1 20200408 (Red Hat 9.3.1-2)
+Copyright (C) 2019 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+TOOLCHAIN_OK
+cmake version 3.19.4
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+<stdin>: In function 'int main()':
+<stdin>:2:31: error: 'ibv_td_init_attr' was not declared in this scope; did you mean 'ibv_qp_init_attr'?
+fatal: Not a git repository: ../.git/modules/lci
+-- Could NOT find PMI (missing: PMI_LIBRARY PMI_INCLUDE_DIR) 
+-- Could NOT find PMI2 (missing: PMI2_LIBRARY PMI2_INCLUDE_DIR) 
+-- Could NOT find PMIx (missing: PMIX_LIBRARY PMIX_INCLUDE_DIR) 
+-- Looking for network backends 
+-- Looking for ibv backend
+-- Found IBV backend
+-- Could NOT find PAPI (missing: PAPI_LIBRARY PAPI_INCLUDE_DIR) 
+-- Could NOT find Python3 (missing: Python3_EXECUTABLE Interpreter) (Required is at least version "3.8")
+    Reason given by package: 
+        Interpreter: Wrong major version for the interpreter "/usr/bin/python"
+
+CMake Warning at src/binding/CMakeLists.txt:7 (message):
+  Python executable not found
+
+
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/IMT2024022/lci-build-30845.master.local/build/lci
+COMPILATION_LOG_LOCAL=/tmp/IMT2024022/lci-build-30845.master.local/make-30859.master.local-lci--j.log

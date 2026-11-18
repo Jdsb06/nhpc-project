@@ -1,0 +1,20 @@
+[
+  {
+    "stdout": "results/run-30870.master.local/f3_lci2_per-process_1_8_validation_0.out",
+    "phase": "validation",
+    "returncode": 255,
+    "reason": "failed validation"
+  },
+  {
+    "stdout": "results/run-30870.master.local/f4_lci2_shared_4_8_validation_0.out",
+    "phase": "validation",
+    "returncode": 255,
+    "reason": "failed validation"
+  },
+  {
+    "stdout": "results/run-30870.master.local/f4_lci2_dedicated_4_8_validation_0.out",
+    "phase": "validation",
+    "returncode": 255,
+    "reason": "failed validation"
+  }
+]

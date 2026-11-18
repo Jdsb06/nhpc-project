@@ -1,0 +1,10 @@
+PLACEMENT rank=0 host=compute01.local cpus=0
+PLACEMENT rank=1 host=compute05.local cpus=0
+lcw_pingpong_mt: /tmp/IMT2024022/lci-build-30845.master.local/src/lcw/examples/pingpong_mt.cpp:291: void worker_thread_fn(int): Assertion `rreq.device == device.device' failed.
+[proxy:0@compute01.local] HYD_pmcd_pmip_control_cmd_cb (/tmp/IMT2024022/lci-build-30845.master.local/src/mpich-4.3.0/src/pm/hydra/proxy/pmip_cb.c:487): assert (!closed) failed
+[proxy:0@compute01.local] HYDT_dmxu_poll_wait_for_event (/tmp/IMT2024022/lci-build-30845.master.local/src/mpich-4.3.0/src/pm/hydra/lib/tools/demux/demux_poll.c:76): callback returned error status
+[proxy:0@compute01.local] main (/tmp/IMT2024022/lci-build-30845.master.local/src/mpich-4.3.0/src/pm/hydra/proxy/pmip.c:122): demux engine error waiting for event
+[mpiexec@compute01.local] HYDT_bscu_wait_for_completion (/tmp/IMT2024022/lci-build-30845.master.local/src/mpich-4.3.0/src/pm/hydra/lib/tools/bootstrap/utils/bscu_wait.c:109): one of the processes terminated badly; aborting
+[mpiexec@compute01.local] HYDT_bsci_wait_for_completion (/tmp/IMT2024022/lci-build-30845.master.local/src/mpich-4.3.0/src/pm/hydra/lib/tools/bootstrap/src/bsci_wait.c:21): launcher returned error waiting for completion
+[mpiexec@compute01.local] HYD_pmci_wait_for_completion (/tmp/IMT2024022/lci-build-30845.master.local/src/mpich-4.3.0/src/pm/hydra/mpiexec/pmiserv_pmci.c:189): launcher returned error waiting for completion
+[mpiexec@compute01.local] main (/tmp/IMT2024022/lci-build-30845.master.local/src/mpich-4.3.0/src/pm/hydra/mpiexec/mpiexec.c:260): process manager error waiting for completion

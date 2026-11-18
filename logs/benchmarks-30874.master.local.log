@@ -1,0 +1,11 @@
+START f3_lci2_per-process_1_8 validation 0
+START f3_mpi_per-process_1_8 validation 0
+START f4_lci2_shared_4_8 validation 0
+START f4_lci2_dedicated_4_8 validation 0
+START f4_mpi_shared_4_8 validation 0
+START f4_mpi_dedicated-vci_4_8 validation 0
+START f5_lci2_shared_10_1048576 validation 0
+START f5_lci2_dedicated_10_1048576 validation 0
+START f5_mpi_shared_10_1048576 validation 0
+START f5_mpi_dedicated-vci_10_1048576 validation 0
+BENCHMARKS_SUCCESS

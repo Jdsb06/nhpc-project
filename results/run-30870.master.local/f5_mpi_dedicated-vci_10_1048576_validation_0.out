@@ -1,0 +1,40 @@
+ArgsParser: op = 0(send)
+ArgsParser: ndevices = 10
+ArgsParser: nthreads = 10
+ArgsParser: min-size = 1048576
+ArgsParser: max-size = 1048576
+ArgsParser: niters = 32
+ArgsParser: test-mode = 1
+ArgsParser: pin-thread = 0
+ArgsParser: nprgthreads = 0
+ArgsParser: send-window = 1
+ArgsParser: recv-window = 1
+ArgsParser: compute-us = 0
+ArgsParser: compute-us-std = 0
+ArgsParser: max-progress-steps = 1000
+====================================
+Message size (B): 1048576
+Total time (s): 1.08667
+Latency (us): 33958.3
+Message Rate (K/s): 0.294478
+Bandwidth (MB/s): 308.783
+[1794952294.033384] [compute01:162036:0]           mpool.c:54   UCX  WARN  object 0x11c3c00 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794951645.793178] [compute05:64963:0]           mpool.c:54   UCX  WARN  object 0x113ce40 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794952294.157837] [compute01:162036:0]           mpool.c:54   UCX  WARN  object 0x150fc40 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794951645.922295] [compute05:64963:0]           mpool.c:54   UCX  WARN  object 0x1468400 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794951646.052183] [compute05:64963:0]           mpool.c:54   UCX  WARN  object 0x1454180 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794952294.296172] [compute01:162036:0]           mpool.c:54   UCX  WARN  object 0x14fb980 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794951646.184565] [compute05:64963:0]           mpool.c:54   UCX  WARN  object 0x1e44940 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794952294.430514] [compute01:162036:0]           mpool.c:54   UCX  WARN  object 0x1d7a580 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794951646.318258] [compute05:64963:0]           mpool.c:54   UCX  WARN  object 0x1e4e980 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794952294.572719] [compute01:162036:0]           mpool.c:54   UCX  WARN  object 0x1d845c0 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794952294.708238] [compute01:162036:0]           mpool.c:54   UCX  WARN  object 0x1d8e640 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794951646.466605] [compute05:64963:0]           mpool.c:54   UCX  WARN  object 0x1e58a00 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794951646.597578] [compute05:64963:0]           mpool.c:54   UCX  WARN  object 0x1e62a40 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794952294.843283] [compute01:162036:0]           mpool.c:54   UCX  WARN  object 0x1d98680 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794951646.722463] [compute05:64963:0]           mpool.c:54   UCX  WARN  object 0x1e6cac0 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794952294.976193] [compute01:162036:0]           mpool.c:54   UCX  WARN  object 0x1da2700 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794951646.860371] [compute05:64963:0]           mpool.c:54   UCX  WARN  object 0x1e76b00 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794952295.108991] [compute01:162036:0]           mpool.c:54   UCX  WARN  object 0x1dac740 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794951646.988722] [compute05:64963:0]           mpool.c:54   UCX  WARN  object 0x1e80b80 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794952295.243282] [compute01:162036:0]           mpool.c:54   UCX  WARN  object 0x1db67c0 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests

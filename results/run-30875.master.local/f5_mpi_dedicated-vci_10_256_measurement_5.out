@@ -1,0 +1,40 @@
+ArgsParser: op = 0(send)
+ArgsParser: ndevices = 10
+ArgsParser: nthreads = 10
+ArgsParser: min-size = 256
+ArgsParser: max-size = 256
+ArgsParser: niters = 1000
+ArgsParser: test-mode = 0
+ArgsParser: pin-thread = 0
+ArgsParser: nprgthreads = 0
+ArgsParser: send-window = 1
+ArgsParser: recv-window = 1
+ArgsParser: compute-us = 0
+ArgsParser: compute-us-std = 0
+ArgsParser: max-progress-steps = 1000
+====================================
+Message size (B): 256
+Total time (s): 0.0191788
+Latency (us): 19.1788
+Message Rate (K/s): 521.408
+Bandwidth (MB/s): 133.481
+[1794954109.478078] [compute05:88772:0]           mpool.c:54   UCX  WARN  object 0x1467e00 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954757.728599] [compute01:170641:0]           mpool.c:54   UCX  WARN  object 0x1607c00 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954109.604675] [compute05:88772:0]           mpool.c:54   UCX  WARN  object 0x1793800 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954757.857361] [compute01:170641:0]           mpool.c:54   UCX  WARN  object 0x1953c00 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954109.731476] [compute05:88772:0]           mpool.c:54   UCX  WARN  object 0x177f540 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954757.978955] [compute01:170641:0]           mpool.c:54   UCX  WARN  object 0x193f940 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954758.093275] [compute01:170641:0]           mpool.c:54   UCX  WARN  object 0x21d19c0 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954109.868516] [compute05:88772:0]           mpool.c:54   UCX  WARN  object 0x20fb280 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954758.214090] [compute01:170641:0]           mpool.c:54   UCX  WARN  object 0x21dba40 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954109.999349] [compute05:88772:0]           mpool.c:54   UCX  WARN  object 0x2105300 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954758.337364] [compute01:170641:0]           mpool.c:54   UCX  WARN  object 0x21e5a80 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954110.126870] [compute05:88772:0]           mpool.c:54   UCX  WARN  object 0x210f340 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954758.452754] [compute01:170641:0]           mpool.c:54   UCX  WARN  object 0x21efb00 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954110.255314] [compute05:88772:0]           mpool.c:54   UCX  WARN  object 0x21193c0 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954758.577312] [compute01:170641:0]           mpool.c:54   UCX  WARN  object 0x21f9b40 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954110.381678] [compute05:88772:0]           mpool.c:54   UCX  WARN  object 0x2123400 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954758.701809] [compute01:170641:0]           mpool.c:54   UCX  WARN  object 0x2203bc0 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954110.514357] [compute05:88772:0]           mpool.c:54   UCX  WARN  object 0x212d480 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954758.829572] [compute01:170641:0]           mpool.c:54   UCX  WARN  object 0x220dc00 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954110.636805] [compute05:88772:0]           mpool.c:54   UCX  WARN  object 0x21374c0 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests

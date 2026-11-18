@@ -1,0 +1,12 @@
+#!/bin/bash
+#PBS -N lci_build_resume
+#PBS -q workq
+#PBS -l select=1:ncpus=8:mpiprocs=1:mem=12gb:host=compute00
+#PBS -l walltime=02:00:00
+#PBS -S /bin/bash
+#PBS -o /home/student4/IMT2024022/lci-reproduction/logs/resume-build.pbs.out
+#PBS -e /home/student4/IMT2024022/lci-reproduction/logs/resume-build.pbs.err
+#PBS -m n
+test ! -f /home/student4/IMT2024022/lci-reproduction/build/BUILD_SUCCESS || exit 0
+export NHPC_BUILD_WORK=/tmp/IMT2024022/lci-build-30845.master.local
+exec bash /home/student4/IMT2024022/lci-reproduction/scripts/build.sh

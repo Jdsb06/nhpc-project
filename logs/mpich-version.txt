@@ -1,0 +1,11 @@
+MPICH Version:      4.3.0
+MPICH Release date: Mon Feb  3 09:09:47 AM CST 2025
+MPICH ABI:          17:0:5
+MPICH Device:       ch4:ucx
+MPICH configure:    --prefix=/home/student4/IMT2024022/lci-reproduction/install/mpi --with-device=ch4:ucx --with-ucx=/home/student4/IMT2024022/lci-reproduction/install/ucx --enable-thread-cs=per-vci --with-ch4-max-vcis=32 --disable-fortran --disable-cxx --disable-romio --with-pm=hydra --with-hwloc=embedded --without-cuda --without-ze
+MPICH CC:           gcc     -O2
+MPICH CXX:          g++  
+MPICH F77:            
+MPICH FC:             
+MPICH features:     threadcomm
+

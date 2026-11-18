@@ -1,0 +1,2 @@
+compute01.local
+compute05.local

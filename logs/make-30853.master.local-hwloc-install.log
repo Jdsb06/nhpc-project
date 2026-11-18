@@ -1,0 +1,22 @@
+make[2]: Entering directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/modules/hwloc'
+Making install in include
+make[3]: Entering directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/modules/hwloc/include'
+make[4]: Entering directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/modules/hwloc/include'
+make[4]: Nothing to be done for `install-exec-am'.
+make[4]: Leaving directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/modules/hwloc/include'
+make[3]: Leaving directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/modules/hwloc/include'
+Making install in hwloc
+make[3]: Entering directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/modules/hwloc/hwloc'
+make[4]: Entering directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/modules/hwloc/hwloc'
+/usr/bin/make  install-exec-hook
+make[5]: Entering directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/modules/hwloc/hwloc'
+make[5]: Nothing to be done for `install-exec-hook'.
+make[5]: Leaving directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/modules/hwloc/hwloc'
+make[4]: Leaving directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/modules/hwloc/hwloc'
+make[3]: Leaving directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/modules/hwloc/hwloc'
+make[3]: Entering directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/modules/hwloc'
+make[4]: Entering directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/modules/hwloc'
+make[4]: Nothing to be done for `install-exec-am'.
+make[4]: Leaving directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/modules/hwloc'
+make[3]: Leaving directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/modules/hwloc'
+make[2]: Leaving directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/modules/hwloc'

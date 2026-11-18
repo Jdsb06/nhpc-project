@@ -1,0 +1,20 @@
+#!/bin/bash
+#PBS -N lci_inspect
+#PBS -q workq
+#PBS -l select=2:ncpus=1:mpiprocs=1
+#PBS -l place=scatter
+#PBS -l walltime=00:03:00
+#PBS -S /bin/bash
+#PBS -o /home/student4/IMT2024022/lci-reproduction/logs/inspect.out
+#PBS -e /home/student4/IMT2024022/lci-reproduction/logs/inspect.err
+#PBS -m n
+set -euo pipefail
+export LC_ALL=C
+ROOT=/home/student4/IMT2024022/lci-reproduction
+cd "$ROOT"
+export TMPDIR="$ROOT/tmp"
+sort -u "$PBS_NODEFILE" > logs/inspect.nodes
+while read -r node; do
+  ssh -n "$node" "cd '$ROOT'; hostname; test -r jobs/inspect.pbs; lscpu; numactl --hardware; ibv_devinfo; cat /sys/class/infiniband/*/ports/1/rate; ulimit -a; ls /opt/rh/devtoolset-9/root/usr/bin/g++ /opt/apps/cmake-3.19.4/bin/cmake; cat /sys/class/infiniband/*/device/numa_node; mount | sed -n '/ on \/home /p'" > "logs/compute-$node.txt" 2>&1
+done < logs/inspect.nodes
+echo INSPECTION_SUCCESS

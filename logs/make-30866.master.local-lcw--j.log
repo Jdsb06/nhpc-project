@@ -1,0 +1,25 @@
+Scanning dependencies of target mpi_hello_world
+[  5%] Building CXX object examples/mpi/CMakeFiles/mpi_hello_world.dir/mpi_hello_world.cpp.o
+[ 11%] Linking CXX executable lcw_mpi_hello_world
+[ 11%] Built target mpi_hello_world
+Scanning dependencies of target lcw
+[ 41%] Building CXX object src/CMakeFiles/lcw.dir/util/spinlock.cpp.o
+[ 41%] Building CXX object src/CMakeFiles/lcw.dir/lcw.cpp.o
+[ 41%] Building CXX object src/CMakeFiles/lcw.dir/backend/backend.cpp.o
+[ 41%] Building CXX object src/CMakeFiles/lcw.dir/logger/logger.cpp.o
+[ 41%] Building CXX object src/CMakeFiles/lcw.dir/env.cpp.o
+[ 47%] Building CXX object src/CMakeFiles/lcw.dir/util/pcounter.cpp.o
+[ 58%] Building CXX object src/CMakeFiles/lcw.dir/backend/lci2/backend_lci2.cpp.o
+[ 58%] Building CXX object src/CMakeFiles/lcw.dir/backend/mpi/backend_mpi.cpp.o
+[ 70%] Building CXX object src/CMakeFiles/lcw.dir/backend/mpi/comp_manager/manager_cont.cpp.o
+[ 70%] Building CXX object src/CMakeFiles/lcw.dir/backend/mpi/comp_manager/manager_req.cpp.o
+[ 76%] Linking CXX shared library liblcw.so
+[ 76%] Built target lcw
+Scanning dependencies of target hello_world
+[ 82%] Building CXX object examples/CMakeFiles/hello_world.dir/hello_world.cpp.o
+[ 88%] Linking CXX executable lcw_hello_world
+Scanning dependencies of target pingpong_mt
+[ 94%] Building CXX object examples/CMakeFiles/pingpong_mt.dir/pingpong_mt.cpp.o
+[ 94%] Built target hello_world
+[100%] Linking CXX executable lcw_pingpong_mt
+[100%] Built target pingpong_mt

@@ -1,0 +1,64 @@
+Makefile:16279: warning: overriding recipe for target `lib/libmpi.la'
+Makefile:13007: warning: ignoring old recipe for target `lib/libmpi.la'
+make  all-recursive
+make[1]: Entering directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi'
+Makefile:16279: warning: overriding recipe for target `lib/libmpi.la'
+Makefile:13007: warning: ignoring old recipe for target `lib/libmpi.la'
+Making all in src/mpl
+make[2]: Entering directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/src/mpl'
+make[2]: Nothing to be done for `all'.
+make[2]: Leaving directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/src/mpl'
+Making all in /tmp/IMT2024022/lci-build-30845.master.local/build/mpi/modules/hwloc
+make[2]: Entering directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/modules/hwloc'
+Making all in include
+make[3]: Entering directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/modules/hwloc/include'
+make[3]: Nothing to be done for `all'.
+make[3]: Leaving directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/modules/hwloc/include'
+Making all in hwloc
+make[3]: Entering directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/modules/hwloc/hwloc'
+make[3]: Nothing to be done for `all'.
+make[3]: Leaving directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/modules/hwloc/hwloc'
+make[3]: Entering directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/modules/hwloc'
+make[3]: Nothing to be done for `all-am'.
+make[3]: Leaving directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/modules/hwloc'
+make[2]: Leaving directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/modules/hwloc'
+Making all in /tmp/IMT2024022/lci-build-30845.master.local/build/mpi/modules/json-c
+make[2]: Entering directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/modules/json-c'
+/usr/bin/make  all-recursive
+make[3]: Entering directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/modules/json-c'
+Making all in .
+make[4]: Entering directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/modules/json-c'
+make[4]: Leaving directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/modules/json-c'
+Making all in tests
+make[4]: Entering directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/modules/json-c/tests'
+make[4]: Nothing to be done for `all'.
+make[4]: Leaving directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/modules/json-c/tests'
+make[3]: Leaving directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/modules/json-c'
+make[2]: Leaving directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/modules/json-c'
+Making all in modules/yaksa
+make[2]: Entering directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/modules/yaksa'
+make[2]: Leaving directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/modules/yaksa'
+Making all in src/pmi
+make[2]: Entering directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/src/pmi'
+make[3]: Entering directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/src/pmi'
+make[3]: Leaving directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/src/pmi'
+make[2]: Leaving directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/src/pmi'
+Making all in src/pm/hydra
+make[2]: Entering directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/src/pm/hydra'
+/usr/bin/make  all-recursive
+make[3]: Entering directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/src/pm/hydra'
+Making all in .
+make[4]: Entering directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/src/pm/hydra'
+make[4]: Leaving directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/src/pm/hydra'
+make[3]: Leaving directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/src/pm/hydra'
+make[2]: Leaving directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/src/pm/hydra'
+Making all in .
+make[2]: Entering directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi'
+Makefile:16279: warning: overriding recipe for target `lib/libmpi.la'
+Makefile:13007: warning: ignoring old recipe for target `lib/libmpi.la'
+make[2]: Leaving directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi'
+Making all in examples
+make[2]: Entering directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/examples'
+make[2]: Nothing to be done for `all'.
+make[2]: Leaving directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/examples'
+make[1]: Leaving directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi'

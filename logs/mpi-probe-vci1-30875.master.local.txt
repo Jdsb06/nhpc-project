@@ -1,0 +1,25 @@
+[1794953000.187968] [compute01:162608:0]     ucp_context.c:2190 UCX  INFO  Version 1.17.0 (loaded from /home/student4/IMT2024022/lci-reproduction/install/ucx/lib/libucp.so.0)
+[1794953000.270197] [compute01:162608:0]          parser.c:2314 UCX  INFO  UCX_* env variables: UCX_LOG_LEVEL=info UCX_WARN_UNUSED_ENV_VARS=n UCX_TLS=rc,sm,self UCX_NET_DEVICES=mlx5_0:1 UCX_POSIX_DIR=/tmp/IMT2024022/lci-runtime-30875.master.local
+[1794952352.171156] [compute05:65830:0]     ucp_context.c:2190 UCX  INFO  Version 1.17.0 (loaded from /home/student4/IMT2024022/lci-reproduction/install/ucx/lib/libucp.so.0)
+[1794952352.254413] [compute05:65830:0]          parser.c:2314 UCX  INFO  UCX_* env variables: UCX_LOG_LEVEL=info UCX_WARN_UNUSED_ENV_VARS=n UCX_TLS=rc,sm,self UCX_NET_DEVICES=mlx5_0:1 UCX_POSIX_DIR=/tmp/IMT2024022/lci-runtime-30875.master.local
+[1794953000.517257] [compute01:162608:0]      ucp_worker.c:1888 UCX  INFO    ucp_context_0 self cfg#0 tag(self/memory rc_verbs/mlx5_0:1)  rma(self/memory)  am(self/memory rc_verbs/mlx5_0:1)
+[1794952352.274837] [compute05:65830:0]      ucp_worker.c:1888 UCX  INFO    ucp_context_0 inter-node cfg#0 tag(rc_verbs/mlx5_0:1)  rma(rc_verbs/mlx5_0:1)  am(rc_verbs/mlx5_0:1)
+[1794952352.282295] [compute05:65830:0]      ucp_worker.c:1888 UCX  INFO    ucp_context_0 self cfg#1 tag(self/memory rc_verbs/mlx5_0:1)  rma(self/memory)  am(self/memory rc_verbs/mlx5_0:1)
+[1794953000.534880] [compute01:162608:0]      ucp_worker.c:1888 UCX  INFO    ucp_context_0 inter-node cfg#1 tag(rc_verbs/mlx5_0:1)  rma(rc_verbs/mlx5_0:1)  am(rc_verbs/mlx5_0:1)
+rank=0 size=2 host=compute01.local thread_provided=3 required=3
+MPICH Version:      4.3.0
+MPICH Release date: Mon Feb  3 09:09:47 AM CST 2025
+MPICH ABI:          17:0:5
+MPICH Device:       ch4:ucx
+MPICH configure:    --prefix=/home/student4/IMT2024022/lci-reproduction/install/mpi --with-device=ch4:ucx --with-ucx=/home/student4/IMT2024022/lci-reproduction/install/ucx --enable-thread-cs=per-vci --with-ch4-max-vcis=32 --disable-fortran --disable-cxx --disable-romio --with-pm=hydra --with-hwloc=embedded --without-cuda --without-ze
+MPICH CC:           gcc     -O2
+MPICH CXX:          g++  
+MPICH F77:            
+MPICH FC:             
+MPICH features:     threadcomm
+
+rank=1 size=2 host=compute05.local thread_provided=3 required=3
+rank=0 actual_CH4_NUM_VCIS=1 requested=1
+rank=1 actual_CH4_NUM_VCIS=1 requested=1
+rank=0 CORRECTNESS_PASS
+rank=1 CORRECTNESS_PASS

@@ -1,0 +1,5 @@
+# Library version: 1.17.0
+# Library path: /home/student4/IMT2024022/lci-reproduction/install/ucx/lib/libucs.so.0
+# API headers version: 1.17.0
+# Git branch '', revision 4ef9a09
+# Configured with: --prefix=/home/student4/IMT2024022/lci-reproduction/install/ucx --without-cuda --without-rocm --without-java --without-go --enable-mt --disable-doxygen-doc --disable-doxygen-man --disable-doxygen-dot --with-verbs=/usr --without-knem --without-xpmem --disable-cma

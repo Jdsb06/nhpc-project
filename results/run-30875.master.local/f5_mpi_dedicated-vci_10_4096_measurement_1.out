@@ -1,0 +1,40 @@
+ArgsParser: op = 0(send)
+ArgsParser: ndevices = 10
+ArgsParser: nthreads = 10
+ArgsParser: min-size = 4096
+ArgsParser: max-size = 4096
+ArgsParser: niters = 1000
+ArgsParser: test-mode = 0
+ArgsParser: pin-thread = 0
+ArgsParser: nprgthreads = 0
+ArgsParser: send-window = 1
+ArgsParser: recv-window = 1
+ArgsParser: compute-us = 0
+ArgsParser: compute-us-std = 0
+ArgsParser: max-progress-steps = 1000
+====================================
+Message size (B): 4096
+Total time (s): 0.0154284
+Latency (us): 15.4284
+Message Rate (K/s): 648.156
+Bandwidth (MB/s): 2654.85
+[1794954841.967408] [compute01:171647:0]           mpool.c:54   UCX  WARN  object 0x1dcfe40 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954193.725399] [compute05:91871:0]           mpool.c:54   UCX  WARN  object 0xffdbc0 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954842.096883] [compute01:171647:0]           mpool.c:54   UCX  WARN  object 0x211b9c0 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954193.851519] [compute05:91871:0]           mpool.c:54   UCX  WARN  object 0x1329640 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954842.223028] [compute01:171647:0]           mpool.c:54   UCX  WARN  object 0x2107740 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954193.978322] [compute05:91871:0]           mpool.c:54   UCX  WARN  object 0x1315380 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954842.338880] [compute01:171647:0]           mpool.c:54   UCX  WARN  object 0x295c500 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954194.113309] [compute05:91871:0]           mpool.c:54   UCX  WARN  object 0x1c99180 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954842.457510] [compute01:171647:0]           mpool.c:54   UCX  WARN  object 0x2966580 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954194.246001] [compute05:91871:0]           mpool.c:54   UCX  WARN  object 0x1ca3200 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954842.571675] [compute01:171647:0]           mpool.c:54   UCX  WARN  object 0x29705c0 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954194.373187] [compute05:91871:0]           mpool.c:54   UCX  WARN  object 0x1cad240 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954842.692408] [compute01:171647:0]           mpool.c:54   UCX  WARN  object 0x297a640 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954194.494423] [compute05:91871:0]           mpool.c:54   UCX  WARN  object 0x1cb72c0 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954842.816103] [compute01:171647:0]           mpool.c:54   UCX  WARN  object 0x2984680 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954194.621905] [compute05:91871:0]           mpool.c:54   UCX  WARN  object 0x1cc1300 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954842.939860] [compute01:171647:0]           mpool.c:54   UCX  WARN  object 0x298e700 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954194.754839] [compute05:91871:0]           mpool.c:54   UCX  WARN  object 0x1ccb380 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954843.063864] [compute01:171647:0]           mpool.c:54   UCX  WARN  object 0x2998740 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954194.887996] [compute05:91871:0]           mpool.c:54   UCX  WARN  object 0x1cd53c0 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests

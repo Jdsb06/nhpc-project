@@ -1,0 +1,28 @@
+ArgsParser: op = 2(put)
+ArgsParser: ndevices = 4
+ArgsParser: nthreads = 4
+ArgsParser: min-size = 8
+ArgsParser: max-size = 8
+ArgsParser: niters = 100000
+ArgsParser: test-mode = 0
+ArgsParser: pin-thread = 0
+ArgsParser: nprgthreads = 0
+ArgsParser: send-window = 1
+ArgsParser: recv-window = 1
+ArgsParser: compute-us = 0
+ArgsParser: compute-us-std = 0
+ArgsParser: max-progress-steps = 1000
+====================================
+Message size (B): 8
+Total time (s): 0.457574
+Latency (us): 4.57574
+Message Rate (K/s): 874.175
+Bandwidth (MB/s): 6.9934
+[1794952738.971800] [compute05:76721:0]           mpool.c:54   UCX  WARN  object 0x15ec9c0 {{cb|rcv_tag} recv length 8 host memory} was not returned to mpool ucp_requests
+[1794953387.216321] [compute01:166368:0]           mpool.c:54   UCX  WARN  object 0x17cf800 {{cb|rcv_tag} recv length 8 host memory} was not returned to mpool ucp_requests
+[1794952739.015033] [compute05:76721:0]           mpool.c:54   UCX  WARN  object 0x1725fc0 {{cb|rcv_tag} recv length 8 host memory} was not returned to mpool ucp_requests
+[1794953387.260150] [compute01:166368:0]           mpool.c:54   UCX  WARN  object 0x1b416c0 {{cb|rcv_tag} recv length 8 host memory} was not returned to mpool ucp_requests
+[1794953387.303974] [compute01:166368:0]           mpool.c:54   UCX  WARN  object 0x1bb1d40 {{cb|rcv_tag} recv length 8 host memory} was not returned to mpool ucp_requests
+[1794952739.060001] [compute05:76721:0]           mpool.c:54   UCX  WARN  object 0x19a7840 {{cb|rcv_tag} recv length 8 host memory} was not returned to mpool ucp_requests
+[1794953387.347657] [compute01:166368:0]           mpool.c:54   UCX  WARN  object 0x1bbbdc0 {{cb|rcv_tag} recv length 8 host memory} was not returned to mpool ucp_requests
+[1794952739.104216] [compute05:76721:0]           mpool.c:54   UCX  WARN  object 0x19b1880 {{cb|rcv_tag} recv length 8 host memory} was not returned to mpool ucp_requests

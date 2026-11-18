@@ -1,0 +1,40 @@
+ArgsParser: op = 0(send)
+ArgsParser: ndevices = 10
+ArgsParser: nthreads = 10
+ArgsParser: min-size = 16384
+ArgsParser: max-size = 16384
+ArgsParser: niters = 1000
+ArgsParser: test-mode = 0
+ArgsParser: pin-thread = 0
+ArgsParser: nprgthreads = 0
+ArgsParser: send-window = 1
+ArgsParser: recv-window = 1
+ArgsParser: compute-us = 0
+ArgsParser: compute-us-std = 0
+ArgsParser: max-progress-steps = 1000
+====================================
+Message size (B): 16384
+Total time (s): 0.0437297
+Latency (us): 43.7297
+Message Rate (K/s): 228.678
+Bandwidth (MB/s): 3746.65
+[1794954259.996330] [compute05:93737:0]           mpool.c:54   UCX  WARN  object 0x1635dc0 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954908.246058] [compute01:172253:0]           mpool.c:54   UCX  WARN  object 0x23d3c00 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954908.361989] [compute01:172253:0]           mpool.c:54   UCX  WARN  object 0x271fac0 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954260.123938] [compute05:93737:0]           mpool.c:54   UCX  WARN  object 0x1961380 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954908.481914] [compute01:172253:0]           mpool.c:54   UCX  WARN  object 0x270b800 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954260.248449] [compute05:93737:0]           mpool.c:54   UCX  WARN  object 0x194d0c0 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954908.605395] [compute01:172253:0]           mpool.c:54   UCX  WARN  object 0x2fac440 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954260.378336] [compute05:93737:0]           mpool.c:54   UCX  WARN  object 0x222f640 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954908.730692] [compute01:172253:0]           mpool.c:54   UCX  WARN  object 0x2fb64c0 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954260.514439] [compute05:93737:0]           mpool.c:54   UCX  WARN  object 0x22396c0 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954908.857294] [compute01:172253:0]           mpool.c:54   UCX  WARN  object 0x2fc0500 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954260.655625] [compute05:93737:0]           mpool.c:54   UCX  WARN  object 0x2243700 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954908.983772] [compute01:172253:0]           mpool.c:54   UCX  WARN  object 0x2fca580 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954260.793315] [compute05:93737:0]           mpool.c:54   UCX  WARN  object 0x224d780 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954909.113699] [compute01:172253:0]           mpool.c:54   UCX  WARN  object 0x2fd45c0 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954260.920605] [compute05:93737:0]           mpool.c:54   UCX  WARN  object 0x22577c0 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954909.236753] [compute01:172253:0]           mpool.c:54   UCX  WARN  object 0x2fde640 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954261.043008] [compute05:93737:0]           mpool.c:54   UCX  WARN  object 0x2261840 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954909.365661] [compute01:172253:0]           mpool.c:54   UCX  WARN  object 0x2fe8680 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954261.168536] [compute05:93737:0]           mpool.c:54   UCX  WARN  object 0x226b880 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests

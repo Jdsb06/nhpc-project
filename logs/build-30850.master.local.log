@@ -1,0 +1,2514 @@
+2026-11-18T01:17:33+0530
+compute00.local
+g++ (GCC) 9.3.1 20200408 (Red Hat 9.3.1-2)
+Copyright (C) 2019 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+TOOLCHAIN_OK
+cmake version 3.19.4
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+make  all-recursive
+make[1]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx'
+Making all in src/ucm
+make[2]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucm'
+Making all in .
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucm'
+  CCLD     libucm.la
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucm'
+Making all in cuda
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucm/cuda'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucm/cuda'
+Making all in rocm
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucm/rocm'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucm/rocm'
+Making all in ze
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucm/ze'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucm/ze'
+make[2]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucm'
+Making all in src/ucs
+make[2]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucs'
+Making all in vfs/sock
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucs/vfs/sock'
+  CC       libucs_vfs_sock_la-vfs_sock.lo
+  CCLD     libucs_vfs_sock.la
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucs/vfs/sock'
+Making all in .
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucs'
+  CC       algorithm/libucs_la-qsort_r.lo
+  CC       algorithm/libucs_la-crc.lo
+  CC       arch/ppc64/libucs_la-global_opts.lo
+  CC       arch/aarch64/libucs_la-global_opts.lo
+  CC       arch/aarch64/libucs_la-cpu.lo
+  CC       arch/ppc64/libucs_la-timebase.lo
+  CC       arch/rv64/libucs_la-cpu.lo
+  CC       algorithm/libucs_la-string_distance.lo
+  CC       arch/x86_64/libucs_la-cpu.lo
+  CC       async/libucs_la-signal.lo
+  CC       arch/x86_64/libucs_la-global_opts.lo
+  CC       arch/libucs_la-cpu.lo
+  CC       async/libucs_la-async.lo
+  CC       arch/rv64/libucs_la-global_opts.lo
+  CC       async/libucs_la-pipe.lo
+  CC       async/libucs_la-eventfd.lo
+  CC       async/libucs_la-thread.lo
+  CC       config/libucs_la-ini.lo
+  CC       config/libucs_la-global_opts.lo
+  CC       config/libucs_la-ucm_opts.lo
+  CC       config/libucs_la-parser.lo
+  CC       datastruct/libucs_la-arbiter.lo
+  CC       datastruct/libucs_la-callbackq.lo
+  CC       datastruct/libucs_la-frag_list.lo
+  CC       datastruct/libucs_la-bitmap.lo
+  CC       datastruct/libucs_la-array.lo
+  CC       datastruct/libucs_la-lru.lo
+  CC       datastruct/libucs_la-mpmc.lo
+  CC       datastruct/libucs_la-mpool.lo
+  CC       datastruct/libucs_la-mpool_set.lo
+  CC       datastruct/libucs_la-pgtable.lo
+  CC       datastruct/libucs_la-piecewise_func.lo
+  CC       datastruct/libucs_la-ptr_array.lo
+  CC       datastruct/libucs_la-ptr_map.lo
+  CC       datastruct/libucs_la-strided_alloc.lo
+  CC       datastruct/libucs_la-usage_tracker.lo
+  CC       datastruct/libucs_la-string_buffer.lo
+  CC       datastruct/libucs_la-string_set.lo
+  CC       datastruct/libucs_la-conn_match.lo
+  CC       debug/libucs_la-assert.lo
+  CC       debug/libucs_la-debug.lo
+  CC       debug/libucs_la-memtrack.lo
+  CC       debug/libucs_la-log.lo
+  CC       memory/libucs_la-memory_type.lo
+  CC       memory/libucs_la-memtype_cache.lo
+  CC       memory/libucs_la-numa.lo
+  CC       memory/libucs_la-rcache.lo
+  CC       memory/libucs_la-rcache_vfs.lo
+  CC       profile/libucs_la-profile.lo
+  CC       stats/libucs_la-stats.lo
+  CC       sys/libucs_la-event_set.lo
+  CC       sys/libucs_la-init.lo
+  CC       sys/libucs_la-module.lo
+  CC       sys/libucs_la-math.lo
+  CC       sys/libucs_la-string.lo
+  CC       sys/libucs_la-sys.lo
+  CC       sys/topo/base/libucs_la-topo.lo
+  CC       sys/libucs_la-stubs.lo
+  CC       sys/libucs_la-sock.lo
+  CC       sys/libucs_la-lib.lo
+  CC       sys/libucs_la-iovec.lo
+  CC       sys/libucs_la-uid.lo
+  CC       time/libucs_la-time.lo
+  CC       time/libucs_la-timer_wheel.lo
+  CC       time/libucs_la-timerq.lo
+  CC       type/libucs_la-class.lo
+  CC       type/libucs_la-status.lo
+  CC       type/libucs_la-spinlock.lo
+  CC       vfs/base/libucs_la-vfs_obj.lo
+  CC       type/libucs_la-thread_mode.lo
+  CC       vfs/base/libucs_la-vfs_cb.lo
+  CCLD     libucs.la
+copying selected object files to avoid basename conflicts...
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucs'
+Making all in vfs/fuse
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucs/vfs/fuse'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucs/vfs/fuse'
+Making all in signal
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucs/signal'
+  CC       libucs_signal_la-signal.lo
+  CCLD     libucs_signal.la
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucs/signal'
+make[2]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucs'
+Making all in src/uct
+make[2]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct'
+Making all in .
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct'
+  CC       base/libuct_la-uct_iface.lo
+  CC       base/libuct_la-uct_md.lo
+  CC       base/libuct_la-uct_component.lo
+  CC       base/libuct_la-uct_md_vfs.lo
+  CC       base/libuct_la-uct_mem.lo
+  CC       base/libuct_la-uct_worker.lo
+  CC       base/libuct_la-uct_iface_vfs.lo
+  CC       base/libuct_la-uct_cm.lo
+  CC       sm/base/libuct_la-sm_ep.lo
+  CC       base/libuct_la-uct_vfs_attr.lo
+  CC       sm/base/libuct_la-sm_md.lo
+  CC       sm/mm/base/libuct_la-mm_iface.lo
+  CC       sm/base/libuct_la-sm_iface.lo
+  CC       sm/mm/base/libuct_la-mm_ep.lo
+  CC       sm/mm/base/libuct_la-mm_md.lo
+  CC       sm/mm/posix/libuct_la-mm_posix.lo
+  CC       sm/mm/sysv/libuct_la-mm_sysv.lo
+  CC       sm/scopy/base/libuct_la-scopy_iface.lo
+  CC       sm/scopy/base/libuct_la-scopy_ep.lo
+  CC       sm/self/libuct_la-self.lo
+  CC       tcp/libuct_la-tcp_ep.lo
+  CC       tcp/libuct_la-tcp_iface.lo
+  CC       tcp/libuct_la-tcp_md.lo
+  CC       tcp/libuct_la-tcp_net.lo
+  CC       tcp/libuct_la-tcp_cm.lo
+  CC       tcp/libuct_la-tcp_base.lo
+  CC       tcp/libuct_la-tcp_sockcm_ep.lo
+  CC       tcp/libuct_la-tcp_sockcm.lo
+  CC       tcp/libuct_la-tcp_listener.lo
+  CCLD     libuct.la
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct'
+Making all in cuda
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/cuda'
+make[4]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/cuda'
+make[4]: Nothing to be done for 'all-am'.
+make[4]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/cuda'
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/cuda'
+Making all in ib
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/ib'
+Making all in .
+make[4]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/ib'
+  CC       base/libuct_ib_la-ib_log.lo
+  CC       base/libuct_ib_la-ib_md.lo
+  CC       base/libuct_ib_la-ib_iface.lo
+  CC       rc/base/libuct_ib_la-rc_ep.lo
+  CC       base/libuct_ib_la-ib_device.lo
+  CC       rc/verbs/libuct_ib_la-rc_verbs_iface.lo
+  CC       rc/base/libuct_ib_la-rc_iface.lo
+  CC       rc/verbs/libuct_ib_la-rc_verbs_ep.lo
+  CC       ud/base/libuct_ib_la-ud_iface_common.lo
+  CC       ud/base/libuct_ib_la-ud_iface.lo
+  CC       ud/base/libuct_ib_la-ud_ep.lo
+  CC       ud/base/libuct_ib_la-ud_log.lo
+  CC       ud/verbs/libuct_ib_la-ud_verbs.lo
+  CCLD     libuct_ib.la
+  LN       libuct_ib.la
+  LN       .libs/libuct_ib.so
+  LN       .libs/libuct_ib.so.0
+  LN       .libs/libuct_ib.so.0.0.0
+make[4]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/ib'
+Making all in rdmacm
+make[4]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/ib/rdmacm'
+make[4]: Nothing to be done for 'all'.
+make[4]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/ib/rdmacm'
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/ib'
+Making all in rocm
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/rocm'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/rocm'
+Making all in sm
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/sm'
+Making all in scopy
+make[4]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/sm/scopy'
+Making all in cma
+make[5]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/sm/scopy/cma'
+make[5]: Nothing to be done for 'all'.
+make[5]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/sm/scopy/cma'
+Making all in knem
+make[5]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/sm/scopy/knem'
+make[5]: Nothing to be done for 'all'.
+make[5]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/sm/scopy/knem'
+make[5]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/sm/scopy'
+make[5]: Nothing to be done for 'all-am'.
+make[5]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/sm/scopy'
+make[4]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/sm/scopy'
+Making all in mm
+make[4]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/sm/mm'
+Making all in xpmem
+make[5]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/sm/mm/xpmem'
+make[5]: Nothing to be done for 'all'.
+make[5]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/sm/mm/xpmem'
+make[5]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/sm/mm'
+make[5]: Nothing to be done for 'all-am'.
+make[5]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/sm/mm'
+make[4]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/sm/mm'
+make[4]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/sm'
+make[4]: Nothing to be done for 'all-am'.
+make[4]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/sm'
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/sm'
+Making all in ugni
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/ugni'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/ugni'
+Making all in ze
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/ze'
+make[4]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/ze'
+make[4]: Nothing to be done for 'all-am'.
+make[4]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/ze'
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/ze'
+make[2]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct'
+Making all in src/ucp
+make[2]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucp'
+  CC       core/libucp_la-ucp_am.lo
+  CC       am/libucp_la-eager_single.lo
+  CC       core/libucp_la-ucp_context.lo
+  CC       am/libucp_la-rndv.lo
+  CC       core/libucp_la-ucp_ep.lo
+  CC       core/libucp_la-ucp_listener.lo
+  CC       core/libucp_la-ucp_ep_vfs.lo
+  CC       am/libucp_la-eager_multi.lo
+  CC       core/libucp_la-ucp_mm.lo
+  CC       core/libucp_la-ucp_proxy_ep.lo
+  CC       core/libucp_la-ucp_vfs.lo
+  CC       core/libucp_la-ucp_request.lo
+  CC       core/libucp_la-ucp_rkey.lo
+  CC       core/libucp_la-ucp_version.lo
+  CC       core/libucp_la-ucp_worker.lo
+  CC       dt/libucp_la-datatype_iter.lo
+  CC       dt/libucp_la-dt_iov.lo
+  CC       dt/libucp_la-dt.lo
+  CC       dt/libucp_la-dt_generic.lo
+  CC       proto/libucp_la-lane_type.lo
+  CC       proto/libucp_la-proto_am.lo
+  CC       proto/libucp_la-proto_reconfig.lo
+  CC       proto/libucp_la-proto_common.lo
+  CC       proto/libucp_la-proto_debug.lo
+  CC       proto/libucp_la-proto_init.lo
+  CC       proto/libucp_la-proto_multi.lo
+  CC       proto/libucp_la-proto_select.lo
+  CC       proto/libucp_la-proto_single.lo
+  CC       proto/libucp_la-proto.lo
+  CC       rma/libucp_la-amo_basic.lo
+  CC       rma/libucp_la-amo_send.lo
+  CC       rma/libucp_la-amo_offload.lo
+  CC       rma/libucp_la-amo_sw.lo
+  CC       rma/libucp_la-get_am.lo
+  CC       rma/libucp_la-put_am.lo
+  CC       rma/libucp_la-get_offload.lo
+  CC       rma/libucp_la-put_offload.lo
+  CC       rma/libucp_la-rma_basic.lo
+  CC       rma/libucp_la-rma_send.lo
+  CC       rma/libucp_la-flush.lo
+  CC       rndv/libucp_la-proto_rndv.lo
+  CC       rndv/libucp_la-rndv_am.lo
+  CC       rma/libucp_la-rma_sw.lo
+  CC       rndv/libucp_la-rndv_get.lo
+  CC       rndv/libucp_la-rndv_ppln.lo
+  CC       rndv/libucp_la-rndv_put.lo
+  CC       rndv/libucp_la-rndv_rtr.lo
+  CC       rndv/libucp_la-rndv.lo
+  CC       rndv/libucp_la-rndv_rkey_ptr.lo
+  CC       stream/libucp_la-stream_multi.lo
+  CC       stream/libucp_la-stream_recv.lo
+  CC       rndv/libucp_la-rndv_ats.lo
+  CC       stream/libucp_la-stream_send.lo
+  CC       tag/libucp_la-eager_multi.lo
+  CC       tag/libucp_la-eager_snd.lo
+  CC       tag/libucp_la-eager_rcv.lo
+  CC       tag/libucp_la-eager_single.lo
+  CC       tag/libucp_la-probe.lo
+  CC       tag/libucp_la-tag_rndv.lo
+  CC       tag/libucp_la-tag_match.lo
+  CC       tag/libucp_la-offload.lo
+  CC       tag/libucp_la-tag_recv.lo
+  CC       tag/libucp_la-tag_send.lo
+  CC       tag/offload/libucp_la-eager.lo
+  CC       wireup/libucp_la-address.lo
+  CC       tag/offload/libucp_la-rndv.lo
+  CC       wireup/libucp_la-select.lo
+  CC       wireup/libucp_la-ep_match.lo
+  CC       wireup/libucp_la-wireup_ep.lo
+  CC       wireup/libucp_la-wireup.lo
+  CC       wireup/libucp_la-wireup_cm.lo
+  CCLD     libucp.la
+copying selected object files to avoid basename conflicts...
+make[2]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucp'
+Making all in src/tools/vfs
+make[2]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/vfs'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/vfs'
+Making all in src/tools/info
+make[2]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/info'
+/bin/sed -nr 's:\s*#define\s+(\w+)(\s+(\w+)|\s+(".*")|\s*)$:{"\1", UCS_PP_MAKE_STRING(\3\4)},:p' <../../../config.h >build_config.h
+make  all-am
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/info'
+  CC       ucx_info-sys_info.o
+  CC       ucx_info-ucx_info.o
+  CC       ucx_info-proto_info.o
+  CC       ucx_info-build_info.o
+  CC       ucx_info-tl_info.o
+  CC       ucx_info-version_info.o
+  CC       ucx_info-type_info.o
+  CCLD     ucx_info
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/info'
+make[2]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/info'
+Making all in src/tools/perf
+make[2]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/perf'
+Making all in cuda
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/perf/cuda'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/perf/cuda'
+Making all in rocm
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/perf/rocm'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/perf/rocm'
+Making all in ze
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/perf/ze'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/perf/ze'
+Making all in lib
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/perf/lib'
+  CC       libucxperf_la-libperf_thread.lo
+  CC       libucxperf_la-libperf.lo
+  CXX      libucxperf_la-ucp_tests.lo
+  CXX      libucxperf_la-uct_tests.lo
+  CC       libucxperf_la-libperf_memory.lo
+  CXXLD    libucxperf.la
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/perf/lib'
+Making all in mad
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/perf/mad'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/perf/mad'
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/perf'
+  CC       ucx_perftest-perftest_params.o
+  CC       ucx_perftest-perftest.o
+  CC       ucx_perftest-perftest_run.o
+  CC       ucx_perftest_daemon-perftest_daemon.o
+  CCLD     ucx_perftest
+  CCLD     ucx_perftest_daemon
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/perf'
+make[2]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/perf'
+Making all in src/tools/profile
+make[2]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/profile'
+  CC       ucx_read_profile-read_profile.o
+  CCLD     ucx_read_profile
+make[2]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/profile'
+Making all in bindings/go
+make[2]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/bindings/go'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/bindings/go'
+Making all in bindings/java
+make[2]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/bindings/java'
+Making all in src/main/native
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/bindings/java/src/main/native'
+make  all-am
+make[4]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/bindings/java/src/main/native'
+make[4]: Nothing to be done for 'all-am'.
+make[4]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/bindings/java/src/main/native'
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/bindings/java/src/main/native'
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/bindings/java'
+make[3]: Nothing to be done for 'all-am'.
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/bindings/java'
+make[2]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/bindings/java'
+Making all in test/apps
+make[2]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/test/apps'
+Making all in profiling
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/test/apps/profiling'
+  CC       ucx_profiling-ucx_profiling.o
+  CCLD     ucx_profiling
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/test/apps/profiling'
+Making all in iodemo
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/test/apps/iodemo'
+  CXX      io_demo-io_demo.o
+  CXX      io_demo-ucx_wrapper.o
+  CXXLD    io_demo
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/test/apps/iodemo'
+Making all in sockaddr
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/test/apps/sockaddr'
+  CXX      sa-sa_main.o
+  CXX      sa-sa_util.o
+  CXX      sa-sa_tcp.o
+  CXX      sa-sa_base.o
+  CXXLD    sa
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/test/apps/sockaddr'
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/test/apps'
+  CC       test_init_mt-test_init_mt.o
+  CC       test_ucp_dlopen-test_ucp_dlopen.o
+  CC       test_ucs_dlopen-test_ucs_dlopen.o
+  CC       test_ucp_config-test_ucp_config.o
+  CC       test_memtrack_limit-test_memtrack_limit.o
+  CC       test_hooks-test_hooks.o
+  CC       test_link_map-test_link_map.o
+  CC       test_dlopen_cfg_print-test_dlopen_cfg_print.o
+  CCLD     test_ucs_dlopen
+  CCLD     test_dlopen_cfg_print
+  CCLD     test_memtrack_limit
+  CCLD     test_init_mt
+  CCLD     test_hooks
+  CCLD     test_link_map
+  CCLD     test_ucp_dlopen
+  CCLD     test_ucp_config
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/test/apps'
+make[2]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/test/apps'
+Making all in examples
+make[2]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/examples'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/examples'
+Making all in cmake
+make[2]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/cmake'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/cmake'
+Making all in config
+make[2]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/config'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/config'
+make[2]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx'
+make[2]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx'
+make[1]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx'
+Making install in src/ucm
+make[1]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucm'
+Making install in .
+make[2]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucm'
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucm'
+ /bin/mkdir -p '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib'
+ /bin/sh ../../libtool   --mode=install /bin/install -c   libucm.la '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib'
+libtool: install: /bin/install -c .libs/libucm.so.0.0.0 /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib/libucm.so.0.0.0
+libtool: install: (cd /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib && { ln -s -f libucm.so.0.0.0 libucm.so.0 || { rm -f libucm.so.0 && ln -s libucm.so.0.0.0 libucm.so.0; }; })
+libtool: install: (cd /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib && { ln -s -f libucm.so.0.0.0 libucm.so || { rm -f libucm.so && ln -s libucm.so.0.0.0 libucm.so; }; })
+libtool: install: /bin/install -c .libs/libucm.lai /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib/libucm.la
+libtool: install: /bin/install -c .libs/libucm.a /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib/libucm.a
+libtool: install: chmod 644 /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib/libucm.a
+libtool: install: ranlib /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib/libucm.a
+libtool: install: warning: remember to run `libtool --finish /home/student4/IMT2024022/lci-reproduction/install/ucx/lib'
+ /bin/mkdir -p '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/include/ucm'
+ /bin/mkdir -p '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/include/ucm/api'
+ /bin/install -c -m 644  /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucm/api/ucm.h '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/include/ucm/api'
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucm'
+make[2]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucm'
+Making install in cuda
+make[2]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucm/cuda'
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucm/cuda'
+make[3]: Nothing to be done for 'install-exec-am'.
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucm/cuda'
+make[2]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucm/cuda'
+Making install in rocm
+make[2]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucm/rocm'
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucm/rocm'
+make[3]: Nothing to be done for 'install-exec-am'.
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucm/rocm'
+make[2]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucm/rocm'
+Making install in ze
+make[2]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucm/ze'
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucm/ze'
+make[3]: Nothing to be done for 'install-exec-am'.
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucm/ze'
+make[2]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucm/ze'
+make[1]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucm'
+Making install in src/ucs
+make[1]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucs'
+Making install in vfs/sock
+make[2]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucs/vfs/sock'
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucs/vfs/sock'
+make[3]: Nothing to be done for 'install-exec-am'.
+make[3]: Nothing to be done for 'install-data-am'.
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucs/vfs/sock'
+make[2]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucs/vfs/sock'
+Making install in .
+make[2]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucs'
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucs'
+ /bin/mkdir -p '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib'
+ /bin/sh ../../libtool   --mode=install /bin/install -c   libucs.la '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib'
+libtool: install: warning: relinking `libucs.la'
+libtool: install: (cd /tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucs; /bin/sh /tmp/IMT2024022/lci-build-30845.master.local/build/ucx/libtool  --silent --tag CC --mode=relink gcc -O3 -g -Wall -Werror -funwind-tables -Wno-missing-field-initializers -Wno-unused-parameter -Wno-unused-label -Wno-long-long -Wno-endif-labels -Wno-sign-compare -Wno-multichar -Wno-deprecated-declarations -Winvalid-pch -Wno-pointer-sign -Werror-implicit-function-declaration -Wno-format-zero-length -Wnested-externs -Wshadow -Werror=declaration-after-statement -ldl -version-info 0:0:0 -o libucs.la -rpath /home/student4/IMT2024022/lci-reproduction/install/ucx/lib algorithm/libucs_la-crc.lo algorithm/libucs_la-qsort_r.lo algorithm/libucs_la-string_distance.lo arch/aarch64/libucs_la-cpu.lo arch/aarch64/libucs_la-global_opts.lo arch/ppc64/libucs_la-timebase.lo arch/ppc64/libucs_la-global_opts.lo arch/rv64/libucs_la-cpu.lo arch/rv64/libucs_la-global_opts.lo arch/x86_64/libucs_la-cpu.lo arch/x86_64/libucs_la-global_opts.lo arch/libucs_la-cpu.lo async/libucs_la-async.lo async/libucs_la-signal.lo async/libucs_la-pipe.lo async/libucs_la-eventfd.lo async/libucs_la-thread.lo config/libucs_la-global_opts.lo config/libucs_la-ucm_opts.lo config/libucs_la-ini.lo config/libucs_la-parser.lo datastruct/libucs_la-arbiter.lo datastruct/libucs_la-array.lo datastruct/libucs_la-bitmap.lo datastruct/libucs_la-callbackq.lo datastruct/libucs_la-frag_list.lo datastruct/libucs_la-lru.lo datastruct/libucs_la-mpmc.lo datastruct/libucs_la-mpool.lo datastruct/libucs_la-mpool_set.lo datastruct/libucs_la-pgtable.lo datastruct/libucs_la-piecewise_func.lo datastruct/libucs_la-ptr_array.lo datastruct/libucs_la-ptr_map.lo datastruct/libucs_la-strided_alloc.lo datastruct/libucs_la-string_buffer.lo datastruct/libucs_la-string_set.lo datastruct/libucs_la-usage_tracker.lo datastruct/libucs_la-conn_match.lo debug/libucs_la-assert.lo debug/libucs_la-debug.lo debug/libucs_la-log.lo debug/libucs_la-memtrack.lo memory/libucs_la-memory_type.lo memory/libucs_la-memtype_cache.lo memory/libucs_la-numa.lo memory/libucs_la-rcache.lo memory/libucs_la-rcache_vfs.lo profile/libucs_la-profile.lo stats/libucs_la-stats.lo sys/libucs_la-event_set.lo sys/libucs_la-init.lo sys/libucs_la-math.lo sys/libucs_la-module.lo sys/libucs_la-string.lo sys/libucs_la-sys.lo sys/libucs_la-iovec.lo sys/libucs_la-lib.lo sys/libucs_la-sock.lo sys/topo/base/libucs_la-topo.lo sys/libucs_la-stubs.lo sys/libucs_la-uid.lo time/libucs_la-time.lo time/libucs_la-timer_wheel.lo time/libucs_la-timerq.lo type/libucs_la-class.lo type/libucs_la-status.lo type/libucs_la-spinlock.lo type/libucs_la-thread_mode.lo vfs/base/libucs_la-vfs_obj.lo vfs/base/libucs_la-vfs_cb.lo -lm ../../src/ucm/libucm.la -lpthread -lrt -lrt -inst-prefix-dir /tmp/IMT2024022/lci-build-30845.master.local/stage)
+libtool: install: /bin/install -c .libs/libucs.so.0.0.0T /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib/libucs.so.0.0.0
+libtool: install: (cd /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib && { ln -s -f libucs.so.0.0.0 libucs.so.0 || { rm -f libucs.so.0 && ln -s libucs.so.0.0.0 libucs.so.0; }; })
+libtool: install: (cd /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib && { ln -s -f libucs.so.0.0.0 libucs.so || { rm -f libucs.so && ln -s libucs.so.0.0.0 libucs.so; }; })
+libtool: install: /bin/install -c .libs/libucs.lai /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib/libucs.la
+libtool: install: /bin/install -c .libs/libucs.a /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib/libucs.a
+libtool: install: chmod 644 /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib/libucs.a
+libtool: install: ranlib /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib/libucs.a
+libtool: install: warning: remember to run `libtool --finish /home/student4/IMT2024022/lci-reproduction/install/ucx/lib'
+ /bin/mkdir -p '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/include/ucs'
+ /bin/mkdir -p '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/include/ucs/sys/topo/base'
+ /bin/install -c -m 644  /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/sys/topo/base/topo.h '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/include/ucs/sys/topo/base'
+ /bin/mkdir -p '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/include/ucs/config'
+ /bin/install -c -m 644  /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/config/global_opts.h /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/config/ini.h /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/config/parser.h /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/config/types.h '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/include/ucs/config'
+ /bin/mkdir -p '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/include/ucs/profile'
+ /bin/install -c -m 644  /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/profile/profile_defs.h /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/profile/profile_off.h /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/profile/profile_on.h '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/include/ucs/profile'
+ /bin/mkdir -p '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/include/ucs/debug'
+ /bin/install -c -m 644  /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/debug/log_def.h /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/debug/debug.h /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/debug/memtrack.h '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/include/ucs/debug'
+ /bin/mkdir -p '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/include/ucs/type'
+ /bin/install -c -m 644  /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/type/class.h /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/type/param.h /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/type/init_once.h /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/type/spinlock.h /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/type/status.h /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/type/thread_mode.h /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/type/cpu_set.h '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/include/ucs/type'
+ /bin/mkdir -p '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/include/ucs/async'
+ /bin/install -c -m 644  /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/async/async_fwd.h '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/include/ucs/async'
+ /bin/mkdir -p '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/include/ucs/sys'
+ /bin/install -c -m 644  /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/sys/event_set.h /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/sys/compiler_def.h /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/sys/math.h /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/sys/preprocessor.h /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/sys/string.h /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/sys/sock.h /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/sys/stubs.h /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/sys/uid.h '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/include/ucs/sys'
+ /bin/mkdir -p '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/include/ucs/arch/rv64'
+ /bin/install -c -m 644  /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/arch/rv64/bitops.h /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/arch/rv64/global_opts.h '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/include/ucs/arch/rv64'
+ /bin/mkdir -p '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/include/ucs/arch/x86_64'
+ /bin/install -c -m 644  /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/arch/x86_64/bitops.h /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/arch/x86_64/global_opts.h /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/arch/x86_64/atomic.h '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/include/ucs/arch/x86_64'
+ /bin/mkdir -p '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/include/ucs/vfs/base'
+ /bin/install -c -m 644  /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/vfs/base/vfs_obj.h /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/vfs/base/vfs_cb.h '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/include/ucs/vfs/base'
+ /bin/mkdir -p '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/include/ucs/arch/generic'
+ /bin/install -c -m 644  /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/arch/generic/atomic.h '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/include/ucs/arch/generic'
+ /bin/mkdir -p '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/include/ucs/memory'
+ /bin/install -c -m 644  /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/memory/rcache.h /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/memory/memory_type.h /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/memory/memtype_cache.h /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/memory/numa.h '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/include/ucs/memory'
+ /bin/mkdir -p '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/include/ucs/arch'
+ /bin/install -c -m 644  /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/arch/bitops.h /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/arch/atomic.h /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/arch/global_opts.h '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/include/ucs/arch'
+ /bin/mkdir -p '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/include/ucs/arch/ppc64'
+ /bin/install -c -m 644  /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/arch/ppc64/bitops.h /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/arch/ppc64/global_opts.h '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/include/ucs/arch/ppc64'
+ /bin/mkdir -p '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/include/ucs/stats'
+ /bin/install -c -m 644  /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/stats/stats_fwd.h /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/stats/libstats.h '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/include/ucs/stats'
+ /bin/mkdir -p '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/include/ucs/algorithm'
+ /bin/install -c -m 644  /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/algorithm/crc.h /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/algorithm/qsort_r.h /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/algorithm/string_distance.h '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/include/ucs/algorithm'
+ /bin/mkdir -p '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/include/ucs/arch/aarch64'
+ /bin/install -c -m 644  /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/arch/aarch64/bitops.h /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/arch/aarch64/global_opts.h '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/include/ucs/arch/aarch64'
+ /bin/mkdir -p '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/include/ucs/time'
+ /bin/install -c -m 644  /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/time/time_def.h '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/include/ucs/time'
+ /bin/mkdir -p '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/include/ucs/datastruct'
+ /bin/install -c -m 644  /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/datastruct/array.h /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/datastruct/callbackq.h /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/datastruct/callbackq_compat.h /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/datastruct/hlist.h /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/datastruct/khash.h /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/datastruct/linear_func.h /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/datastruct/list.h /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/datastruct/mpool.h /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/datastruct/mpool_set.h /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/datastruct/pgtable.h /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/datastruct/piecewise_func.h /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/datastruct/queue_types.h /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/datastruct/strided_alloc.h /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/datastruct/string_buffer.h /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucs/datastruct/string_set.h '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/include/ucs/datastruct'
+ /bin/mkdir -p '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib/pkgconfig'
+ /bin/install -c -m 644 ucx-ucs.pc '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib/pkgconfig'
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucs'
+make[2]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucs'
+Making install in vfs/fuse
+make[2]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucs/vfs/fuse'
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucs/vfs/fuse'
+make[3]: Nothing to be done for 'install-exec-am'.
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucs/vfs/fuse'
+make[2]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucs/vfs/fuse'
+Making install in signal
+make[2]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucs/signal'
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucs/signal'
+ /bin/mkdir -p '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib'
+ /bin/sh ../../../libtool   --mode=install /bin/install -c   libucs_signal.la '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib'
+libtool: install: warning: relinking `libucs_signal.la'
+libtool: install: (cd /tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucs/signal; /bin/sh /tmp/IMT2024022/lci-build-30845.master.local/build/ucx/libtool  --silent --tag CC --mode=relink gcc -O3 -g -Wall -Werror -funwind-tables -Wno-missing-field-initializers -Wno-unused-parameter -Wno-unused-label -Wno-long-long -Wno-endif-labels -Wno-sign-compare -Wno-multichar -Wno-deprecated-declarations -Winvalid-pch -Wno-pointer-sign -Werror-implicit-function-declaration -Wno-format-zero-length -Wnested-externs -Wshadow -Werror=declaration-after-statement -version-info 0:0:0 -o libucs_signal.la -rpath /home/student4/IMT2024022/lci-reproduction/install/ucx/lib libucs_signal_la-signal.lo ../../../src/ucs/libucs.la -lpthread -lrt -lrt -inst-prefix-dir /tmp/IMT2024022/lci-build-30845.master.local/stage)
+libtool: install: /bin/install -c .libs/libucs_signal.so.0.0.0T /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib/libucs_signal.so.0.0.0
+libtool: install: (cd /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib && { ln -s -f libucs_signal.so.0.0.0 libucs_signal.so.0 || { rm -f libucs_signal.so.0 && ln -s libucs_signal.so.0.0.0 libucs_signal.so.0; }; })
+libtool: install: (cd /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib && { ln -s -f libucs_signal.so.0.0.0 libucs_signal.so || { rm -f libucs_signal.so && ln -s libucs_signal.so.0.0.0 libucs_signal.so; }; })
+libtool: install: /bin/install -c .libs/libucs_signal.lai /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib/libucs_signal.la
+libtool: install: /bin/install -c .libs/libucs_signal.a /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib/libucs_signal.a
+libtool: install: chmod 644 /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib/libucs_signal.a
+libtool: install: ranlib /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib/libucs_signal.a
+libtool: install: warning: remember to run `libtool --finish /home/student4/IMT2024022/lci-reproduction/install/ucx/lib'
+make[3]: Nothing to be done for 'install-data-am'.
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucs/signal'
+make[2]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucs/signal'
+make[1]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucs'
+Making install in src/uct
+make[1]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct'
+Making install in .
+make[2]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct'
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct'
+ /bin/mkdir -p '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib'
+ /bin/sh ../../libtool   --mode=install /bin/install -c   libuct.la '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib'
+libtool: install: warning: relinking `libuct.la'
+libtool: install: (cd /tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct; /bin/sh /tmp/IMT2024022/lci-build-30845.master.local/build/ucx/libtool  --silent --tag CC --mode=relink gcc -O3 -g -Wall -Werror -funwind-tables -Wno-missing-field-initializers -Wno-unused-parameter -Wno-unused-label -Wno-long-long -Wno-endif-labels -Wno-sign-compare -Wno-multichar -Wno-deprecated-declarations -Winvalid-pch -Wno-pointer-sign -Werror-implicit-function-declaration -Wno-format-zero-length -Wnested-externs -Wshadow -Werror=declaration-after-statement -ldl -version-info 0:0:0 -o libuct.la -rpath /home/student4/IMT2024022/lci-reproduction/install/ucx/lib base/libuct_la-uct_md.lo base/libuct_la-uct_md_vfs.lo base/libuct_la-uct_mem.lo base/libuct_la-uct_component.lo base/libuct_la-uct_iface.lo base/libuct_la-uct_iface_vfs.lo base/libuct_la-uct_worker.lo base/libuct_la-uct_cm.lo base/libuct_la-uct_vfs_attr.lo sm/base/libuct_la-sm_ep.lo sm/base/libuct_la-sm_md.lo sm/base/libuct_la-sm_iface.lo sm/mm/base/libuct_la-mm_iface.lo sm/mm/base/libuct_la-mm_ep.lo sm/mm/base/libuct_la-mm_md.lo sm/mm/posix/libuct_la-mm_posix.lo sm/mm/sysv/libuct_la-mm_sysv.lo sm/scopy/base/libuct_la-scopy_iface.lo sm/scopy/base/libuct_la-scopy_ep.lo sm/self/libuct_la-self.lo tcp/libuct_la-tcp_ep.lo tcp/libuct_la-tcp_iface.lo tcp/libuct_la-tcp_md.lo tcp/libuct_la-tcp_net.lo tcp/libuct_la-tcp_cm.lo tcp/libuct_la-tcp_base.lo tcp/libuct_la-tcp_sockcm.lo tcp/libuct_la-tcp_listener.lo tcp/libuct_la-tcp_sockcm_ep.lo ../../src/ucs/libucs.la -lpthread -lrt -lrt -inst-prefix-dir /tmp/IMT2024022/lci-build-30845.master.local/stage)
+libtool: install: /bin/install -c .libs/libuct.so.0.0.0T /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib/libuct.so.0.0.0
+libtool: install: (cd /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib && { ln -s -f libuct.so.0.0.0 libuct.so.0 || { rm -f libuct.so.0 && ln -s libuct.so.0.0.0 libuct.so.0; }; })
+libtool: install: (cd /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib && { ln -s -f libuct.so.0.0.0 libuct.so || { rm -f libuct.so && ln -s libuct.so.0.0.0 libuct.so; }; })
+libtool: install: /bin/install -c .libs/libuct.lai /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib/libuct.la
+libtool: install: /bin/install -c .libs/libuct.a /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib/libuct.a
+libtool: install: chmod 644 /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib/libuct.a
+libtool: install: ranlib /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib/libuct.a
+libtool: install: warning: remember to run `libtool --finish /home/student4/IMT2024022/lci-reproduction/install/ucx/lib'
+ /bin/mkdir -p '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/include/uct'
+ /bin/mkdir -p '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/include/uct/api'
+ /bin/install -c -m 644  /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/uct/api/tl.h /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/uct/api/uct_def.h /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/uct/api/uct.h api/version.h '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/include/uct/api'
+ /bin/mkdir -p '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib/pkgconfig'
+ /bin/install -c -m 644 ucx-uct.pc '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib/pkgconfig'
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct'
+make[2]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct'
+Making install in cuda
+make[2]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/cuda'
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/cuda'
+make[4]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/cuda'
+make[4]: Nothing to be done for 'install-exec-am'.
+make[4]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/cuda'
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/cuda'
+make[2]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/cuda'
+Making install in ib
+make[2]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/ib'
+Making install in .
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/ib'
+make[4]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/ib'
+make[4]: Nothing to be done for 'install-exec-am'.
+ /bin/mkdir -p '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib/ucx'
+ /bin/sh ../../../libtool   --mode=install /bin/install -c   libuct_ib.la '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib/ucx'
+libtool: install: warning: relinking `libuct_ib.la'
+libtool: install: (cd /tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/ib; /bin/sh /tmp/IMT2024022/lci-build-30845.master.local/build/ucx/libtool  --silent --tag CC --mode=relink gcc -O3 -g -Wall -Werror -funwind-tables -Wno-missing-field-initializers -Wno-unused-parameter -Wno-unused-label -Wno-long-long -Wno-endif-labels -Wno-sign-compare -Wno-multichar -Wno-deprecated-declarations -Winvalid-pch -Wno-pointer-sign -Werror-implicit-function-declaration -Wno-format-zero-length -Wnested-externs -Wshadow -Werror=declaration-after-statement -libverbs -version-info 0:0:0 -o libuct_ib.la -rpath /home/student4/IMT2024022/lci-reproduction/install/ucx/lib/ucx base/libuct_ib_la-ib_device.lo base/libuct_ib_la-ib_iface.lo base/libuct_ib_la-ib_log.lo base/libuct_ib_la-ib_md.lo rc/base/libuct_ib_la-rc_ep.lo rc/base/libuct_ib_la-rc_iface.lo rc/verbs/libuct_ib_la-rc_verbs_ep.lo rc/verbs/libuct_ib_la-rc_verbs_iface.lo ud/base/libuct_ib_la-ud_iface_common.lo ud/base/libuct_ib_la-ud_iface.lo ud/base/libuct_ib_la-ud_ep.lo ud/base/libuct_ib_la-ud_log.lo ud/verbs/libuct_ib_la-ud_verbs.lo ../../../src/ucs/libucs.la ../../../src/uct/libuct.la -lpthread -lrt -lrt -inst-prefix-dir /tmp/IMT2024022/lci-build-30845.master.local/stage)
+libtool: install: /bin/install -c .libs/libuct_ib.so.0.0.0T /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib/ucx/libuct_ib.so.0.0.0
+libtool: install: (cd /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib/ucx && { ln -s -f libuct_ib.so.0.0.0 libuct_ib.so.0 || { rm -f libuct_ib.so.0 && ln -s libuct_ib.so.0.0.0 libuct_ib.so.0; }; })
+libtool: install: (cd /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib/ucx && { ln -s -f libuct_ib.so.0.0.0 libuct_ib.so || { rm -f libuct_ib.so && ln -s libuct_ib.so.0.0.0 libuct_ib.so; }; })
+libtool: install: /bin/install -c .libs/libuct_ib.lai /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib/ucx/libuct_ib.la
+libtool: install: /bin/install -c .libs/libuct_ib.a /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib/ucx/libuct_ib.a
+libtool: install: chmod 644 /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib/ucx/libuct_ib.a
+libtool: install: ranlib /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib/ucx/libuct_ib.a
+libtool: install: warning: remember to run `libtool --finish /home/student4/IMT2024022/lci-reproduction/install/ucx/lib/ucx'
+ /bin/mkdir -p '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib/pkgconfig'
+ /bin/install -c -m 644 ucx-ib.pc '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib/pkgconfig'
+make[4]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/ib'
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/ib'
+Making install in rdmacm
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/ib/rdmacm'
+make[4]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/ib/rdmacm'
+make[4]: Nothing to be done for 'install-exec-am'.
+make[4]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/ib/rdmacm'
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/ib/rdmacm'
+make[2]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/ib'
+Making install in rocm
+make[2]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/rocm'
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/rocm'
+make[3]: Nothing to be done for 'install-exec-am'.
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/rocm'
+make[2]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/rocm'
+Making install in sm
+make[2]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/sm'
+Making install in scopy
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/sm/scopy'
+Making install in cma
+make[4]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/sm/scopy/cma'
+make[5]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/sm/scopy/cma'
+make[5]: Nothing to be done for 'install-exec-am'.
+make[5]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/sm/scopy/cma'
+make[4]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/sm/scopy/cma'
+Making install in knem
+make[4]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/sm/scopy/knem'
+make[5]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/sm/scopy/knem'
+make[5]: Nothing to be done for 'install-exec-am'.
+make[5]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/sm/scopy/knem'
+make[4]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/sm/scopy/knem'
+make[4]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/sm/scopy'
+make[5]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/sm/scopy'
+make[5]: Nothing to be done for 'install-exec-am'.
+make[5]: Nothing to be done for 'install-data-am'.
+make[5]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/sm/scopy'
+make[4]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/sm/scopy'
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/sm/scopy'
+Making install in mm
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/sm/mm'
+Making install in xpmem
+make[4]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/sm/mm/xpmem'
+make[5]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/sm/mm/xpmem'
+make[5]: Nothing to be done for 'install-exec-am'.
+make[5]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/sm/mm/xpmem'
+make[4]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/sm/mm/xpmem'
+make[4]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/sm/mm'
+make[5]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/sm/mm'
+make[5]: Nothing to be done for 'install-exec-am'.
+make[5]: Nothing to be done for 'install-data-am'.
+make[5]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/sm/mm'
+make[4]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/sm/mm'
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/sm/mm'
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/sm'
+make[4]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/sm'
+make[4]: Nothing to be done for 'install-exec-am'.
+make[4]: Nothing to be done for 'install-data-am'.
+make[4]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/sm'
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/sm'
+make[2]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/sm'
+Making install in ugni
+make[2]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/ugni'
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/ugni'
+make[3]: Nothing to be done for 'install-exec-am'.
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/ugni'
+make[2]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/ugni'
+Making install in ze
+make[2]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/ze'
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/ze'
+make[4]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/ze'
+make[4]: Nothing to be done for 'install-exec-am'.
+make[4]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/ze'
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/ze'
+make[2]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/ze'
+make[1]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct'
+Making install in src/ucp
+make[1]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucp'
+make[2]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucp'
+ /bin/mkdir -p '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib'
+ /bin/sh ../../libtool   --mode=install /bin/install -c   libucp.la '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib'
+libtool: install: warning: relinking `libucp.la'
+libtool: install: (cd /tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucp; /bin/sh /tmp/IMT2024022/lci-build-30845.master.local/build/ucx/libtool  --silent --tag CC --mode=relink gcc -O3 -g -Wall -Werror -funwind-tables -Wno-missing-field-initializers -Wno-unused-parameter -Wno-unused-label -Wno-long-long -Wno-endif-labels -Wno-sign-compare -Wno-multichar -Wno-deprecated-declarations -Winvalid-pch -Wno-pointer-sign -Werror-implicit-function-declaration -Wno-format-zero-length -Wnested-externs -Wshadow -Werror=declaration-after-statement -ldl -version-info 0:0:0 -o libucp.la -rpath /home/student4/IMT2024022/lci-reproduction/install/ucx/lib am/libucp_la-eager_single.lo am/libucp_la-eager_multi.lo am/libucp_la-rndv.lo core/libucp_la-ucp_context.lo core/libucp_la-ucp_am.lo core/libucp_la-ucp_ep.lo core/libucp_la-ucp_ep_vfs.lo core/libucp_la-ucp_listener.lo core/libucp_la-ucp_mm.lo core/libucp_la-ucp_proxy_ep.lo core/libucp_la-ucp_request.lo core/libucp_la-ucp_rkey.lo core/libucp_la-ucp_version.lo core/libucp_la-ucp_vfs.lo core/libucp_la-ucp_worker.lo dt/libucp_la-datatype_iter.lo dt/libucp_la-dt_iov.lo dt/libucp_la-dt_generic.lo dt/libucp_la-dt.lo proto/libucp_la-lane_type.lo proto/libucp_la-proto_am.lo proto/libucp_la-proto_init.lo proto/libucp_la-proto_common.lo proto/libucp_la-proto_debug.lo proto/libucp_la-proto_reconfig.lo proto/libucp_la-proto_multi.lo proto/libucp_la-proto_select.lo proto/libucp_la-proto_single.lo proto/libucp_la-proto.lo rma/libucp_la-amo_basic.lo rma/libucp_la-amo_offload.lo rma/libucp_la-amo_send.lo rma/libucp_la-amo_sw.lo rma/libucp_la-get_am.lo rma/libucp_la-get_offload.lo rma/libucp_la-put_am.lo rma/libucp_la-put_offload.lo rma/libucp_la-rma_basic.lo rma/libucp_la-rma_send.lo rma/libucp_la-rma_sw.lo rma/libucp_la-flush.lo rndv/libucp_la-proto_rndv.lo rndv/libucp_la-rndv_am.lo rndv/libucp_la-rndv_get.lo rndv/libucp_la-rndv_ppln.lo rndv/libucp_la-rndv_put.lo rndv/libucp_la-rndv_rtr.lo rndv/libucp_la-rndv_ats.lo rndv/libucp_la-rndv_rkey_ptr.lo rndv/libucp_la-rndv.lo stream/libucp_la-stream_multi.lo stream/libucp_la-stream_recv.lo stream/libucp_la-stream_send.lo tag/libucp_la-eager_multi.lo tag/libucp_la-eager_rcv.lo tag/libucp_la-eager_snd.lo tag/libucp_la-eager_single.lo tag/libucp_la-probe.lo tag/libucp_la-tag_rndv.lo tag/libucp_la-tag_match.lo tag/libucp_la-tag_recv.lo tag/libucp_la-tag_send.lo tag/libucp_la-offload.lo tag/offload/libucp_la-eager.lo tag/offload/libucp_la-rndv.lo wireup/libucp_la-address.lo wireup/libucp_la-ep_match.lo wireup/libucp_la-select.lo wireup/libucp_la-wireup_ep.lo wireup/libucp_la-wireup.lo wireup/libucp_la-wireup_cm.lo ../ucs/libucs.la ../uct/libuct.la -lpthread -lrt -lrt -inst-prefix-dir /tmp/IMT2024022/lci-build-30845.master.local/stage)
+libtool: install: /bin/install -c .libs/libucp.so.0.0.0T /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib/libucp.so.0.0.0
+libtool: install: (cd /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib && { ln -s -f libucp.so.0.0.0 libucp.so.0 || { rm -f libucp.so.0 && ln -s libucp.so.0.0.0 libucp.so.0; }; })
+libtool: install: (cd /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib && { ln -s -f libucp.so.0.0.0 libucp.so || { rm -f libucp.so && ln -s libucp.so.0.0.0 libucp.so; }; })
+libtool: install: /bin/install -c .libs/libucp.lai /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib/libucp.la
+libtool: install: /bin/install -c .libs/libucp.a /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib/libucp.a
+libtool: install: chmod 644 /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib/libucp.a
+libtool: install: ranlib /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib/libucp.a
+libtool: install: warning: remember to run `libtool --finish /home/student4/IMT2024022/lci-reproduction/install/ucx/lib'
+ /bin/mkdir -p '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/include/ucp'
+ /bin/mkdir -p '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/include/ucp/api'
+ /bin/install -c -m 644  /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucp/api/ucp_compat.h /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucp/api/ucp_def.h api/ucp_version.h /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/src/ucp/api/ucp.h '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/include/ucp/api'
+make[2]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucp'
+make[1]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucp'
+Making install in src/tools/vfs
+make[1]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/vfs'
+make[2]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/vfs'
+make[2]: Nothing to be done for 'install-data-am'.
+make[2]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/vfs'
+make[1]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/vfs'
+Making install in src/tools/info
+make[1]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/info'
+make  install-am
+make[2]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/info'
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/info'
+ /bin/mkdir -p '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/bin'
+  /bin/sh ../../../libtool   --mode=install /bin/install -c ucx_info '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/bin'
+libtool: install: warning: `/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucp/libucp.la' has not been installed in `/home/student4/IMT2024022/lci-reproduction/install/ucx/lib'
+libtool: install: warning: `/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/libuct.la' has not been installed in `/home/student4/IMT2024022/lci-reproduction/install/ucx/lib'
+libtool: install: warning: `/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucs/libucs.la' has not been installed in `/home/student4/IMT2024022/lci-reproduction/install/ucx/lib'
+libtool: install: warning: `/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucm/libucm.la' has not been installed in `/home/student4/IMT2024022/lci-reproduction/install/ucx/lib'
+libtool: install: /bin/install -c .libs/ucx_info /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/bin/ucx_info
+make[3]: Nothing to be done for 'install-data-am'.
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/info'
+make[2]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/info'
+make[1]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/info'
+Making install in src/tools/perf
+make[1]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/perf'
+Making install in cuda
+make[2]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/perf/cuda'
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/perf/cuda'
+make[3]: Nothing to be done for 'install-exec-am'.
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/perf/cuda'
+make[2]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/perf/cuda'
+Making install in rocm
+make[2]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/perf/rocm'
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/perf/rocm'
+make[3]: Nothing to be done for 'install-exec-am'.
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/perf/rocm'
+make[2]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/perf/rocm'
+Making install in ze
+make[2]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/perf/ze'
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/perf/ze'
+make[3]: Nothing to be done for 'install-exec-am'.
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/perf/ze'
+make[2]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/perf/ze'
+Making install in lib
+make[2]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/perf/lib'
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/perf/lib'
+make[3]: Nothing to be done for 'install-exec-am'.
+make[3]: Nothing to be done for 'install-data-am'.
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/perf/lib'
+make[2]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/perf/lib'
+Making install in mad
+make[2]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/perf/mad'
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/perf/mad'
+make[3]: Nothing to be done for 'install-exec-am'.
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/perf/mad'
+make[2]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/perf/mad'
+make[2]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/perf'
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/perf'
+ /bin/mkdir -p '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/bin'
+  /bin/sh ../../../libtool   --mode=install /bin/install -c ucx_perftest ucx_perftest_daemon '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/bin'
+libtool: install: warning: `/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucp/libucp.la' has not been installed in `/home/student4/IMT2024022/lci-reproduction/install/ucx/lib'
+libtool: install: warning: `/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/libuct.la' has not been installed in `/home/student4/IMT2024022/lci-reproduction/install/ucx/lib'
+libtool: install: warning: `/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucs/libucs.la' has not been installed in `/home/student4/IMT2024022/lci-reproduction/install/ucx/lib'
+libtool: install: warning: `/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucm/libucm.la' has not been installed in `/home/student4/IMT2024022/lci-reproduction/install/ucx/lib'
+libtool: install: /bin/install -c .libs/ucx_perftest /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/bin/ucx_perftest
+libtool: install: warning: `/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucp/libucp.la' has not been installed in `/home/student4/IMT2024022/lci-reproduction/install/ucx/lib'
+libtool: install: warning: `/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/libuct.la' has not been installed in `/home/student4/IMT2024022/lci-reproduction/install/ucx/lib'
+libtool: install: warning: `/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucs/libucs.la' has not been installed in `/home/student4/IMT2024022/lci-reproduction/install/ucx/lib'
+libtool: install: warning: `/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucm/libucm.la' has not been installed in `/home/student4/IMT2024022/lci-reproduction/install/ucx/lib'
+libtool: install: /bin/install -c .libs/ucx_perftest_daemon /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/bin/ucx_perftest_daemon
+ /bin/mkdir -p '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/share/ucx/perftest'
+ /bin/install -c -m 644 /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/contrib/ucx_perftest_config/msg_pow2 /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/contrib/ucx_perftest_config/msg_pow2_large /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/contrib/ucx_perftest_config/README /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/contrib/ucx_perftest_config/test_types_uct /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/contrib/ucx_perftest_config/test_types_ucp /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/contrib/ucx_perftest_config/transports '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/share/ucx/perftest'
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/perf'
+make[2]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/perf'
+make[1]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/perf'
+Making install in src/tools/profile
+make[1]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/profile'
+make[2]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/profile'
+ /bin/mkdir -p '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/bin'
+  /bin/sh ../../../libtool   --mode=install /bin/install -c ucx_read_profile '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/bin'
+libtool: install: warning: `/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucs/libucs.la' has not been installed in `/home/student4/IMT2024022/lci-reproduction/install/ucx/lib'
+libtool: install: warning: `/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucm/libucm.la' has not been installed in `/home/student4/IMT2024022/lci-reproduction/install/ucx/lib'
+libtool: install: /bin/install -c .libs/ucx_read_profile /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/bin/ucx_read_profile
+make[2]: Nothing to be done for 'install-data-am'.
+make[2]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/profile'
+make[1]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/tools/profile'
+Making install in bindings/go
+make[1]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/bindings/go'
+make[2]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/bindings/go'
+make  install-exec-hook
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/bindings/go'
+make[3]: Nothing to be done for 'install-exec-hook'.
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/bindings/go'
+make[2]: Nothing to be done for 'install-data-am'.
+make[2]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/bindings/go'
+make[1]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/bindings/go'
+Making install in bindings/java
+make[1]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/bindings/java'
+Making install in src/main/native
+make[2]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/bindings/java/src/main/native'
+make  install-am
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/bindings/java/src/main/native'
+make[4]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/bindings/java/src/main/native'
+make[4]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/bindings/java/src/main/native'
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/bindings/java/src/main/native'
+make[2]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/bindings/java/src/main/native'
+make[2]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/bindings/java'
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/bindings/java'
+make[3]: Nothing to be done for 'install-exec-am'.
+make[3]: Nothing to be done for 'install-data-am'.
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/bindings/java'
+make[2]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/bindings/java'
+make[1]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/bindings/java'
+Making install in test/apps
+make[1]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/test/apps'
+Making install in profiling
+make[2]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/test/apps/profiling'
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/test/apps/profiling'
+make[3]: Nothing to be done for 'install-exec-am'.
+make[3]: Nothing to be done for 'install-data-am'.
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/test/apps/profiling'
+make[2]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/test/apps/profiling'
+Making install in iodemo
+make[2]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/test/apps/iodemo'
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/test/apps/iodemo'
+ /bin/mkdir -p '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/bin'
+  /bin/sh ../../../libtool   --mode=install /bin/install -c io_demo '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/bin'
+libtool: install: warning: `../../../src/ucm/libucm.la' has not been installed in `/home/student4/IMT2024022/lci-reproduction/install/ucx/lib'
+libtool: install: warning: `../../../src/ucs/libucs.la' has not been installed in `/home/student4/IMT2024022/lci-reproduction/install/ucx/lib'
+libtool: install: warning: `../../../src/uct/libuct.la' has not been installed in `/home/student4/IMT2024022/lci-reproduction/install/ucx/lib'
+libtool: install: warning: `../../../src/ucp/libucp.la' has not been installed in `/home/student4/IMT2024022/lci-reproduction/install/ucx/lib'
+libtool: install: warning: `/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/uct/libuct.la' has not been installed in `/home/student4/IMT2024022/lci-reproduction/install/ucx/lib'
+libtool: install: warning: `/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucs/libucs.la' has not been installed in `/home/student4/IMT2024022/lci-reproduction/install/ucx/lib'
+libtool: install: warning: `/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/src/ucm/libucm.la' has not been installed in `/home/student4/IMT2024022/lci-reproduction/install/ucx/lib'
+libtool: install: /bin/install -c .libs/io_demo /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/bin/io_demo
+make[3]: Nothing to be done for 'install-data-am'.
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/test/apps/iodemo'
+make[2]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/test/apps/iodemo'
+Making install in sockaddr
+make[2]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/test/apps/sockaddr'
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/test/apps/sockaddr'
+make[3]: Nothing to be done for 'install-exec-am'.
+make[3]: Nothing to be done for 'install-data-am'.
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/test/apps/sockaddr'
+make[2]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/test/apps/sockaddr'
+make[2]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/test/apps'
+make[3]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/test/apps'
+make[3]: Nothing to be done for 'install-exec-am'.
+make[3]: Nothing to be done for 'install-data-am'.
+make[3]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/test/apps'
+make[2]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/test/apps'
+make[1]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/test/apps'
+Making install in examples
+make[1]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/examples'
+make[2]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/examples'
+make[2]: Nothing to be done for 'install-exec-am'.
+ /bin/mkdir -p '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/share/ucx/examples'
+ /bin/install -c -m 644 /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/examples/hello_world_util.h /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/examples/ucp_hello_world.c /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/examples/uct_hello_world.c /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/examples/ucp_client_server.c /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/examples/ucp_util.h '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/share/ucx/examples'
+make[2]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/examples'
+make[1]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/examples'
+Making install in cmake
+make[1]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/cmake'
+make[2]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/cmake'
+make[2]: Nothing to be done for 'install-exec-am'.
+ /bin/mkdir -p '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib/cmake/ucx'
+ /bin/install -c -m 644 ucx-targets.cmake ucx-config.cmake ucx-config-version.cmake '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib/cmake/ucx'
+make[2]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/cmake'
+make[1]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/cmake'
+Making install in config
+make[1]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/config'
+make[2]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/config'
+make[2]: Nothing to be done for 'install-exec-am'.
+ /bin/mkdir -p '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/etc/ucx'
+ /bin/install -c -m 644 /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/config/ucx.conf '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/etc/ucx'
+make[2]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/config'
+make[1]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx/config'
+make[1]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx'
+make[2]: Entering directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx'
+make[2]: Nothing to be done for 'install-exec-am'.
+ /bin/mkdir -p '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/share/ucx/perftest'
+ /bin/install -c -m 644 /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/contrib/ucx_perftest_config/msg_pow2 /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/contrib/ucx_perftest_config/msg_pow2_large /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/contrib/ucx_perftest_config/README /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/contrib/ucx_perftest_config/test_types_uct /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/contrib/ucx_perftest_config/test_types_ucp /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/contrib/ucx_perftest_config/test_types_ucp_rma /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/contrib/ucx_perftest_config/test_types_ucp_amo /tmp/IMT2024022/lci-build-30845.master.local/src/ucx-1.17.0/contrib/ucx_perftest_config/transports '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/share/ucx/perftest'
+ /bin/mkdir -p '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib/pkgconfig'
+ /bin/install -c -m 644 ucx.pc '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/ucx/lib/pkgconfig'
+make[2]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx'
+make[1]: Leaving directory '/tmp/IMT2024022/lci-build-30845.master.local/build/ucx'
+Configuring MPICH version 4.3.0 with  '--prefix=/home/student4/IMT2024022/lci-reproduction/install/mpi' '--with-device=ch4:ucx' '--with-ucx=/home/student4/IMT2024022/lci-reproduction/install/ucx' '--enable-thread-cs=per-vci' '--with-ch4-max-vcis=32' '--disable-fortran' '--disable-cxx' '--disable-romio' '--with-pm=hydra' '--with-hwloc=embedded' '--without-cuda' '--without-ze'
+Running on system: Linux compute00.local 3.10.0-693.el7.x86_64 #1 SMP Tue Aug 22 21:09:27 UTC 2017 x86_64 x86_64 x86_64 GNU/Linux
+checking build system type... x86_64-pc-linux-gnu
+checking host system type... x86_64-pc-linux-gnu
+checking target system type... x86_64-pc-linux-gnu
+checking for gcc... gcc
+checking whether the C compiler works... yes
+checking for C compiler default output file name... a.out
+checking for suffix of executables... 
+checking whether we are cross compiling... no
+checking for suffix of object files... o
+checking whether we are using the GNU C compiler... yes
+checking whether gcc accepts -g... yes
+checking for gcc option to accept ISO C89... none needed
+checking whether gcc understands -c and -o together... yes
+checking how to run the C preprocessor... gcc -E
+checking for grep that handles long lines and -e... /usr/bin/grep
+checking for egrep... /usr/bin/grep -E
+checking for ANSI C header files... yes
+checking for sys/types.h... yes
+checking for sys/stat.h... yes
+checking for stdlib.h... yes
+checking for string.h... yes
+checking for memory.h... yes
+checking for strings.h... yes
+checking for inttypes.h... yes
+checking for stdint.h... yes
+checking for unistd.h... yes
+checking minix/config.h usability... no
+checking minix/config.h presence... no
+checking for minix/config.h... no
+checking whether it is safe to define __EXTENSIONS__... yes
+checking for fgrep... /usr/bin/grep -F
+checking if fgrep support -w option... yes
+checking for a BSD-compatible install... /usr/bin/install -c
+checking whether build environment is sane... yes
+checking for a thread-safe mkdir -p... /usr/bin/mkdir -p
+checking for gawk... gawk
+checking whether make sets $(MAKE)... yes
+checking whether make supports the include directive... yes (GNU style)
+checking whether make supports nested variables... yes
+checking dependency style of gcc... gcc3
+checking whether to enable maintainer-specific portions of Makefiles... yes
+checking for ar... ar
+checking the archiver (ar) interface... ar
+checking how to print strings... printf
+checking for a sed that does not truncate output... /usr/bin/sed
+checking for ld used by gcc... /tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/ld
+checking if the linker (/tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/ld) is GNU ld... yes
+checking for BSD- or MS-compatible name lister (nm)... /tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/nm -B
+checking the name lister (/tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/nm -B) interface... BSD nm
+checking whether ln -s works... yes
+checking the maximum length of command line arguments... 3458764513820540925
+checking how to convert x86_64-pc-linux-gnu file names to x86_64-pc-linux-gnu format... func_convert_file_noop
+checking how to convert x86_64-pc-linux-gnu file names to toolchain format... func_convert_file_noop
+checking for /tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/ld option to reload object files... -r
+checking for objdump... objdump
+checking how to recognize dependent libraries... pass_all
+checking for dlltool... no
+checking how to associate runtime and link libraries... printf %s\n
+checking for archiver @FILE support... @
+checking for strip... strip
+checking for ranlib... ranlib
+checking command to parse /tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/nm -B output from gcc object... ok
+checking for sysroot... no
+checking for a working dd... /usr/bin/dd
+checking how to truncate binary pipes... /usr/bin/dd bs=4096 count=1
+checking for mt... no
+checking if : is a manifest tool... no
+checking for dlfcn.h... yes
+checking for objdir... .libs
+checking if gcc supports -fno-rtti -fno-exceptions... no
+checking for gcc option to produce PIC... -fPIC -DPIC
+checking if gcc PIC flag -fPIC -DPIC works... yes
+checking if gcc static flag -static works... no
+checking if gcc supports -c -o file.o... yes
+checking if gcc supports -c -o file.o... (cached) yes
+checking whether the gcc linker (/tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/ld -m elf_x86_64) supports shared libraries... yes
+checking whether -lc should be explicitly linked in... no
+checking dynamic linker characteristics... GNU/Linux ld.so
+checking how to hardcode library paths into programs... immediate
+checking whether stripping libraries is possible... yes
+checking if libtool supports shared libraries... yes
+checking whether to build shared libraries... yes
+checking whether to build static libraries... yes
+checking whether make supports nested variables... (cached) yes
+checking for g++... g++
+checking whether we are using the GNU C++ compiler... yes
+checking whether g++ accepts -g... yes
+checking dependency style of g++... gcc3
+checking how to run the C++ preprocessor... g++ -E
+checking for ld used by g++... /tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/ld -m elf_x86_64
+checking if the linker (/tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/ld -m elf_x86_64) is GNU ld... yes
+checking whether the g++ linker (/tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/ld -m elf_x86_64) supports shared libraries... yes
+checking for g++ option to produce PIC... -fPIC -DPIC
+checking if g++ PIC flag -fPIC -DPIC works... yes
+checking if g++ static flag -static works... no
+checking if g++ supports -c -o file.o... yes
+checking if g++ supports -c -o file.o... (cached) yes
+checking whether the g++ linker (/tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/ld -m elf_x86_64) supports shared libraries... yes
+checking dynamic linker characteristics... (cached) GNU/Linux ld.so
+checking how to hardcode library paths into programs... immediate
+checking whether the C++ compiler g++ can build an executable... yes
+checking for python... /usr/bin/python
+checking for python3... no
+configure: WARNING: Python version 3 not found! Bindings need to be generated before configure.
+checking for C compiler vendor... gnu
+checking whether C compiler accepts option --diag_suppress=branch_past_initialization... no
+checking whether C compiler accepts option -fPIE... yes
+checking whether routines compiled with -fPIE can be linked with ones compiled without -fPIE... yes
+configure: RUNNING PREREQ FOR CH4 DEVICE
+checking rdma/fabric.h usability... no
+checking rdma/fabric.h presence... no
+checking for rdma/fabric.h... no
+checking ucp/api/ucp.h usability... yes
+checking ucp/api/ucp.h presence... yes
+checking for ucp/api/ucp.h... yes
+checking for ucp_config_read in -lucp... yes
+configure: CH4 select netmod: ucx 
+checking hcoll/api/hcoll_api.h usability... no
+checking hcoll/api/hcoll_api.h presence... no
+checking for hcoll/api/hcoll_api.h... no
+Parsing POSIX eager arguments
+There are 1 POSIX eager modules (iqueue)
+checking for type of weak symbol alias support... pragma weak
+checking whether __attribute__ ((weak,alias(...))) allowed... yes
+checking for multiple weak symbol support... yes
+checking if gcc supports -fvisibility=hidden... yes
+checking whether to enable symbol visibility... yes (via -fvisibility=hidden)
+configure: ===== configuring src/mpl =====
+configure: running /bin/sh /tmp/IMT2024022/lci-build-30845.master.local/src/mpich-4.3.0/src/mpl/configure --disable-option-checking '--prefix=/home/student4/IMT2024022/lci-reproduction/install/mpi' --disable-versioning --enable-embedded '--with-device=ch4:ucx' '--with-ucx=/home/student4/IMT2024022/lci-reproduction/install/ucx' '--enable-thread-cs=per-vci' '--with-ch4-max-vcis=32' '--disable-fortran' '--disable-cxx' '--disable-romio' '--with-pm=hydra' '--with-hwloc=embedded' '--without-cuda' '--without-ze' --cache-file=/dev/null --srcdir=/tmp/IMT2024022/lci-build-30845.master.local/src/mpich-4.3.0/src/mpl
+checking for a BSD-compatible install... /usr/bin/install -c
+checking whether build environment is sane... yes
+checking for a thread-safe mkdir -p... /usr/bin/mkdir -p
+checking for gawk... gawk
+checking whether make sets $(MAKE)... yes
+checking whether make supports nested variables... yes
+checking for gcc... gcc
+checking whether the C compiler works... yes
+checking for C compiler default output file name... a.out
+checking for suffix of executables... 
+checking whether we are cross compiling... no
+checking for suffix of object files... o
+checking whether we are using the GNU C compiler... yes
+checking whether gcc accepts -g... yes
+checking for gcc option to accept ISO C89... none needed
+checking whether gcc understands -c and -o together... yes
+checking whether make supports the include directive... yes (GNU style)
+checking dependency style of gcc... gcc3
+checking how to run the C preprocessor... gcc -E
+checking for grep that handles long lines and -e... /usr/bin/grep
+checking for egrep... /usr/bin/grep -E
+checking for ANSI C header files... yes
+checking for sys/types.h... yes
+checking for sys/stat.h... yes
+checking for stdlib.h... yes
+checking for string.h... yes
+checking for memory.h... yes
+checking for strings.h... yes
+checking for inttypes.h... yes
+checking for stdint.h... yes
+checking for unistd.h... yes
+checking minix/config.h usability... no
+checking minix/config.h presence... no
+checking for minix/config.h... no
+checking whether it is safe to define __EXTENSIONS__... yes
+checking for fgrep... /usr/bin/grep -F
+checking if fgrep support -w option... yes
+checking for ar... ar
+checking the archiver (ar) interface... ar
+checking build system type... x86_64-pc-linux-gnu
+checking host system type... x86_64-pc-linux-gnu
+checking how to print strings... printf
+checking for a sed that does not truncate output... /usr/bin/sed
+checking for ld used by gcc... /tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/ld -m elf_x86_64
+checking if the linker (/tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/ld -m elf_x86_64) is GNU ld... yes
+checking for BSD- or MS-compatible name lister (nm)... /tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/nm -B
+checking the name lister (/tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/nm -B) interface... BSD nm
+checking whether ln -s works... yes
+checking the maximum length of command line arguments... 3458764513820540925
+checking how to convert x86_64-pc-linux-gnu file names to x86_64-pc-linux-gnu format... func_convert_file_noop
+checking how to convert x86_64-pc-linux-gnu file names to toolchain format... func_convert_file_noop
+checking for /tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/ld -m elf_x86_64 option to reload object files... -r
+checking for objdump... objdump
+checking how to recognize dependent libraries... pass_all
+checking for dlltool... no
+checking how to associate runtime and link libraries... printf %s\n
+checking for archiver @FILE support... @
+checking for strip... strip
+checking for ranlib... ranlib
+checking command to parse /tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/nm -B output from gcc object... ok
+checking for sysroot... no
+checking for a working dd... /usr/bin/dd
+checking how to truncate binary pipes... /usr/bin/dd bs=4096 count=1
+checking for mt... no
+checking if : is a manifest tool... no
+checking for dlfcn.h... yes
+checking for objdir... .libs
+checking if gcc supports -fno-rtti -fno-exceptions... no
+checking for gcc option to produce PIC... -fPIC -DPIC
+checking if gcc PIC flag -fPIC -DPIC works... yes
+checking if gcc static flag -static works... no
+checking if gcc supports -c -o file.o... yes
+checking if gcc supports -c -o file.o... (cached) yes
+checking whether the gcc linker (/tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/ld -m elf_x86_64 -m elf_x86_64) supports shared libraries... yes
+checking whether -lc should be explicitly linked in... no
+checking dynamic linker characteristics... GNU/Linux ld.so
+checking how to hardcode library paths into programs... immediate
+checking whether stripping libraries is possible... yes
+checking if libtool supports shared libraries... yes
+checking whether to build shared libraries... yes
+checking whether to build static libraries... yes
+checking whether make supports nested variables... (cached) yes
+checking for an ANSI C-conforming const... yes
+checking for C/C++ restrict keyword... __restrict
+checking for inline... inline
+checking for variable argument list macro functionality... yes
+checking if C compiler supports __builtin_expect... yes
+checking if C compiler supports __builtin_clz... yes
+checking if C compiler supports __builtin_popcount... yes
+checking for C11 _Static_assert functionality... yes
+checking for gcov... gcov
+checking whether the compiler supports __typeof(variable)... yes
+checking stdio.h usability... yes
+checking stdio.h presence... yes
+checking for stdio.h... yes
+checking for stdlib.h... (cached) yes
+checking for string.h... (cached) yes
+checking stdarg.h usability... yes
+checking stdarg.h presence... yes
+checking for stdarg.h... yes
+checking ctype.h usability... yes
+checking ctype.h presence... yes
+checking for ctype.h... yes
+checking for sys/types.h... (cached) yes
+checking sys/uio.h usability... yes
+checking sys/uio.h presence... yes
+checking for sys/uio.h... yes
+checking execinfo.h usability... yes
+checking execinfo.h presence... yes
+checking for execinfo.h... yes
+checking for unistd.h... (cached) yes
+checking errno.h usability... yes
+checking errno.h presence... yes
+checking for errno.h... yes
+checking windows.h usability... no
+checking windows.h presence... no
+checking for windows.h... no
+checking sys/mman.h usability... yes
+checking sys/mman.h presence... yes
+checking for sys/mman.h... yes
+checking for inttypes.h... (cached) yes
+checking for stdint.h... (cached) yes
+checking for stdbool.h that conforms to C99... yes
+checking for _Bool... yes
+checking valgrind.h usability... no
+checking valgrind.h presence... no
+checking for valgrind.h... no
+checking memcheck.h usability... no
+checking memcheck.h presence... no
+checking for memcheck.h... no
+checking valgrind/valgrind.h usability... no
+checking valgrind/valgrind.h presence... no
+checking for valgrind/valgrind.h... no
+checking valgrind/memcheck.h usability... no
+checking valgrind/memcheck.h presence... no
+checking for valgrind/memcheck.h... no
+checking helgrind.h usability... no
+checking helgrind.h presence... no
+checking for helgrind.h... no
+checking valgrind/helgrind.h usability... no
+checking valgrind/helgrind.h presence... no
+checking for valgrind/helgrind.h... no
+checking drd.h usability... no
+checking drd.h presence... no
+checking for drd.h... no
+checking valgrind/drd.h usability... no
+checking valgrind/drd.h presence... no
+checking for valgrind/drd.h... no
+checking whether the valgrind headers are broken or too old... yes
+checking for clock_gettime... yes
+checking for clock_getres... yes
+checking for gethrtime... no
+checking for mach_absolute_time... no
+checking for gettimeofday... yes
+checking for library containing clock_gettime... none required
+checking for library containing clock_getres... none required
+checking whether struct timespec is defined in time.h... yes
+checking for CLOCK_REALTIME defined in time.h... yes
+configure: Timer type selected is CLOCK_GETTIME
+checking sched.h usability... yes
+checking sched.h presence... yes
+checking for sched.h... yes
+checking for unistd.h... (cached) yes
+checking sys/select.h usability... yes
+checking sys/select.h presence... yes
+checking for sys/select.h... yes
+checking x86intrin.h usability... yes
+checking x86intrin.h presence... yes
+checking for x86intrin.h... yes
+checking for sched_yield... yes
+checking for yield... no
+checking for usleep... yes
+checking for sleep... yes
+checking for select... yes
+checking whether usleep needs a declaration... no
+checking sys/sysinfo.h usability... yes
+checking sys/sysinfo.h presence... yes
+checking for sys/sysinfo.h... yes
+checking for unistd.h... (cached) yes
+checking for get_nprocs... yes
+checking whether _SC_NPROCESSORS_ONLN is declared... yes
+checking pthread.h usability... yes
+checking pthread.h presence... yes
+checking for pthread.h... yes
+checking for pthread_key_create in -lpthread... yes
+checking for pthread_yield... yes
+checking for pthread_key_create... yes
+checking for thread local storage... _Thread_local
+checking for pthread_mutex_init... yes
+checking for pthread_mutexattr_setpshared... yes
+checking for pthread_setaffinity_np... yes
+checking whether cpu_set_t available... yes
+checking whether the CPU_SET and CPU_ZERO macros are defined... yes
+configure: POSIX will be used for interprocess mutex package.
+checking size of void *... 8
+checking whether C compiler accepts option -Werror... yes
+checking whether routines compiled with -Werror can be linked with ones compiled without -Werror... yes
+checking for support for gcc __sync intrinsics... yes
+checking for support for gcc __atomic intrinsics... yes
+checking for support for C11 atomic intrinsics... yes
+checking for support for Windows NT atomic intrinsics... no
+checking for mkstemp... yes
+checking whether mkstemp needs a declaration... no
+checking for fdopen... yes
+checking whether fdopen needs a declaration... no
+checking for getpid... yes
+checking for mmap... yes
+checking for munmap... yes
+configure: Using a memory-mapped file for shared memory
+checking hip/hip_runtime_api.h usability... no
+checking hip/hip_runtime_api.h presence... no
+checking for hip/hip_runtime_api.h... no
+checking for strdup... yes
+checking whether strdup needs a declaration... no
+checking for putenv... yes
+checking whether putenv needs a declaration... no
+checking for strerror... yes
+checking whether strerror needs a declaration... no
+checking for usleep... (cached) yes
+checking whether usleep needs a declaration... (cached) no
+checking for posix_memalign... yes
+checking for aligned_alloc... yes
+checking whether aligned_alloc needs a declaration... no
+checking for execinfo.h... (cached) yes
+checking size parameter type for backtrace()... int
+checking for library containing backtrace... none required
+checking for library containing gethostbyname... none required
+checking for library containing socket... none required
+checking ifaddrs.h usability... yes
+checking ifaddrs.h presence... yes
+checking for ifaddrs.h... yes
+checking arpa/inet.h usability... yes
+checking arpa/inet.h presence... yes
+checking for arpa/inet.h... yes
+checking for inet_ntop... yes
+checking for getifaddrs... yes
+checking whether __attribute__ allowed... yes
+checking whether __attribute__((format)) allowed... yes
+checking for __attribute__((aligned))... yes
+checking for __attribute__((used))... yes
+checking that generated files are newer than configure... done
+configure: creating ./config.status
+config.status: creating Makefile
+config.status: creating localdefs
+config.status: creating include/mpl_timer.h
+config.status: creating include/config.h
+config.status: executing depfiles commands
+config.status: executing libtool commands
+config.status: executing prefix-config commands
+configure: ===== done with src/mpl configure =====
+configure: sourcing src/mpl/localdefs
+configure: ===== configuring modules/json-c =====
+configure: running /bin/sh /tmp/IMT2024022/lci-build-30845.master.local/src/mpich-4.3.0/modules/json-c/configure --disable-option-checking '--prefix=/home/student4/IMT2024022/lci-reproduction/install/mpi' --enable-embedded --disable-werror '--with-device=ch4:ucx' '--with-ucx=/home/student4/IMT2024022/lci-reproduction/install/ucx' '--enable-thread-cs=per-vci' '--with-ch4-max-vcis=32' '--disable-fortran' '--disable-cxx' '--disable-romio' '--with-pm=hydra' '--with-hwloc=embedded' '--without-cuda' '--without-ze' --cache-file=/dev/null --srcdir=/tmp/IMT2024022/lci-build-30845.master.local/src/mpich-4.3.0/modules/json-c
+checking for a BSD-compatible install... /usr/bin/install -c
+checking whether build environment is sane... yes
+checking for a thread-safe mkdir -p... /usr/bin/mkdir -p
+checking for gawk... gawk
+checking whether make sets $(MAKE)... yes
+checking whether make supports nested variables... yes
+checking whether make sets $(MAKE)... (cached) yes
+checking build system type... x86_64-pc-linux-gnu
+checking host system type... x86_64-pc-linux-gnu
+checking whether make supports the include directive... yes (GNU style)
+checking for gcc... gcc
+checking whether the C compiler works... yes
+checking for C compiler default output file name... a.out
+checking for suffix of executables... 
+checking whether we are cross compiling... no
+checking for suffix of object files... o
+checking whether we are using the GNU C compiler... yes
+checking whether gcc accepts -g... yes
+checking for gcc option to accept ISO C89... none needed
+checking whether gcc understands -c and -o together... yes
+checking dependency style of gcc... gcc3
+checking whether C compiler accepts option -fvisibility=hidden... yes
+checking whether routines compiled with -fvisibility=hidden can be linked with ones compiled without -fvisibility=hidden... yes
+Multi-threaded support disabled. Use --enable-threading to enable.
+RDRAND Hardware RNG Hash Seed disabled. Use --enable-rdrand to enable
+checking whether make supports nested variables... (cached) yes
+checking for gcc option to accept ISO C99... none needed
+checking how to run the C preprocessor... gcc -E
+checking for grep that handles long lines and -e... /usr/bin/grep
+checking for egrep... /usr/bin/grep -E
+checking for ANSI C header files... yes
+checking for sys/types.h... yes
+checking for sys/stat.h... yes
+checking for stdlib.h... yes
+checking for string.h... yes
+checking for memory.h... yes
+checking for strings.h... yes
+checking for inttypes.h... yes
+checking for stdint.h... yes
+checking for unistd.h... yes
+checking fcntl.h usability... yes
+checking fcntl.h presence... yes
+checking for fcntl.h... yes
+checking limits.h usability... yes
+checking limits.h presence... yes
+checking for limits.h... yes
+checking for strings.h... (cached) yes
+checking syslog.h usability... yes
+checking syslog.h presence... yes
+checking for syslog.h... yes
+checking for unistd.h... (cached) yes
+checking sys/cdefs.h usability... yes
+checking sys/cdefs.h presence... yes
+checking for sys/cdefs.h... yes
+checking sys/param.h usability... yes
+checking sys/param.h presence... yes
+checking for sys/param.h... yes
+checking stdarg.h usability... yes
+checking stdarg.h presence... yes
+checking for stdarg.h... yes
+checking locale.h usability... yes
+checking locale.h presence... yes
+checking for locale.h... yes
+checking xlocale.h usability... yes
+checking xlocale.h presence... yes
+checking for xlocale.h... yes
+checking endian.h usability... yes
+checking endian.h presence... yes
+checking for endian.h... yes
+checking for inttypes.h... (cached) yes
+checking for an ANSI C-conforming const... yes
+checking for size_t... yes
+checking for __thread support... yes
+checking for vprintf... yes
+checking for _doprnt... no
+checking for working memcmp... yes
+checking for realloc... yes
+checking for strcasecmp... yes
+checking for strdup... yes
+checking for strerror... yes
+checking for snprintf... yes
+checking for vsnprintf... yes
+checking for open... yes
+checking for strncasecmp... yes
+checking for setlocale... yes
+checking whether INFINITY is declared... yes
+checking whether nan is declared... yes
+checking whether isnan is declared... yes
+checking whether isinf is declared... yes
+checking whether _isnan is declared... no
+checking whether _finite is declared... no
+checking for GCC atomic builtins... yes
+checking for uselocale... yes
+checking if .gnu.warning accepts long strings... no
+checking how to print strings... printf
+checking for a sed that does not truncate output... /usr/bin/sed
+checking for fgrep... /usr/bin/grep -F
+checking for ld used by gcc... /tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/ld -m elf_x86_64
+checking if the linker (/tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/ld -m elf_x86_64) is GNU ld... yes
+checking for BSD- or MS-compatible name lister (nm)... /tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/nm -B
+checking the name lister (/tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/nm -B) interface... BSD nm
+checking whether ln -s works... yes
+checking the maximum length of command line arguments... 3458764513820540925
+checking how to convert x86_64-pc-linux-gnu file names to x86_64-pc-linux-gnu format... func_convert_file_noop
+checking how to convert x86_64-pc-linux-gnu file names to toolchain format... func_convert_file_noop
+checking for /tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/ld -m elf_x86_64 option to reload object files... -r
+checking for objdump... objdump
+checking how to recognize dependent libraries... pass_all
+checking for dlltool... no
+checking how to associate runtime and link libraries... printf %s\n
+checking for ar... ar
+checking for archiver @FILE support... @
+checking for strip... strip
+checking for ranlib... ranlib
+checking command to parse /tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/nm -B output from gcc object... ok
+checking for sysroot... no
+checking for a working dd... /usr/bin/dd
+checking how to truncate binary pipes... /usr/bin/dd bs=4096 count=1
+checking for mt... no
+checking if : is a manifest tool... no
+checking for dlfcn.h... yes
+checking for objdir... .libs
+checking if gcc supports -fno-rtti -fno-exceptions... no
+checking for gcc option to produce PIC... -fPIC -DPIC
+checking if gcc PIC flag -fPIC -DPIC works... yes
+checking if gcc static flag -static works... no
+checking if gcc supports -c -o file.o... yes
+checking if gcc supports -c -o file.o... (cached) yes
+checking whether the gcc linker (/tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/ld -m elf_x86_64 -m elf_x86_64) supports shared libraries... yes
+checking whether -lc should be explicitly linked in... no
+checking dynamic linker characteristics... GNU/Linux ld.so
+checking how to hardcode library paths into programs... immediate
+checking whether stripping libraries is possible... yes
+checking if libtool supports shared libraries... yes
+checking whether to build shared libraries... yes
+checking whether to build static libraries... yes
+checking for -Bsymbolic-functions linker flag... yes
+checking whether C compiler accepts option -Wall... yes
+checking whether routines compiled with -Wall can be linked with ones compiled without -Wall... yes
+checking whether C compiler accepts option -Wcast-qual... yes
+checking whether routines compiled with -Wcast-qual can be linked with ones compiled without -Wcast-qual... yes
+checking whether C compiler accepts option -Wno-error=deprecated-declarations... yes
+checking whether routines compiled with -Wno-error=deprecated-declarations can be linked with ones compiled without -Wno-error=deprecated-declarations... yes
+checking whether C compiler accepts option -Wextra... yes
+checking whether routines compiled with -Wextra can be linked with ones compiled without -Wextra... yes
+checking whether C compiler accepts option -Wwrite-strings... yes
+checking whether routines compiled with -Wwrite-strings can be linked with ones compiled without -Wwrite-strings... yes
+checking whether C compiler accepts option -Wno-unused-parameter... yes
+checking whether routines compiled with -Wno-unused-parameter can be linked with ones compiled without -Wno-unused-parameter... yes
+checking whether C compiler accepts option -D_GNU_SOURCE... yes
+checking whether routines compiled with -D_GNU_SOURCE can be linked with ones compiled without -D_GNU_SOURCE... yes
+checking whether C compiler accepts option -diag-disable=all... no
+checking whether __attribute__ allowed... yes
+checking whether __attribute__((format)) allowed... yes
+checking for compatibility with _REENTRANT and toolchain headers... yes
+checking size of int... 4
+checking size of long... 8
+checking size of long long... 8
+checking size of size_t... 8
+checking size of int64_t... 8
+checking that generated files are newer than configure... done
+configure: creating ./config.status
+config.status: creating Makefile
+config.status: creating json-c.pc
+config.status: creating tests/Makefile
+config.status: creating json-c-uninstalled.pc
+config.status: creating config.h
+config.status: creating json_config.h
+config.status: executing depfiles commands
+config.status: executing libtool commands
+configure: ===== done with modules/json-c configure =====
+configure: ===== configuring modules/hwloc =====
+configure: running /bin/sh /tmp/IMT2024022/lci-build-30845.master.local/src/mpich-4.3.0/modules/hwloc/configure --disable-option-checking '--prefix=/home/student4/IMT2024022/lci-reproduction/install/mpi' --enable-embedded-mode --disable-visibility --disable-gl --disable-libxml2 --disable-nvml --disable-cuda --disable-opencl --disable-rsmi --disable-levelzero --disable-cuda '--with-device=ch4:ucx' '--with-ucx=/home/student4/IMT2024022/lci-reproduction/install/ucx' '--enable-thread-cs=per-vci' '--with-ch4-max-vcis=32' '--disable-fortran' '--disable-cxx' '--disable-romio' '--with-pm=hydra' '--with-hwloc=embedded' '--without-cuda' '--without-ze' --cache-file=/dev/null --srcdir=/tmp/IMT2024022/lci-build-30845.master.local/src/mpich-4.3.0/modules/hwloc
+
+###
+### Configuring hwloc distribution tarball
+### Startup tests
+###
+checking build system type... x86_64-pc-linux-gnu
+checking host system type... x86_64-pc-linux-gnu
+checking target system type... x86_64-pc-linux-gnu
+checking for a BSD-compatible install... /usr/bin/install -c
+checking whether build environment is sane... yes
+checking for a thread-safe mkdir -p... /usr/bin/mkdir -p
+checking for gawk... gawk
+checking whether make sets $(MAKE)... yes
+checking whether make supports nested variables... yes
+checking whether UID '1004' is supported by ustar format... yes
+checking whether GID '1004' is supported by ustar format... yes
+checking how to create a ustar tar archive... gnutar
+checking whether make supports nested variables... (cached) yes
+checking whether make supports the include directive... yes (GNU style)
+checking for gcc... gcc
+checking whether the C compiler works... yes
+checking for C compiler default output file name... a.out
+checking for suffix of executables... 
+checking whether we are cross compiling... no
+checking for suffix of object files... o
+checking whether we are using the GNU C compiler... yes
+checking whether gcc accepts -g... yes
+checking for gcc option to accept ISO C89... none needed
+checking whether gcc understands -c and -o together... yes
+checking dependency style of gcc... gcc3
+checking how to run the C preprocessor... gcc -E
+checking for grep that handles long lines and -e... /usr/bin/grep
+checking for egrep... /usr/bin/grep -E
+checking for ANSI C header files... yes
+checking for sys/types.h... yes
+checking for sys/stat.h... yes
+checking for stdlib.h... yes
+checking for string.h... yes
+checking for memory.h... yes
+checking for strings.h... yes
+checking for inttypes.h... yes
+checking for stdint.h... yes
+checking for unistd.h... yes
+checking minix/config.h usability... no
+checking minix/config.h presence... no
+checking for minix/config.h... no
+checking whether it is safe to define __EXTENSIONS__... yes
+checking for ar... ar
+checking the archiver (ar) interface... ar
+checking how to print strings... printf
+checking for a sed that does not truncate output... /usr/bin/sed
+checking for fgrep... /usr/bin/grep -F
+checking for ld used by gcc... /tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/ld -m elf_x86_64
+checking if the linker (/tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/ld -m elf_x86_64) is GNU ld... yes
+checking for BSD- or MS-compatible name lister (nm)... /tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/nm -B
+checking the name lister (/tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/nm -B) interface... BSD nm
+checking whether ln -s works... yes
+checking the maximum length of command line arguments... 3458764513820540925
+checking how to convert x86_64-pc-linux-gnu file names to x86_64-pc-linux-gnu format... func_convert_file_noop
+checking how to convert x86_64-pc-linux-gnu file names to toolchain format... func_convert_file_noop
+checking for /tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/ld -m elf_x86_64 option to reload object files... -r
+checking for objdump... objdump
+checking how to recognize dependent libraries... pass_all
+checking for dlltool... no
+checking how to associate runtime and link libraries... printf %s\n
+checking for archiver @FILE support... @
+checking for strip... strip
+checking for ranlib... ranlib
+checking command to parse /tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/nm -B output from gcc object... ok
+checking for sysroot... no
+checking for a working dd... /usr/bin/dd
+checking how to truncate binary pipes... /usr/bin/dd bs=4096 count=1
+checking for mt... no
+checking if : is a manifest tool... no
+checking for dlfcn.h... yes
+checking for objdir... .libs
+checking if gcc supports -fno-rtti -fno-exceptions... no
+checking for gcc option to produce PIC... -fPIC -DPIC
+checking if gcc PIC flag -fPIC -DPIC works... yes
+checking if gcc static flag -static works... no
+checking if gcc supports -c -o file.o... yes
+checking if gcc supports -c -o file.o... (cached) yes
+checking whether the gcc linker (/tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/ld -m elf_x86_64 -m elf_x86_64) supports shared libraries... yes
+checking whether -lc should be explicitly linked in... no
+checking dynamic linker characteristics... GNU/Linux ld.so
+checking how to hardcode library paths into programs... immediate
+checking for shl_load... no
+checking for shl_load in -ldld... no
+checking for dlopen... no
+checking for dlopen in -ldl... yes
+checking whether a program can dlopen itself... yes
+checking whether a statically linked program can dlopen itself... yes
+checking whether stripping libraries is possible... yes
+checking if libtool supports shared libraries... yes
+checking whether to build shared libraries... yes
+checking whether to build static libraries... no
+checking whether we are using the GNU C++ compiler... yes
+checking whether g++ accepts -g... yes
+checking dependency style of g++... gcc3
+checking how to run the C++ preprocessor... g++ -E
+checking for ld used by g++... /tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/ld -m elf_x86_64 -m elf_x86_64
+checking if the linker (/tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/ld -m elf_x86_64 -m elf_x86_64) is GNU ld... yes
+checking whether the g++ linker (/tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/ld -m elf_x86_64 -m elf_x86_64) supports shared libraries... yes
+checking for g++ option to produce PIC... -fPIC -DPIC
+checking if g++ PIC flag -fPIC -DPIC works... yes
+checking if g++ static flag -static works... no
+checking if g++ supports -c -o file.o... yes
+checking if g++ supports -c -o file.o... (cached) yes
+checking whether the g++ linker (/tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/ld -m elf_x86_64 -m elf_x86_64) supports shared libraries... yes
+checking dynamic linker characteristics... (cached) GNU/Linux ld.so
+checking how to hardcode library paths into programs... immediate
+checking for gcc... (cached) gcc
+checking whether we are using the GNU C compiler... (cached) yes
+checking whether gcc accepts -g... (cached) yes
+checking for gcc option to accept ISO C89... (cached) none needed
+checking whether gcc understands -c and -o together... (cached) yes
+checking dependency style of gcc... (cached) gcc3
+checking for gcc option to accept ISO C99... none needed
+checking for pkg-config... /usr/bin/pkg-config
+checking pkg-config is at least version 0.9.0... yes
+checking for X... no
+
+###
+### Configuring hwloc core
+###
+checking hwloc building mode... embedded
+configure: hwloc builddir: /tmp/IMT2024022/lci-build-30845.master.local/build/mpi/modules/hwloc
+configure: hwloc srcdir: /tmp/IMT2024022/lci-build-30845.master.local/src/mpich-4.3.0/modules/hwloc
+configure: Detected VPATH build
+checking for hwloc version... 2.9.0rc2-git
+checking if want hwloc maintainer support... disabled (embedded mode)
+checking for hwloc directory prefix... (none)
+checking for hwloc symbol prefix... hwloc_
+checking for gcc option to accept ISO C99... (cached) none needed
+checking for the C compiler vendor... gnu
+checking size of void *... 8
+checking which OS support to include... Linux
+checking which CPU support to include... x86_64
+checking size of unsigned long... 8
+checking size of unsigned int... 4
+checking for __attribute__... yes
+checking for __attribute__(aligned)... yes
+checking for __attribute__(always_inline)... yes
+checking for __attribute__(cold)... yes
+checking for __attribute__(const)... yes
+checking for __attribute__(deprecated)... yes
+checking for __attribute__(constructor)... yes
+checking for __attribute__(format)... yes
+checking for __attribute__(hot)... yes
+checking for __attribute__(malloc)... yes
+checking for __attribute__(may_alias)... yes
+checking for __attribute__(no_instrument_function)... yes
+checking for __attribute__(nonnull)... yes
+checking for __attribute__(noreturn)... yes
+checking for __attribute__(packed)... yes
+checking for __attribute__(pure)... yes
+checking for __attribute__(sentinel)... yes
+checking for __attribute__(unused)... yes
+checking for __attribute__(warn_unused_result)... yes
+checking for __attribute__(weak_alias)... yes
+checking whether to enable symbol visibility... no (disabled)
+checking whether the C compiler rejects function calls with too many arguments... yes
+checking whether the C compiler rejects function calls with too few arguments... yes
+checking for unistd.h... (cached) yes
+checking dirent.h usability... yes
+checking dirent.h presence... yes
+checking for dirent.h... yes
+checking for strings.h... (cached) yes
+checking ctype.h usability... yes
+checking ctype.h presence... yes
+checking for ctype.h... yes
+checking for strcasecmp... yes
+checking whether strcasecmp is declared... yes
+checking whether function strcasecmp has a complete prototype... yes
+checking for strncasecmp... yes
+checking whether strncasecmp is declared... yes
+checking whether function strncasecmp has a complete prototype... yes
+checking for strftime... yes
+checking for setlocale... yes
+checking for stdint.h... (cached) yes
+checking sys/mman.h usability... yes
+checking sys/mman.h presence... yes
+checking for sys/mman.h... yes
+
+**** Linux-specific checks
+checking whether sched_getcpu is declared... yes
+checking whether sched_setaffinity is declared... yes
+checking whether function sched_setaffinity has a complete prototype... yes
+checking for old prototype of sched_setaffinity... no
+checking for working CPU_SET... yes
+checking for working CPU_SET_S... yes
+checking for working syscall with 6 parameters... yes
+checking libudev.h usability... no
+checking libudev.h presence... no
+checking for libudev.h... no
+**** end of Linux-specific checks
+
+checking whether pthread_setaffinity_np is declared... yes
+checking whether pthread_getaffinity_np is declared... yes
+checking whether fabsf is declared... yes
+checking for fabsf in -lm... yes
+checking whether modff is declared... yes
+checking for modff in -lm... yes
+checking whether _SC_NPROCESSORS_ONLN is declared... yes
+checking whether _SC_NPROCESSORS_CONF is declared... yes
+checking whether _SC_NPROC_ONLN is declared... no
+checking whether _SC_NPROC_CONF is declared... no
+checking whether _SC_PAGESIZE is declared... yes
+checking whether _SC_PAGE_SIZE is declared... yes
+checking whether _SC_LARGE_PAGESIZE is declared... no
+checking mach/mach_init.h usability... no
+checking mach/mach_init.h presence... no
+checking for mach/mach_init.h... no
+checking mach_init.h usability... no
+checking mach_init.h presence... no
+checking for mach_init.h... no
+checking mach/mach_host.h usability... no
+checking mach/mach_host.h presence... no
+checking for mach/mach_host.h... no
+checking whether strtoull is declared... yes
+checking for ssize_t... yes
+checking whether snprintf is declared... yes
+checking whether _strdup is declared... no
+checking whether _putenv is declared... no
+checking whether snprintf is correct... yes
+checking whether getprogname is declared... no
+checking whether getexecname is declared... no
+checking for program_invocation_name... yes
+checking for __progname... yes
+checking for pthread_t... yes
+checking for bash... /bin/sh
+checking for ffs... yes
+checking whether ffs is declared... yes
+checking whether function ffs has a complete prototype... yes
+checking for ffsl... yes
+checking whether ffsl is declared... yes
+checking whether function ffsl has a complete prototype... yes
+checking for fls... no
+checking for flsl... no
+checking for clz... no
+checking for clzl... no
+checking for openat... yes
+checking malloc.h usability... yes
+checking malloc.h presence... yes
+checking for malloc.h... yes
+checking for getpagesize... yes
+checking for memalign... yes
+checking for posix_memalign... yes
+checking sys/utsname.h usability... yes
+checking sys/utsname.h presence... yes
+checking for sys/utsname.h... yes
+checking for uname... yes
+checking for pthread_mutex_lock... yes
+
+**** pciaccess configuration
+checking for PCIACCESS... no
+checking pciaccess.h usability... no
+checking pciaccess.h presence... no
+checking for pciaccess.h... no
+**** end of pciaccess configuration
+
+**** x86 CPUID configuration
+checking for x86 cpuid... yes
+**** end of x86 CPUID configuration
+
+**** component and plugin-specific configuration
+checking if plugin support is enabled... no
+checking components to build statically...  noos xml synthetic xml_nolibxml linux x86
+checking components to build as plugins... 
+**** end of component and plugin configuration
+checking for diff... /usr/bin/diff
+
+###
+### Performing final hwloc configuration
+###
+checking that generated files are newer than configure... done
+configure: creating ./config.status
+config.status: creating Makefile
+config.status: creating include/Makefile
+config.status: creating hwloc/Makefile
+config.status: creating include/private/autogen/config.h
+config.status: creating include/hwloc/autogen/config.h
+config.status: executing depfiles commands
+config.status: executing libtool commands
+
+-----------------------------------------------------------------------------
+Hwloc optional build support status (more details can be found above):
+
+Probe / display I/O devices: PCI(linux) LinuxIO
+Graphical output:            no (disabled in embedded mode)
+XML input / output:          basic
+Netloc functionality:        no
+Plugin support:              no
+-----------------------------------------------------------------------------
+
+configure: ===== done with modules/hwloc configure =====
+checking netloc.h usability... yes
+checking netloc.h presence... yes
+checking for netloc.h... yes
+checking for netloc_get_all_host_nodes in -lnetloc... no
+configure: ===== configuring src/pmi =====
+configure: running /bin/sh /tmp/IMT2024022/lci-build-30845.master.local/src/mpich-4.3.0/src/pmi/configure --disable-option-checking '--prefix=/home/student4/IMT2024022/lci-reproduction/install/mpi' --enable-embedded '--with-device=ch4:ucx' '--with-ucx=/home/student4/IMT2024022/lci-reproduction/install/ucx' '--enable-thread-cs=per-vci' '--with-ch4-max-vcis=32' '--disable-fortran' '--disable-cxx' '--disable-romio' '--with-pm=hydra' '--with-hwloc=embedded' '--without-cuda' '--without-ze' --cache-file=/dev/null --srcdir=/tmp/IMT2024022/lci-build-30845.master.local/src/mpich-4.3.0/src/pmi
+checking for gcc... gcc
+checking whether the C compiler works... yes
+checking for C compiler default output file name... a.out
+checking for suffix of executables... 
+checking whether we are cross compiling... no
+checking for suffix of object files... o
+checking whether we are using the GNU C compiler... yes
+checking whether gcc accepts -g... yes
+checking for gcc option to accept ISO C89... none needed
+checking whether gcc understands -c and -o together... yes
+checking how to run the C preprocessor... gcc -E
+checking for grep that handles long lines and -e... /usr/bin/grep
+checking for egrep... /usr/bin/grep -E
+checking for ANSI C header files... yes
+checking for sys/types.h... yes
+checking for sys/stat.h... yes
+checking for stdlib.h... yes
+checking for string.h... yes
+checking for memory.h... yes
+checking for strings.h... yes
+checking for inttypes.h... yes
+checking for stdint.h... yes
+checking for unistd.h... yes
+checking minix/config.h usability... no
+checking minix/config.h presence... no
+checking for minix/config.h... no
+checking whether it is safe to define __EXTENSIONS__... yes
+checking for a BSD-compatible install... /usr/bin/install -c
+checking whether build environment is sane... yes
+checking for a thread-safe mkdir -p... /usr/bin/mkdir -p
+checking for gawk... gawk
+checking whether make sets $(MAKE)... yes
+checking whether make supports the include directive... yes (GNU style)
+checking whether make supports nested variables... yes
+checking dependency style of gcc... gcc3
+checking whether make supports nested variables... (cached) yes
+checking for ar... ar
+checking the archiver (ar) interface... ar
+checking for gcc... (cached) gcc
+checking whether we are using the GNU C compiler... (cached) yes
+checking whether gcc accepts -g... (cached) yes
+checking for gcc option to accept ISO C89... (cached) none needed
+checking whether gcc understands -c and -o together... (cached) yes
+checking for fgrep... /usr/bin/grep -F
+checking if fgrep support -w option... yes
+checking build system type... x86_64-pc-linux-gnu
+checking host system type... x86_64-pc-linux-gnu
+checking how to print strings... printf
+checking for a sed that does not truncate output... /usr/bin/sed
+checking for ld used by gcc... /tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/ld -m elf_x86_64
+checking if the linker (/tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/ld -m elf_x86_64) is GNU ld... yes
+checking for BSD- or MS-compatible name lister (nm)... /tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/nm -B
+checking the name lister (/tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/nm -B) interface... BSD nm
+checking whether ln -s works... yes
+checking the maximum length of command line arguments... 3458764513820540925
+checking how to convert x86_64-pc-linux-gnu file names to x86_64-pc-linux-gnu format... func_convert_file_noop
+checking how to convert x86_64-pc-linux-gnu file names to toolchain format... func_convert_file_noop
+checking for /tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/ld -m elf_x86_64 option to reload object files... -r
+checking for objdump... objdump
+checking how to recognize dependent libraries... pass_all
+checking for dlltool... no
+checking how to associate runtime and link libraries... printf %s\n
+checking for archiver @FILE support... @
+checking for strip... strip
+checking for ranlib... ranlib
+checking command to parse /tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/nm -B output from gcc object... ok
+checking for sysroot... no
+checking for a working dd... /usr/bin/dd
+checking how to truncate binary pipes... /usr/bin/dd bs=4096 count=1
+checking for mt... no
+checking if : is a manifest tool... no
+checking for dlfcn.h... yes
+checking for objdir... .libs
+checking if gcc supports -fno-rtti -fno-exceptions... no
+checking for gcc option to produce PIC... -fPIC -DPIC
+checking if gcc PIC flag -fPIC -DPIC works... yes
+checking if gcc static flag -static works... no
+checking if gcc supports -c -o file.o... yes
+checking if gcc supports -c -o file.o... (cached) yes
+checking whether the gcc linker (/tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/ld -m elf_x86_64 -m elf_x86_64) supports shared libraries... yes
+checking whether -lc should be explicitly linked in... no
+checking dynamic linker characteristics... GNU/Linux ld.so
+checking how to hardcode library paths into programs... immediate
+checking whether stripping libraries is possible... yes
+checking if libtool supports shared libraries... yes
+checking whether to build shared libraries... yes
+checking whether to build static libraries... yes
+checking if gcc supports -fvisibility=hidden... yes
+checking whether to enable symbol visibility... yes (via -fvisibility=hidden)
+configure: sourcing /tmp/IMT2024022/lci-build-30845.master.local/build/mpi/src/mpl/localdefs
+checking for unistd.h... (cached) yes
+checking for string.h... (cached) yes
+checking for stdlib.h... (cached) yes
+checking sys/socket.h usability... yes
+checking sys/socket.h presence... yes
+checking for sys/socket.h... yes
+checking for strings.h... (cached) yes
+checking assert.h usability... yes
+checking assert.h presence... yes
+checking for assert.h... yes
+checking arpa/inet.h usability... yes
+checking arpa/inet.h presence... yes
+checking for arpa/inet.h... yes
+checking for strncasecmp... yes
+checking whether __attribute__ allowed... yes
+checking whether __attribute__((format)) allowed... yes
+checking that generated files are newer than configure... done
+configure: creating ./config.status
+config.status: creating Makefile
+config.status: creating include/pmi_config.h
+config.status: executing depfiles commands
+config.status: executing libtool commands
+configure: ===== done with src/pmi configure =====
+checking whether C compiler accepts option -O2... yes
+checking whether routines compiled with -O2 can be linked with ones compiled without -O2... yes
+checking for shared library (esp. rpath) characteristics of CC... done (results in src/env/cc_shlib.conf)
+checking whether TRUE has been defined... no
+checking for shared library (esp. rpath) characteristics of CXX... done (results in src/env/cxx_shlib.conf)
+checking for perl... /usr/bin/perl
+checking for killall... no
+checking whether install works... yes
+checking whether mkdir -p works... yes
+checking for make... make
+checking whether clock skew breaks make... no
+checking whether make supports include... yes
+checking whether make allows comments in actions... yes
+checking for virtual path format... VPATH
+checking whether make sets CFLAGS... yes
+checking for bash... /usr/bin/bash
+checking whether /usr/bin/bash supports arrays... yes
+checking for doctext... false
+checking for an ANSI C-conforming const... yes
+checking for working volatile... yes
+checking for C/C++ restrict keyword... __restrict
+checking for inline... inline
+checking whether __attribute__ allowed... yes
+checking whether __attribute__((format)) allowed... yes
+checking if C compiler supports __builtin_expect... yes
+checking for C11 _Static_assert functionality... yes
+checking whether byte ordering is bigendian... no
+checking whether C compiler allows unaligned doubles... yes
+checking whether gcc supports __func__... yes
+checking whether long double is supported... yes
+checking whether long long is supported... yes
+checking whether _Float16 is supported... no
+checking alignment of max_align_t... 0
+checking alignment of long double... 16
+checking size of char... 1
+checking size of unsigned char... 1
+checking size of short... 2
+checking size of unsigned short... 2
+checking size of int... 4
+checking size of unsigned int... 4
+checking size of long... 8
+checking size of unsigned long... 8
+checking size of long long... 8
+checking size of unsigned long long... 8
+checking size of float... 4
+checking size of double... 8
+checking size of long double... 16
+checking size of void *... 8
+checking stddef.h usability... yes
+checking stddef.h presence... yes
+checking for stddef.h... yes
+checking size of wchar_t... 4
+checking size of __float128... 16
+checking size of float_int... 8
+checking size of double_int... 16
+checking size of long_int... 16
+checking size of short_int... 8
+checking size of two_int... 8
+checking size of long_double_int... 32
+checking alignment of char... 1
+checking alignment of float... 4
+checking alignment of double... 8
+checking alignment of long... 8
+checking alignment of long long... 8
+checking alignment of long double... (cached) 16
+checking alignment of short... 2
+checking alignment of int... 4
+checking alignment of bool... 0
+checking alignment of wchar_t... 4
+checking sys/bitypes.h usability... yes
+checking sys/bitypes.h presence... yes
+checking for sys/bitypes.h... yes
+checking for inttypes.h... (cached) yes
+checking for stdint.h... (cached) yes
+checking size of int8_t... 1
+checking size of int16_t... 2
+checking size of int32_t... 4
+checking size of int64_t... 8
+checking size of uint8_t... 1
+checking size of uint16_t... 2
+checking size of uint32_t... 4
+checking size of uint64_t... 8
+checking alignment of int8_t... 1
+checking alignment of int16_t... 2
+checking alignment of int32_t... 4
+checking alignment of int64_t... 8
+checking stdbool.h usability... yes
+checking stdbool.h presence... yes
+checking for stdbool.h... yes
+checking complex.h usability... yes
+checking complex.h presence... yes
+checking for complex.h... yes
+checking size of _Bool... 1
+checking size of float _Complex... 8
+checking size of double _Complex... 16
+checking size of long double _Complex... 32
+checking size of _Float16... 0
+checking for _Bool... yes
+checking for float _Complex... yes
+checking for double _Complex... yes
+checking for long double _Complex... yes
+checking size of bool... 1
+checking for C types matching C++ bool... _Bool
+checking complex usability... yes
+checking complex presence... yes
+checking for complex... yes
+checking size of Complex... 8
+checking size of DoubleComplex... 16
+checking size of LongDoubleComplex... 32
+checking MPI datatypes... done
+checking whether C compiler accepts option -Werror=type-safety... no
+checking for alignment restrictions on ... yes
+checking for alignment restrictions on int32_t... yes
+checking for gcov... gcov
+checking for stdlib.h... (cached) yes
+checking stdarg.h usability... yes
+checking stdarg.h presence... yes
+checking for stdarg.h... yes
+checking for sys/types.h... (cached) yes
+checking for string.h... (cached) yes
+checking for inttypes.h... (cached) yes
+checking limits.h usability... yes
+checking limits.h presence... yes
+checking for limits.h... yes
+checking for stddef.h... (cached) yes
+checking errno.h usability... yes
+checking errno.h presence... yes
+checking for errno.h... yes
+checking sys/socket.h usability... yes
+checking sys/socket.h presence... yes
+checking for sys/socket.h... yes
+checking sys/time.h usability... yes
+checking sys/time.h presence... yes
+checking for sys/time.h... yes
+checking for unistd.h... (cached) yes
+checking endian.h usability... yes
+checking endian.h presence... yes
+checking for endian.h... yes
+checking assert.h usability... yes
+checking assert.h presence... yes
+checking for assert.h... yes
+checking sys/param.h usability... yes
+checking sys/param.h presence... yes
+checking for sys/param.h... yes
+checking for sys/uio.h... yes
+checking for size_t... yes
+checking for setitimer... yes
+checking for alarm... yes
+checking for vsnprintf... yes
+checking for vsprintf... yes
+checking whether vsnprintf needs a declaration... no
+checking for strerror... yes
+checking for strncasecmp... yes
+checking whether strerror_r is declared... yes
+checking for strerror_r... yes
+checking whether strerror_r returns char *... yes
+checking whether strerror_r needs a declaration... no
+checking for qsort... yes
+checking for variable argument list macro functionality... yes
+checking for strdup... yes
+checking whether strdup needs a declaration... no
+checking signal.h usability... yes
+checking signal.h presence... yes
+checking for signal.h... yes
+checking for signal... yes
+checking for putenv... yes
+checking whether putenv needs a declaration... no
+checking size of MPII_Bsend_data_t... 96
+checking for sched_setaffinity... yes
+checking for sched_getaffinity... yes
+checking for bindprocessor... no
+checking for thread_policy_set... no
+checking whether cpu_set_t available... yes
+checking whether the CPU_SET and CPU_ZERO macros are defined... yes
+checking for nvcc... nvcc_not_found
+configure: RUNNING CONFIGURE FOR CH4 DEVICE
+checking sys/mman.h usability... yes
+checking sys/mman.h presence... yes
+checking for sys/mman.h... yes
+checking for sys/stat.h... (cached) yes
+checking fcntl.h usability... yes
+checking fcntl.h presence... yes
+checking for fcntl.h... yes
+checking for mmap... yes
+checking for gethostname... yes
+checking whether gethostname needs a declaration... no
+configure: RUNNING CONFIGURE FOR ch4:ucx
+configure: CH4 UCX Netmod:  Using an external ucx
+checking if UCX meets minimum version requirement... yes
+configure: RUNNING CONFIGURE FOR ch4:shm:xpmem
+checking xpmem.h usability... no
+checking xpmem.h presence... no
+checking for xpmem.h... no
+configure: RUNNING CONFIGURE FOR ch4:shm:posix
+configure: ===== configuring modules/yaksa =====
+configure: running /bin/sh /tmp/IMT2024022/lci-build-30845.master.local/src/mpich-4.3.0/modules/yaksa/configure --disable-option-checking '--prefix=/home/student4/IMT2024022/lci-reproduction/install/mpi' --enable-embedded '--with-device=ch4:ucx' '--with-ucx=/home/student4/IMT2024022/lci-reproduction/install/ucx' '--enable-thread-cs=per-vci' '--with-ch4-max-vcis=32' '--disable-fortran' '--disable-cxx' '--disable-romio' '--with-pm=hydra' '--with-hwloc=embedded' '--without-cuda' '--without-ze' --cache-file=/dev/null --srcdir=/tmp/IMT2024022/lci-build-30845.master.local/src/mpich-4.3.0/modules/yaksa
+checking for a BSD-compatible install... /usr/bin/install -c
+checking whether build environment is sane... yes
+checking for a thread-safe mkdir -p... mkdir -p
+checking for gawk... gawk
+checking whether make sets $(MAKE)... yes
+checking whether make supports nested variables... yes
+checking whether make supports nested variables... (cached) yes
+checking whether make supports the include directive... yes (GNU style)
+checking for gcc... gcc
+checking whether the C compiler works... yes
+checking for C compiler default output file name... a.out
+checking for suffix of executables... 
+checking whether we are cross compiling... no
+checking for suffix of object files... o
+checking whether we are using the GNU C compiler... yes
+checking whether gcc accepts -g... yes
+checking for gcc option to accept ISO C89... none needed
+checking whether gcc understands -c and -o together... yes
+checking dependency style of gcc... gcc3
+checking dependency style of gcc... gcc3
+checking for ar... ar
+checking the archiver (ar) interface... ar
+checking build system type... x86_64-pc-linux-gnu
+checking host system type... x86_64-pc-linux-gnu
+checking how to print strings... printf
+checking for a sed that does not truncate output... /usr/bin/sed
+checking for grep that handles long lines and -e... /usr/bin/grep
+checking for egrep... /usr/bin/grep -E
+checking for fgrep... /usr/bin/grep -F
+checking for ld used by gcc... /tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/ld -m elf_x86_64
+checking if the linker (/tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/ld -m elf_x86_64) is GNU ld... yes
+checking for BSD- or MS-compatible name lister (nm)... /tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/nm -B
+checking the name lister (/tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/nm -B) interface... BSD nm
+checking whether ln -s works... yes
+checking the maximum length of command line arguments... 3458764513820540925
+checking how to convert x86_64-pc-linux-gnu file names to x86_64-pc-linux-gnu format... func_convert_file_noop
+checking how to convert x86_64-pc-linux-gnu file names to toolchain format... func_convert_file_noop
+checking for /tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/ld -m elf_x86_64 option to reload object files... -r
+checking for objdump... objdump
+checking how to recognize dependent libraries... pass_all
+checking for dlltool... no
+checking how to associate runtime and link libraries... printf %s\n
+checking for archiver @FILE support... @
+checking for strip... strip
+checking for ranlib... ranlib
+checking command to parse /tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/nm -B output from gcc object... ok
+checking for sysroot... no
+checking for a working dd... /usr/bin/dd
+checking how to truncate binary pipes... /usr/bin/dd bs=4096 count=1
+checking for mt... no
+checking if : is a manifest tool... no
+checking how to run the C preprocessor... gcc -E
+checking for ANSI C header files... yes
+checking for sys/types.h... yes
+checking for sys/stat.h... yes
+checking for stdlib.h... yes
+checking for string.h... yes
+checking for memory.h... yes
+checking for strings.h... yes
+checking for inttypes.h... yes
+checking for stdint.h... yes
+checking for unistd.h... yes
+checking for dlfcn.h... yes
+checking for objdir... .libs
+checking if gcc supports -fno-rtti -fno-exceptions... no
+checking for gcc option to produce PIC... -fPIC -DPIC
+checking if gcc PIC flag -fPIC -DPIC works... yes
+checking if gcc static flag -static works... no
+checking if gcc supports -c -o file.o... yes
+checking if gcc supports -c -o file.o... (cached) yes
+checking whether the gcc linker (/tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/ld -m elf_x86_64 -m elf_x86_64) supports shared libraries... yes
+checking whether -lc should be explicitly linked in... no
+checking dynamic linker characteristics... GNU/Linux ld.so
+checking how to hardcode library paths into programs... immediate
+checking whether stripping libraries is possible... yes
+checking if libtool supports shared libraries... yes
+checking whether to build shared libraries... yes
+checking whether to build static libraries... yes
+checking for gcc... (cached) gcc
+checking whether we are using the GNU C compiler... (cached) yes
+checking whether gcc accepts -g... (cached) yes
+checking for gcc option to accept ISO C89... (cached) none needed
+checking whether gcc understands -c and -o together... (cached) yes
+checking dependency style of gcc... (cached) gcc3
+checking whether C compiler accepts option -std=c11... yes
+checking whether C compiler option -std=c11 works with an invalid prototype program... yes
+checking whether routines compiled with -std=c11 can be linked with ones compiled without -std=c11... yes
+checking if gcc supports -fvisibility=hidden... yes
+checking whether to enable symbol visibility... yes (via -fvisibility=hidden)
+checking whether C compiler accepts option --diag_suppress=incompatible_param... no
+checking whether __attribute__ allowed... yes
+checking whether __attribute__((format)) allowed... yes
+checking stdatomic.h usability... yes
+checking stdatomic.h presence... yes
+checking for stdatomic.h... yes
+checking pthread.h usability... yes
+checking pthread.h presence... yes
+checking for pthread.h... yes
+checking for pthread_key_create in -lpthread... yes
+checking alignment of _Bool... 1
+checking alignment of char... 1
+checking alignment of signed char... 1
+checking alignment of unsigned char... 1
+checking alignment of wchar_t... 4
+checking alignment of int8_t... 1
+checking alignment of int16_t... 2
+checking alignment of int32_t... 4
+checking alignment of int64_t... 8
+checking alignment of uint8_t... 1
+checking alignment of uint16_t... 2
+checking alignment of uint32_t... 4
+checking alignment of uint64_t... 8
+checking alignment of int... 4
+checking alignment of unsigned... 4
+checking alignment of short... 2
+checking alignment of unsigned short... 2
+checking alignment of long... 8
+checking alignment of unsigned long... 8
+checking alignment of long long... 8
+checking alignment of unsigned long long... 8
+checking alignment of int_fast8_t... 1
+checking alignment of int_fast16_t... 8
+checking alignment of int_fast32_t... 8
+checking alignment of int_fast64_t... 8
+checking alignment of uint_fast8_t... 1
+checking alignment of uint_fast16_t... 8
+checking alignment of uint_fast32_t... 8
+checking alignment of uint_fast64_t... 8
+checking alignment of int_least8_t... 1
+checking alignment of int_least16_t... 2
+checking alignment of int_least32_t... 4
+checking alignment of int_least64_t... 8
+checking alignment of uint_least8_t... 1
+checking alignment of uint_least16_t... 2
+checking alignment of uint_least32_t... 4
+checking alignment of uint_least64_t... 8
+checking alignment of byte... 0
+checking alignment of intmax_t... 8
+checking alignment of uintmax_t... 8
+checking alignment of size_t... 8
+checking alignment of intptr_t... 8
+checking alignment of uintptr_t... 8
+checking alignment of ptrdiff_t... 8
+checking alignment of float... 4
+checking alignment of double... 8
+checking alignment of long double... 16
+checking hip/hip_runtime_api.h usability... no
+checking hip/hip_runtime_api.h presence... no
+checking for hip/hip_runtime_api.h... no
+checking for hipStreamSynchronize in -lamdhip64... no
+checking for struct hipPointerAttribute_t.memoryType... no
+checking that generated files are newer than configure... done
+configure: creating ./config.status
+config.status: creating Makefile
+config.status: creating Doxyfile
+config.status: creating maint/yaksa.pc
+config.status: creating src/frontend/include/yaksa.h
+config.status: creating src/frontend/include/yaksa_config.h
+config.status: executing depfiles commands
+config.status: executing libtool commands
+
+##################################################################
+# Final status of compiled yaksa modules
+##################################################################
+
+Backends supported: seq
+
+
+##################################################################
+# End of yaksa configure
+##################################################################
+
+configure: ===== done with modules/yaksa configure =====
+checking for random.h... no
+checking for struct random_data... yes
+checking for random_r... yes
+configure: Using a symmetric heap
+configure: RUNNING CONFIGURE FOR ch4:shm:cma
+checking for sys/uio.h... (cached) yes
+checking for process_vm_readv... yes
+configure: ===== configuring src/pm/hydra =====
+configure: running /bin/sh /tmp/IMT2024022/lci-build-30845.master.local/src/mpich-4.3.0/src/pm/hydra/configure --disable-option-checking '--prefix=/home/student4/IMT2024022/lci-reproduction/install/mpi'  '--with-device=ch4:ucx' '--with-ucx=/home/student4/IMT2024022/lci-reproduction/install/ucx' '--enable-thread-cs=per-vci' '--with-ch4-max-vcis=32' '--disable-fortran' '--disable-cxx' '--disable-romio' '--with-pm=hydra' '--with-hwloc=embedded' '--without-cuda' '--without-ze' --cache-file=/dev/null --srcdir=/tmp/IMT2024022/lci-build-30845.master.local/src/mpich-4.3.0/src/pm/hydra
+checking for gcc... gcc
+checking whether the C compiler works... yes
+checking for C compiler default output file name... a.out
+checking for suffix of executables... 
+checking whether we are cross compiling... no
+checking for suffix of object files... o
+checking whether we are using the GNU C compiler... yes
+checking whether gcc accepts -g... yes
+checking for gcc option to accept ISO C89... none needed
+checking whether gcc understands -c and -o together... yes
+checking how to run the C preprocessor... gcc -E
+checking for grep that handles long lines and -e... /usr/bin/grep
+checking for egrep... /usr/bin/grep -E
+checking for ANSI C header files... yes
+checking for sys/types.h... yes
+checking for sys/stat.h... yes
+checking for stdlib.h... yes
+checking for string.h... yes
+checking for memory.h... yes
+checking for strings.h... yes
+checking for inttypes.h... yes
+checking for stdint.h... yes
+checking for unistd.h... yes
+checking minix/config.h usability... no
+checking minix/config.h presence... no
+checking for minix/config.h... no
+checking whether it is safe to define __EXTENSIONS__... yes
+checking for fgrep... /usr/bin/grep -F
+checking if fgrep support -w option... yes
+checking for a BSD-compatible install... /usr/bin/install -c
+checking whether build environment is sane... yes
+checking for a thread-safe mkdir -p... mkdir -p
+checking for gawk... gawk
+checking whether make sets $(MAKE)... yes
+checking whether make supports the include directive... yes (GNU style)
+checking whether make supports nested variables... yes
+checking dependency style of gcc... gcc3
+checking for ar... ar
+checking the archiver (ar) interface... ar
+checking whether make supports nested variables... (cached) yes
+checking for perl... /usr/bin/perl
+checking for doctext... false
+checking for an ANSI C-conforming const... yes
+checking for working volatile... yes
+checking for C/C++ restrict keyword... __restrict
+checking for inline... inline
+checking size of unsigned long... 8
+checking for size_t... yes
+checking build system type... x86_64-pc-linux-gnu
+checking host system type... x86_64-pc-linux-gnu
+checking how to print strings... printf
+checking for a sed that does not truncate output... /usr/bin/sed
+checking for ld used by gcc... /tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/ld -m elf_x86_64
+checking if the linker (/tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/ld -m elf_x86_64) is GNU ld... yes
+checking for BSD- or MS-compatible name lister (nm)... /tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/nm -B
+checking the name lister (/tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/nm -B) interface... BSD nm
+checking whether ln -s works... yes
+checking the maximum length of command line arguments... 3458764513820540925
+checking how to convert x86_64-pc-linux-gnu file names to x86_64-pc-linux-gnu format... func_convert_file_noop
+checking how to convert x86_64-pc-linux-gnu file names to toolchain format... func_convert_file_noop
+checking for /tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/ld -m elf_x86_64 option to reload object files... -r
+checking for objdump... objdump
+checking how to recognize dependent libraries... pass_all
+checking for dlltool... no
+checking how to associate runtime and link libraries... printf %s\n
+checking for archiver @FILE support... @
+checking for strip... strip
+checking for ranlib... ranlib
+checking command to parse /tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/nm -B output from gcc object... ok
+checking for sysroot... no
+checking for a working dd... /usr/bin/dd
+checking how to truncate binary pipes... /usr/bin/dd bs=4096 count=1
+checking for mt... no
+checking if : is a manifest tool... no
+checking for dlfcn.h... yes
+checking for objdir... .libs
+checking if gcc supports -fno-rtti -fno-exceptions... no
+checking for gcc option to produce PIC... -fPIC -DPIC
+checking if gcc PIC flag -fPIC -DPIC works... yes
+checking if gcc static flag -static works... no
+checking if gcc supports -c -o file.o... yes
+checking if gcc supports -c -o file.o... (cached) yes
+checking whether the gcc linker (/tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/ld -m elf_x86_64 -m elf_x86_64) supports shared libraries... yes
+checking whether -lc should be explicitly linked in... no
+checking dynamic linker characteristics... GNU/Linux ld.so
+checking how to hardcode library paths into programs... immediate
+checking whether stripping libraries is possible... yes
+checking if libtool supports shared libraries... yes
+checking whether to build shared libraries... yes
+checking whether to build static libraries... yes
+checking for variable argument list macro functionality... yes
+checking whether __attribute__ allowed... yes
+checking whether __attribute__((format)) allowed... yes
+configure: sourcing /tmp/IMT2024022/lci-build-30845.master.local/build/mpi/src/mpl/localdefs
+checking for doxygen... /usr/bin/doxygen
+checking for gcov... gcov
+checking for unistd.h... (cached) yes
+checking for strings.h... (cached) yes
+checking for sys/types.h... (cached) yes
+checking sys/socket.h usability... yes
+checking sys/socket.h presence... yes
+checking for sys/socket.h... yes
+checking sched.h usability... yes
+checking sched.h presence... yes
+checking for sched.h... yes
+checking for sys/stat.h... (cached) yes
+checking sys/param.h usability... yes
+checking sys/param.h presence... yes
+checking for sys/param.h... yes
+checking netinet/in.h usability... yes
+checking netinet/in.h presence... yes
+checking for netinet/in.h... yes
+checking netinet/tcp.h usability... yes
+checking netinet/tcp.h presence... yes
+checking for netinet/tcp.h... yes
+checking sys/un.h usability... yes
+checking sys/un.h presence... yes
+checking for sys/un.h... yes
+checking sys/time.h usability... yes
+checking sys/time.h presence... yes
+checking for sys/time.h... yes
+checking time.h usability... yes
+checking time.h presence... yes
+checking for time.h... yes
+checking ifaddrs.h usability... yes
+checking ifaddrs.h presence... yes
+checking for ifaddrs.h... yes
+checking arpa/inet.h usability... yes
+checking arpa/inet.h presence... yes
+checking for arpa/inet.h... yes
+checking poll.h usability... yes
+checking poll.h presence... yes
+checking for poll.h... yes
+checking fcntl.h usability... yes
+checking fcntl.h presence... yes
+checking for fcntl.h... yes
+checking netdb.h usability... yes
+checking netdb.h presence... yes
+checking for netdb.h... yes
+checking winsock2.h usability... no
+checking winsock2.h presence... no
+checking for winsock2.h... no
+checking windows.h usability... no
+checking windows.h presence... no
+checking for windows.h... no
+checking for library containing socket... none required
+checking for library containing gethostbyname... none required
+checking for library containing hstrerror... none required
+checking for gettimeofday... yes
+checking for time... yes
+checking for sigaction... yes
+checking for signal... yes
+checking for usleep... yes
+checking for alloca... no
+checking for unsetenv... yes
+checking for strsignal... yes
+checking for stat... yes
+checking for fcntl... yes
+checking for alarm... yes
+checking for isatty... yes
+checking for inet_ntop... yes
+checking for getpgid... yes
+checking for setsid... yes
+checking for killpg... yes
+checking for hstrerror... yes
+checking whether hstrerror needs a declaration... no
+checking whether gettimeofday needs a declaration... no
+checking whether getpgid needs a declaration... no
+checking whether killpg needs a declaration... no
+checking for environ in unistd.h... yes
+checking bootstrap server... user,ssh,rsh,fork,slurm,ll,lsf,sge,pbs,cobalt,manual,persist
+checking tm.h usability... no
+checking tm.h presence... no
+checking for tm.h... no
+checking for tm.h... (cached) no
+checking process manager... pmiserv
+checking desired processor topology libraries... hwloc
+checking available processor topology libraries... hwloc
+checking slurm/slurm.h usability... no
+checking slurm/slurm.h presence... no
+checking for slurm/slurm.h... no
+checking whether POSIX compliant regcomp()/regexec()... yes
+checking demux engine... poll,select,port
+checking for poll... yes
+checking for select... yes
+checking debugging support... none
+checking error checking... yes
+checking warnings... no
+checking profiling... yes
+checking for strsignal... (cached) yes
+checking whether strsignal needs a declaration... no
+checking for sigaction... (cached) yes
+checking for signal... (cached) yes
+checking for sigset... yes
+checking for struct sigaction and sa_handler... yes
+checking for gethostname... yes
+checking whether gethostname needs a declaration... no
+checking that generated files are newer than configure... done
+configure: creating ./config.status
+config.status: creating Makefile
+config.status: creating lib/tools/bootstrap/src/bsci_init.c
+config.status: creating hydra-doxygen.cfg
+config.status: creating hydra_config.h
+config.status: executing depfiles commands
+config.status: executing libtool commands
+configure: ===== done with src/pm/hydra configure =====
+configure: creating ./config.lt
+config.lt: creating libtool
+checking that generated files are newer than configure... done
+configure: creating ./config.status
+config.status: creating src/mpid/ch4/shm/posix/posix_eager_array.c
+config.status: creating src/mpid/ch4/shm/posix/eager/include/posix_eager_pre.h
+config.status: creating src/mpid/ch4/src/mpid_ch4_net_array.c
+config.status: creating src/mpid/ch4/include/netmodpre.h
+config.status: creating Makefile
+config.status: creating examples/Makefile
+config.status: creating test/Makefile
+config.status: creating test/commands/Makefile
+config.status: creating src/include/mpichinfo.h
+config.status: creating mpich-doxygen
+config.status: creating src/include/mpir_ext.h
+config.status: creating src/binding/cxx/mpicxx.h
+config.status: creating src/packaging/pkgconfig/mpich.pc
+config.status: creating src/packaging/envmods/mpich.module
+config.status: WARNING:  '/tmp/IMT2024022/lci-build-30845.master.local/src/mpich-4.3.0/src/packaging/envmods/mpich.module.in' seems to ignore the --datarootdir setting
+config.status: creating src/env/mpixxx_opts.conf
+config.status: creating src/env/mpicc.sh
+config.status: creating src/env/mpicc.bash
+config.status: creating src/env/mpicxx.sh
+config.status: creating src/env/mpicxx.bash
+config.status: creating src/env/mpifort.sh
+config.status: creating src/env/mpifort.bash
+config.status: creating src/env/parkill
+config.status: creating src/include/mpi.h
+config.status: creating src/include/mpif90model.h
+config.status: creating doc/installguide/Makefile
+config.status: creating doc/refman/Makefile
+config.status: creating doc/userguide/Makefile
+config.status: creating test/commands/cmdtests
+config.status: creating src/include/mpichconf.h
+config.status: executing depfiles commands
+config.status: executing libtool commands
+config.status: executing src/include/mpif.h commands
+config.status: executing external_setups commands
+config.status: executing lib/newconfig commands
+config.status: executing chmod commands
+*****************************************************
+***
+*** device      : ch4:ucx
+*** ipc feature : 
+*** gpu support : disabled
+***
+*****************************************************
+Configuration completed.
+COMPILATION_LOG_LOCAL=/tmp/IMT2024022/lci-build-30845.master.local/make-30850.master.local-mpi--j8.log

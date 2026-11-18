@@ -1,0 +1,45 @@
+[1794953000.705407] [compute01:162613:0]     ucp_context.c:2190 UCX  INFO  Version 1.17.0 (loaded from /home/student4/IMT2024022/lci-reproduction/install/ucx/lib/libucp.so.0)
+[1794953000.783789] [compute01:162613:0]          parser.c:2314 UCX  INFO  UCX_* env variables: UCX_LOG_LEVEL=info UCX_WARN_UNUSED_ENV_VARS=n UCX_TLS=rc,sm,self UCX_NET_DEVICES=mlx5_0:1 UCX_POSIX_DIR=/tmp/IMT2024022/lci-runtime-30875.master.local
+[1794952352.685085] [compute05:65870:0]     ucp_context.c:2190 UCX  INFO  Version 1.17.0 (loaded from /home/student4/IMT2024022/lci-reproduction/install/ucx/lib/libucp.so.0)
+[1794952352.763989] [compute05:65870:0]          parser.c:2314 UCX  INFO  UCX_* env variables: UCX_LOG_LEVEL=info UCX_WARN_UNUSED_ENV_VARS=n UCX_TLS=rc,sm,self UCX_NET_DEVICES=mlx5_0:1 UCX_POSIX_DIR=/tmp/IMT2024022/lci-runtime-30875.master.local
+[1794953001.026597] [compute01:162613:0]      ucp_worker.c:1888 UCX  INFO    ucp_context_0 self cfg#0 tag(self/memory rc_verbs/mlx5_0:1)  rma(self/memory)  am(self/memory rc_verbs/mlx5_0:1)
+[1794952352.784456] [compute05:65870:0]      ucp_worker.c:1888 UCX  INFO    ucp_context_0 inter-node cfg#0 tag(rc_verbs/mlx5_0:1)  rma(rc_verbs/mlx5_0:1)  am(rc_verbs/mlx5_0:1)
+[1794952352.792737] [compute05:65870:0]      ucp_worker.c:1888 UCX  INFO    ucp_context_0 self cfg#1 tag(self/memory rc_verbs/mlx5_0:1)  rma(self/memory)  am(self/memory rc_verbs/mlx5_0:1)
+[1794953001.044845] [compute01:162613:0]      ucp_worker.c:1888 UCX  INFO    ucp_context_0 inter-node cfg#1 tag(rc_verbs/mlx5_0:1)  rma(rc_verbs/mlx5_0:1)  am(rc_verbs/mlx5_0:1)
+[1794953001.115189] [compute01:162613:0]      ucp_worker.c:1888 UCX  INFO    ucp_context_0 intra-node cfg#2 tag(rc_verbs/mlx5_0:1 sysv/memory)  rma(rc_verbs/mlx5_0:1 sysv/memory posix/memory)  am(rc_verbs/mlx5_0:1 sysv/memory)
+[1794952352.874696] [compute05:65870:0]      ucp_worker.c:1888 UCX  INFO    ucp_context_0 intra-node cfg#2 tag(rc_verbs/mlx5_0:1 sysv/memory)  rma(rc_verbs/mlx5_0:1 sysv/memory posix/memory)  am(rc_verbs/mlx5_0:1 sysv/memory)
+[1794953001.149635] [compute01:162613:0]      ucp_worker.c:1888 UCX  INFO    ucp_context_0 intra-node cfg#0 tag(rc_verbs/mlx5_0:1 sysv/memory)  rma(rc_verbs/mlx5_0:1 sysv/memory posix/memory)  am(rc_verbs/mlx5_0:1 sysv/memory)
+[1794953001.154515] [compute01:162613:0]      ucp_worker.c:1888 UCX  INFO    ucp_context_0 self cfg#1 tag(self/memory rc_verbs/mlx5_0:1)  rma(self/memory)  am(self/memory rc_verbs/mlx5_0:1)
+[1794952352.920995] [compute05:65870:a]      ucp_worker.c:1888 UCX  INFO    ucp_context_0 intra-node cfg#0 tag(rc_verbs/mlx5_0:1 sysv/memory)  rma(rc_verbs/mlx5_0:1 sysv/memory posix/memory)  am(rc_verbs/mlx5_0:1 sysv/memory)
+[1794952352.921880] [compute05:65870:0]      ucp_worker.c:1888 UCX  INFO    ucp_context_0 inter-node cfg#0 tag(rc_verbs/mlx5_0:1)  rma(rc_verbs/mlx5_0:1)  am(rc_verbs/mlx5_0:1)
+[1794953001.177724] [compute01:162613:0]      ucp_worker.c:1888 UCX  INFO    ucp_context_0 inter-node cfg#2 tag(rc_verbs/mlx5_0:1)  rma(rc_verbs/mlx5_0:1)  am(rc_verbs/mlx5_0:1)
+[1794953001.177858] [compute01:162613:a]      ucp_worker.c:1888 UCX  INFO    ucp_context_0 inter-node cfg#0 tag(rc_verbs/mlx5_0:1)  rma(rc_verbs/mlx5_0:1)  am(rc_verbs/mlx5_0:1)
+[1794953001.183609] [compute01:162613:a]      ucp_worker.c:1888 UCX  INFO    ucp_context_0 intra-node cfg#1 tag(rc_verbs/mlx5_0:1 sysv/memory)  rma(rc_verbs/mlx5_0:1 sysv/memory posix/memory)  am(rc_verbs/mlx5_0:1 sysv/memory)
+[1794952352.950188] [compute05:65870:a]      ucp_worker.c:1888 UCX  INFO    ucp_context_0 intra-node cfg#0 tag(rc_verbs/mlx5_0:1 sysv/memory)  rma(rc_verbs/mlx5_0:1 sysv/memory posix/memory)  am(rc_verbs/mlx5_0:1 sysv/memory)
+[1794952352.962171] [compute05:65870:0]      ucp_worker.c:1888 UCX  INFO    ucp_context_0 intra-node cfg#1 tag(rc_verbs/mlx5_0:1 sysv/memory)  rma(rc_verbs/mlx5_0:1 sysv/memory posix/memory)  am(rc_verbs/mlx5_0:1 sysv/memory)
+[1794953001.220855] [compute01:162613:0]      ucp_worker.c:1888 UCX  INFO    ucp_context_0 self cfg#2 tag(self/memory rc_verbs/mlx5_0:1)  rma(self/memory)  am(self/memory rc_verbs/mlx5_0:1)
+[1794952352.978933] [compute05:65870:0]      ucp_worker.c:1888 UCX  INFO    ucp_context_0 self cfg#2 tag(self/memory rc_verbs/mlx5_0:1)  rma(self/memory)  am(self/memory rc_verbs/mlx5_0:1)
+[1794953001.223151] [compute01:162613:a]      ucp_worker.c:1888 UCX  INFO    ucp_context_0 inter-node cfg#0 tag(rc_verbs/mlx5_0:1)  rma(rc_verbs/mlx5_0:1)  am(rc_verbs/mlx5_0:1)
+[1794953001.228644] [compute01:162613:a]      ucp_worker.c:1888 UCX  INFO    ucp_context_0 intra-node cfg#1 tag(rc_verbs/mlx5_0:1 sysv/memory)  rma(rc_verbs/mlx5_0:1 sysv/memory posix/memory)  am(rc_verbs/mlx5_0:1 sysv/memory)
+[1794952352.988857] [compute05:65870:0]      ucp_worker.c:1888 UCX  INFO    ucp_context_0 inter-node cfg#1 tag(rc_verbs/mlx5_0:1)  rma(rc_verbs/mlx5_0:1)  am(rc_verbs/mlx5_0:1)
+[1794952353.002230] [compute05:65870:0]      ucp_worker.c:1888 UCX  INFO    ucp_context_0 self cfg#2 tag(self/memory rc_verbs/mlx5_0:1)  rma(self/memory)  am(self/memory rc_verbs/mlx5_0:1)
+[1794953001.246002] [compute01:162613:0]      ucp_worker.c:1888 UCX  INFO    ucp_context_0 self cfg#2 tag(self/memory rc_verbs/mlx5_0:1)  rma(self/memory)  am(self/memory rc_verbs/mlx5_0:1)
+[1794952353.009776] [compute05:65870:a]      ucp_worker.c:1888 UCX  INFO    ucp_context_0 inter-node cfg#1 tag(rc_verbs/mlx5_0:1)  rma(rc_verbs/mlx5_0:1)  am(rc_verbs/mlx5_0:1)
+[1794952353.023137] [compute05:65870:0]      ucp_worker.c:1888 UCX  INFO    ucp_context_0 self cfg#2 tag(self/memory rc_verbs/mlx5_0:1)  rma(self/memory)  am(self/memory rc_verbs/mlx5_0:1)
+rank=0 size=2 host=compute01.local thread_provided=3 required=3
+MPICH Version:      4.3.0
+MPICH Release date: Mon Feb  3 09:09:47 AM CST 2025
+MPICH ABI:          17:0:5
+MPICH Device:       ch4:ucx
+MPICH configure:    --prefix=/home/student4/IMT2024022/lci-reproduction/install/mpi --with-device=ch4:ucx --with-ucx=/home/student4/IMT2024022/lci-reproduction/install/ucx --enable-thread-cs=per-vci --with-ch4-max-vcis=32 --disable-fortran --disable-cxx --disable-romio --with-pm=hydra --with-hwloc=embedded --without-cuda --without-ze
+MPICH CC:           gcc     -O2
+MPICH CXX:          g++  
+MPICH F77:            
+MPICH FC:             
+MPICH features:     threadcomm
+
+rank=0 actual_CH4_NUM_VCIS=4 requested=4
+rank=1 size=2 host=compute05.local thread_provided=3 required=3
+rank=1 actual_CH4_NUM_VCIS=4 requested=4
+rank=0 CORRECTNESS_PASS
+rank=1 CORRECTNESS_PASS

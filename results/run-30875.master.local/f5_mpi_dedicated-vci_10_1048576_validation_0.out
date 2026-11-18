@@ -1,0 +1,40 @@
+ArgsParser: op = 0(send)
+ArgsParser: ndevices = 10
+ArgsParser: nthreads = 10
+ArgsParser: min-size = 1048576
+ArgsParser: max-size = 1048576
+ArgsParser: niters = 32
+ArgsParser: test-mode = 1
+ArgsParser: pin-thread = 0
+ArgsParser: nprgthreads = 0
+ArgsParser: send-window = 1
+ArgsParser: recv-window = 1
+ArgsParser: compute-us = 0
+ArgsParser: compute-us-std = 0
+ArgsParser: max-progress-steps = 1000
+====================================
+Message size (B): 1048576
+Total time (s): 1.08386
+Latency (us): 33870.6
+Message Rate (K/s): 0.295241
+Bandwidth (MB/s): 309.583
+[1794954507.565678] [compute05:98416:0]           mpool.c:54   UCX  WARN  object 0xccccc0 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794955155.815514] [compute01:173764:0]           mpool.c:54   UCX  WARN  object 0xc02d40 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794955155.938948] [compute01:173764:0]           mpool.c:54   UCX  WARN  object 0xf4eb00 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954507.691603] [compute05:98416:0]           mpool.c:54   UCX  WARN  object 0xff8380 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794955156.067215] [compute01:173764:0]           mpool.c:54   UCX  WARN  object 0xf3a880 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954507.821352] [compute05:98416:0]           mpool.c:54   UCX  WARN  object 0xfe40c0 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794955156.189876] [compute01:173764:0]           mpool.c:54   UCX  WARN  object 0x17ef140 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954507.957844] [compute05:98416:0]           mpool.c:54   UCX  WARN  object 0x1961a00 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794955156.317687] [compute01:173764:0]           mpool.c:54   UCX  WARN  object 0x17f91c0 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954508.090230] [compute05:98416:0]           mpool.c:54   UCX  WARN  object 0x196ba80 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794955156.444333] [compute01:173764:0]           mpool.c:54   UCX  WARN  object 0x1803200 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954508.224254] [compute05:98416:0]           mpool.c:54   UCX  WARN  object 0x1975ac0 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794955156.571145] [compute01:173764:0]           mpool.c:54   UCX  WARN  object 0x180d280 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954508.353456] [compute05:98416:0]           mpool.c:54   UCX  WARN  object 0x197fb40 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794955156.696170] [compute01:173764:0]           mpool.c:54   UCX  WARN  object 0x18172c0 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954508.489090] [compute05:98416:0]           mpool.c:54   UCX  WARN  object 0x1989b80 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794955156.823690] [compute01:173764:0]           mpool.c:54   UCX  WARN  object 0x1821340 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954508.616895] [compute05:98416:0]           mpool.c:54   UCX  WARN  object 0x1993c00 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794955156.943006] [compute01:173764:0]           mpool.c:54   UCX  WARN  object 0x182b380 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests
+[1794954508.746471] [compute05:98416:0]           mpool.c:54   UCX  WARN  object 0x199dc40 {{cb|rcv_tag} recv length 8192 host memory} was not returned to mpool ucp_requests

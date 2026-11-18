@@ -1,0 +1,24 @@
+{
+  "archive": "https://zenodo.org/records/16930346",
+  "archive_md5": "43c696d936ef40c8ae46c07c0d4a73cc",
+  "lci_official_repository": "https://github.com/uiuc-hpc/lci",
+  "lcw_official_repository": "https://github.com/JiakunYan/lcw",
+  "inspected_repository_heads": {
+    "lci": "9757d6abc8a29a00a57238f3ad38a3edcb25abc0",
+    "lcw": "f26fdd068110ec62a56ecb364254c3ce0b101174"
+  },
+  "build_sources": "archived artifact, not current repository heads",
+  "source_files": {
+    "downloaded_archive_checksums": "docs/source-sha256.txt",
+    "original_lci_file_checksums": "docs/lci-archive-files.sha256",
+    "original_lcw_file_checksums": "docs/lcw-archive-files.sha256",
+    "generated_bindings": "docs/generated-bindings.sha256",
+    "derived_source_bundles": "docs/derived-artifacts.sha256",
+    "measured_binary_checksums": "logs/binary-sha256.txt",
+    "successful_cmake_configuration": "docs/build-configuration/"
+  },
+  "original_benchmark_sha256": "8fd8ef0045b7b8cf21e34aec3f541b8fbd8aa357eb9c13e4668a815ae49df4ea",
+  "patched_benchmark_sha256": "77bd28fc87786da7fcb3a87d9899e4a374c8841bf903a89ee81cce83568e51a4",
+  "measured_campaign": "30875.master.local",
+  "correctness_smoke": "30874.master.local"
+}

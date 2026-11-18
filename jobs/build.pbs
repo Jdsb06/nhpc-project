@@ -1,0 +1,13 @@
+#!/bin/bash
+#PBS -N lci_build
+#PBS -q workq
+#PBS -l select=1:ncpus=8:mpiprocs=1:mem=12gb
+#PBS -l walltime=02:00:00
+#PBS -S /bin/bash
+#PBS -o /home/student4/IMT2024022/lci-reproduction/logs/build.pbs.out
+#PBS -e /home/student4/IMT2024022/lci-reproduction/logs/build.pbs.err
+#PBS -m n
+set -euo pipefail
+ROOT=/home/student4/IMT2024022/lci-reproduction
+export TMPDIR="$ROOT/tmp"
+exec bash "$ROOT/scripts/build.sh"

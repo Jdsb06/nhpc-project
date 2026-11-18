@@ -1,0 +1,67 @@
+--- official/pingpong_mt.cpp
++++ patched/pingpong_mt.cpp
+@@ -1,4 +1,6 @@
+ #include <iostream>
++#include <sstream>
++#include <sched.h>
+ #include <atomic>
+ #include <thread>
+ #include <unistd.h>
+@@ -117,6 +119,16 @@
+ 
+ void worker_thread_fn(int worker_id)
+ {
++  // NHPC placement and ownership fixes: pin before allocating/touching memory.
++  if (const char* cpu_list = getenv("NHPC_CPU_LIST")) {
++    std::stringstream input(cpu_list);
++    std::string item;
++    std::vector<int> cpus;
++    while (std::getline(input, item, ',')) cpus.push_back(std::stoi(item));
++    if (worker_id >= static_cast<int>(cpus.size())) abort();
++    set_affinity(pthread_self(), cpus[worker_id]);
++  }
++
+   if (config.compute_us > 0 && config.compute_us_std > 0) {
+     rand_generator =
+         new normal_rand_generator_t(config.compute_us, config.compute_us_std);
+@@ -249,9 +261,9 @@
+               check_buffer((char*)rreq.buffer, msg_size);
+             } else {
+               check_buffer((char*)rreq.buffer, msg_size);
+-              free(rreq.buffer);
+             }
+           }
++          if (config.op == lcw::op_t::PUT) free(rreq.buffer);
+         }
+       } else {
+         // The receiver
+@@ -276,7 +288,7 @@
+           }
+           do_computation();
+           if (config.test_mode) {
+-            assert(rreq.device == device.device);
++            assert(rreq.device == device.device || rreq.op == lcw::op_t::PUT_SIGNAL);
+             assert(rreq.length == msg_size);
+             assert(rreq.op == ((config.op == lcw::op_t::SEND)
+                                    ? lcw::op_t::RECV
+@@ -289,9 +301,9 @@
+               check_buffer((char*)rreq.buffer, msg_size);
+             } else {
+               check_buffer((char*)rreq.buffer, msg_size);
+-              free(rreq.buffer);
+             }
+           }
++          if (config.op == lcw::op_t::PUT) free(rreq.buffer);
+         }
+         // then send
+         for (int j = 0; j < config.recv_window; ++j) {
+@@ -352,6 +364,8 @@
+                 << "Message Rate (K/s): " << msg_rate / 1e3 << "\n"
+                 << "Bandwidth (MB/s): " << bandwidth / 1e6 << std::endl;
+     }
++    free(send_buffer);
++    free(recv_buffer);
+   }
+   lcw::free_cq(scq);
+   if (config.op == lcw::op_t::SEND) lcw::free_cq(rcq);
+

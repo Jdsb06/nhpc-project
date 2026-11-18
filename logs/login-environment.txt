@@ -1,0 +1,245 @@
+2026-11-18T01:22:56+0530
+master.local
+Architecture:          x86_64
+CPU op-mode(s):        32-bit, 64-bit
+Byte Order:            Little Endian
+CPU(s):                20
+On-line CPU(s) list:   0-19
+Thread(s) per core:    1
+Core(s) per socket:    10
+Socket(s):             2
+NUMA node(s):          2
+Vendor ID:             GenuineIntel
+CPU family:            6
+Model:                 79
+Model name:            Intel(R) Xeon(R) CPU E5-2630 v4 @ 2.20GHz
+Stepping:              1
+CPU MHz:               1241.195
+CPU max MHz:           3100.0000
+CPU min MHz:           1200.0000
+BogoMIPS:              4389.84
+Virtualization:        VT-x
+L1d cache:             32K
+L1i cache:             32K
+L2 cache:              256K
+L3 cache:              25600K
+NUMA node0 CPU(s):     0-9
+NUMA node1 CPU(s):     10-19
+Flags:                 fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc aperfmperf eagerfpu pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 fma cx16 xtpr pdcm pcid dca sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch epb cat_l3 cdp_l3 intel_pt tpr_shadow vnmi flexpriority ept vpid fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm cqm rdt_a rdseed adx smap xsaveopt cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local dtherm ida arat pln pts
+hca_id:	mlx4_0
+	transport:			InfiniBand (0)
+	fw_ver:				2.11.1308
+	node_guid:			001e:6703:00f2:55fe
+	sys_image_guid:			001e:6703:00f2:5601
+	vendor_id:			0x02c9
+	vendor_part_id:			4099
+	hw_ver:				0x1
+	board_id:			INCX-3I355920151
+	phys_port_cnt:			1
+	Device ports:
+		port:	1
+			state:			PORT_ACTIVE (4)
+			max_mtu:		4096 (5)
+			active_mtu:		4096 (5)
+			sm_lid:			1
+			port_lid:		1
+			port_lmc:		0x00
+			link_layer:		InfiniBand
+
+40 Gb/sec (4X FDR10)
+
+--------------------------------- /home/module ---------------------------------
+cmake-3.19.4        mpich-1.2.5.2       visit-2.6.3-backup
+cytoscape-3.6.1     mpich-3.2.1         visit-2.6.3-backup2
+fftw-2.1.5          mvapich2-2.0        visit-2.6.3-llnl
+fftw-2.1.5-intel13  opencv-3.4.2        visit-2.6.3U
+fftw-2.1.5-mpi      opencv-3.4.3        visit-2.6.3n1
+gephi-0.9.2         openmpi-1.10.0      visit-2.7.0P
+hdf5-1.10.2_old     paraview-5.4.0      visit-2.7.3P
+hdf5-intel13        paraview-5.6.3new   visit-2.8.0P
+idl                 parmetis-4.0.3      visit-3.1.4
+intel-2013          ttk-0.9.2           visit-3.1.4-backup
+intel-2018          visit-2.10.0P       visit-3.1.4-gcc-9.3
+intel13             visit-2.13.2        vtk-7.1.1
+mpi/openmpi-2.1.1   visit-2.6.3         vtk-8.1.1
+g++ (GCC) 9.3.1 20200408 (Red Hat 9.3.1-2)
+Copyright (C) 2019 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+cmake version 3.19.4
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+libibverbs-41mlnx1-OFED.4.5.0.1.0.45101.x86_64
+libibverbs-devel-41mlnx1-OFED.4.5.0.1.0.45101.x86_64
+ucx-1.5.0-1.45101.x86_64
+ucx-devel-1.5.0-1.45101.x86_64
+compute00
+     Mom = compute00.local
+     ntype = PBS
+     state = free
+     pcpus = 40
+     jobs = 30820.master.local/0, 30820.master.local/1, 30820.master.local/2, 30820.master.local/3, 30820.master.local/4
+     resources_available.arch = linux
+     resources_available.host = compute00
+     resources_available.mem = 131744472kb
+     resources_available.ncpus = 40
+     resources_available.vnode = compute00
+     resources_assigned.accelerator_memory = 0kb
+     resources_assigned.mem = 8388608kb
+     resources_assigned.naccelerators = 0
+     resources_assigned.ncpus = 5
+     resources_assigned.netwins = 0
+     resources_assigned.vmem = 0kb
+     resv_enable = True
+     sharing = default_shared
+
+compute01
+     Mom = compute01.local
+     ntype = PBS
+     state = free
+     pcpus = 20
+     resources_available.arch = linux
+     resources_available.host = compute01
+     resources_available.mem = 131743776kb
+     resources_available.ncpus = 20
+     resources_available.vnode = compute01
+     resources_assigned.accelerator_memory = 0kb
+     resources_assigned.mem = 0kb
+     resources_assigned.naccelerators = 0
+     resources_assigned.ncpus = 0
+     resources_assigned.netwins = 0
+     resources_assigned.vmem = 0kb
+     resv_enable = True
+     sharing = default_shared
+
+compute02
+     Mom = compute02.local
+     ntype = PBS
+     state = free
+     pcpus = 20
+     jobs = 30836.master.local/0, 30836.master.local/1, 30836.master.local/2, 30836.master.local/3, 30836.master.local/4, 30836.master.local/5, 30836.master.local/6, 30836.master.local/7, 30836.master.local/8, 30836.master.local/9, 30836.master.local/10, 30836.master.local/11, 30836.master.local/12, 30836.master.local/13, 30836.master.local/14, 30836.master.local/15, 30836.master.local/16, 30836.master.local/17
+     resources_available.arch = linux
+     resources_available.host = compute02
+     resources_available.mem = 131743772kb
+     resources_available.ncpus = 20
+     resources_available.vnode = compute02
+     resources_assigned.accelerator_memory = 0kb
+     resources_assigned.mem = 0kb
+     resources_assigned.naccelerators = 0
+     resources_assigned.ncpus = 18
+     resources_assigned.netwins = 0
+     resources_assigned.vmem = 0kb
+     resv_enable = True
+     sharing = default_shared
+
+compute03
+     Mom = compute03.local
+     ntype = PBS
+     state = free
+     pcpus = 20
+     jobs = 30836.master.local/0, 30836.master.local/1, 30836.master.local/2, 30836.master.local/3, 30836.master.local/4, 30836.master.local/5, 30836.master.local/6, 30836.master.local/7, 30836.master.local/8, 30836.master.local/9, 30836.master.local/10, 30836.master.local/11, 30836.master.local/12, 30836.master.local/13, 30836.master.local/14, 30836.master.local/15, 30836.master.local/16, 30836.master.local/17
+     resources_available.arch = linux
+     resources_available.host = compute03
+     resources_available.mem = 131744472kb
+     resources_available.ncpus = 20
+     resources_available.vnode = compute03
+     resources_assigned.accelerator_memory = 0kb
+     resources_assigned.mem = 0kb
+     resources_assigned.naccelerators = 0
+     resources_assigned.ncpus = 18
+     resources_assigned.netwins = 0
+     resources_assigned.vmem = 0kb
+     resv_enable = True
+     sharing = default_shared
+
+compute04
+     Mom = compute04.local
+     ntype = PBS
+     state = free
+     pcpus = 20
+     jobs = 30836.master.local/0, 30836.master.local/1, 30836.master.local/2, 30836.master.local/3, 30836.master.local/4, 30836.master.local/5, 30836.master.local/6, 30836.master.local/7, 30836.master.local/8, 30836.master.local/9, 30836.master.local/10, 30836.master.local/11, 30836.master.local/12, 30836.master.local/13, 30836.master.local/14, 30836.master.local/15, 30836.master.local/16, 30836.master.local/17
+     resources_available.arch = linux
+     resources_available.host = compute04
+     resources_available.mem = 131744468kb
+     resources_available.ncpus = 20
+     resources_available.vnode = compute04
+     resources_assigned.accelerator_memory = 0kb
+     resources_assigned.mem = 0kb
+     resources_assigned.naccelerators = 0
+     resources_assigned.ncpus = 18
+     resources_assigned.netwins = 0
+     resources_assigned.vmem = 0kb
+     resv_enable = True
+     sharing = default_shared
+
+compute05
+     Mom = compute05.local
+     ntype = PBS
+     state = free
+     pcpus = 40
+     resources_available.arch = linux
+     resources_available.host = compute05
+     resources_available.mem = 131744468kb
+     resources_available.ncpus = 40
+     resources_available.vnode = compute05
+     resources_assigned.accelerator_memory = 0kb
+     resources_assigned.mem = 0kb
+     resources_assigned.naccelerators = 0
+     resources_assigned.ncpus = 0
+     resources_assigned.netwins = 0
+     resources_assigned.vmem = 0kb
+     resv_enable = True
+     sharing = default_shared
+
+compute06
+     Mom = compute06.local
+     ntype = PBS
+     state = free
+     pcpus = 20
+     jobs = 30836.master.local/0, 30836.master.local/1, 30836.master.local/2, 30836.master.local/3, 30836.master.local/4, 30836.master.local/5, 30836.master.local/6, 30836.master.local/7, 30836.master.local/8, 30836.master.local/9, 30836.master.local/10, 30836.master.local/11, 30836.master.local/12, 30836.master.local/13, 30836.master.local/14, 30836.master.local/15, 30836.master.local/16, 30836.master.local/17
+     resources_available.arch = linux
+     resources_available.host = compute06
+     resources_available.mem = 131744472kb
+     resources_available.ncpus = 20
+     resources_available.vnode = compute06
+     resources_assigned.accelerator_memory = 0kb
+     resources_assigned.mem = 0kb
+     resources_assigned.naccelerators = 0
+     resources_assigned.ncpus = 18
+     resources_assigned.netwins = 0
+     resources_assigned.vmem = 0kb
+     resv_enable = True
+     sharing = default_shared
+
+compute07
+     Mom = compute07.local
+     ntype = PBS
+     state = free
+     pcpus = 40
+     resources_available.arch = linux
+     resources_available.host = compute07
+     resources_available.mem = 131744472kb
+     resources_available.ncpus = 40
+     resources_available.vnode = compute07
+     resources_assigned.accelerator_memory = 0kb
+     resources_assigned.mem = 0kb
+     resources_assigned.naccelerators = 0
+     resources_assigned.ncpus = 0
+     resources_assigned.netwins = 0
+     resources_assigned.vmem = 0kb
+     resv_enable = True
+     sharing = default_shared
+
+Queue: workq
+    queue_type = Execution
+    total_jobs = 4
+    state_count = Transit:0 Queued:1 Held:1 Waiting:0 Running:2 Exiting:0 Begun
+	:0 
+    resources_assigned.mem = 8388608kb
+    resources_assigned.mpiprocs = 5
+    resources_assigned.ncpus = 77
+    resources_assigned.nodect = 5
+    enabled = True
+    started = True
+

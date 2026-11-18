@@ -1,0 +1,2 @@
+PLACEMENT rank=0 host=compute01.local cpus=0
+PLACEMENT rank=1 host=compute05.local cpus=0

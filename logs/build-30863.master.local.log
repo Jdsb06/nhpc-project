@@ -1,0 +1,103 @@
+2026-11-18T02:39:19+0530
+compute00.local
+g++ (GCC) 9.3.1 20200408 (Red Hat 9.3.1-2)
+Copyright (C) 2019 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+TOOLCHAIN_OK
+cmake version 3.19.4
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+<stdin>: In function 'int main()':
+<stdin>:2:31: error: 'ibv_td_init_attr' was not declared in this scope; did you mean 'ibv_qp_init_attr'?
+fatal: Not a git repository: ../.git/modules/lci
+-- Could NOT find PMI (missing: PMI_LIBRARY PMI_INCLUDE_DIR) 
+-- Could NOT find PMI2 (missing: PMI2_LIBRARY PMI2_INCLUDE_DIR) 
+-- Could NOT find PMIx (missing: PMIX_LIBRARY PMIX_INCLUDE_DIR) 
+-- Looking for network backends 
+-- Looking for ibv backend
+-- Found IBV backend
+-- Could NOT find PAPI (missing: PAPI_LIBRARY PAPI_INCLUDE_DIR) 
+-- Could NOT find Python3 (missing: Python3_EXECUTABLE Interpreter) (Required is at least version "3.8")
+    Reason given by package: 
+        Interpreter: Wrong major version for the interpreter "/usr/bin/python"
+
+CMake Warning at src/binding/CMakeLists.txt:7 (message):
+  Python executable not found
+
+
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/IMT2024022/lci-build-30845.master.local/build/lci
+COMPILATION_LOG_LOCAL=/tmp/IMT2024022/lci-build-30845.master.local/make-30863.master.local-lci--j.log
+[ 81%] Building CXX object CMakeFiles/LCI.dir/src/collective/collective.cpp.o
+[ 83%] Building CXX object CMakeFiles/LCI.dir/src/collective/alltoall.cpp.o
+[ 85%] Building CXX object CMakeFiles/LCI.dir/src/collective/barrier.cpp.o
+[ 87%] Building CXX object CMakeFiles/LCI.dir/src/collective/broadcast.cpp.o
+[ 88%] Building CXX object CMakeFiles/LCI.dir/src/collective/gather.cpp.o
+[ 90%] Building CXX object CMakeFiles/LCI.dir/src/collective/reduce_scatter.cpp.o
+[ 92%] Building CXX object CMakeFiles/LCI.dir/src/collective/allreduce.cpp.o
+[ 94%] Building CXX object CMakeFiles/LCI.dir/src/collective/reduce.cpp.o
+[ 96%] Building CXX object CMakeFiles/LCI.dir/src/network/ibv/backend_ibv.cpp.o
+[ 98%] Building CXX object CMakeFiles/LCI.dir/src/network/ibv/backend_ibv_detail.cpp.o
+[100%] Linking CXX shared library liblci.so
+[100%] Built target LCI
+-- Install configuration: "Release"
+-- Installing: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/lib64/liblct.so
+-- Installing: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/include
+-- Installing: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/include/lct.h
+-- Up-to-date: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/include
+-- Installing: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/include/CMakeFiles
+-- Installing: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/include/lct_config.h
+-- Installing: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/lib64/liblci.so
+-- Set runtime path of "/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/lib64/liblci.so" to ""
+-- Up-to-date: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/include
+-- Installing: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/include/lci.hpp
+-- Up-to-date: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/include
+-- Up-to-date: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/include/CMakeFiles
+-- Installing: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/include/lci_config.hpp
+-- Up-to-date: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/include
+-- Installing: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/include/lci_binding_pre.hpp
+-- Installing: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/include/lci_binding_post.hpp
+-- Installing: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/lib64/pkgconfig/liblci.pc
+-- Installing: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/lib64/cmake/LCI
+-- Installing: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/lib64/cmake/LCI/FindPMI2.cmake
+-- Installing: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/lib64/cmake/LCI/FindPAPI.cmake
+-- Installing: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/lib64/cmake/LCI/CudaHelpers.cmake
+-- Installing: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/lib64/cmake/LCI/FindPMI.cmake
+-- Installing: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/lib64/cmake/LCI/CheckStructMember.cmake
+-- Installing: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/lib64/cmake/LCI/TargetSourcesRelative.cmake
+-- Installing: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/lib64/cmake/LCI/FindOFI.cmake
+-- Installing: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/lib64/cmake/LCI/FindTCMalloc.cmake
+-- Installing: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/lib64/cmake/LCI/FindPMIx.cmake
+-- Installing: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/lib64/cmake/LCI/AddLCI.cmake
+-- Installing: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/lib64/cmake/LCI/FindPSM2.cmake
+-- Installing: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/lib64/cmake/LCI/FindIBV.cmake
+-- Installing: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/lib64/cmake/LCI/FindArgobots.cmake
+-- Installing: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/bin/lcrun
+-- Installing: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/lib64/cmake/LCI/LCITargets.cmake
+-- Installing: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/lib64/cmake/LCI/LCITargets-release.cmake
+-- Installing: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/lib64/cmake/LCIConfig.cmake
+-- Installing: /tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/lci/lib64/cmake/LCIConfigVersion.cmake
+patching file pingpong_mt.cpp
+-- The CXX compiler identification is GNU 9.3.1
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+CMake Error at src/CMakeLists.txt:19 (find_package):
+  Could not find a package configuration file provided by "LCI" with any of
+  the following names:
+
+    LCIConfig.cmake
+    lci-config.cmake
+
+  Add the installation prefix of "LCI" to CMAKE_PREFIX_PATH or set "LCI_DIR"
+  to a directory containing one of the above files.  If "LCI" provides a
+  separate development package or SDK, be sure it has been installed.
+
+
+-- Configuring incomplete, errors occurred!
+See also "/tmp/IMT2024022/lci-build-30845.master.local/build/lcw/CMakeFiles/CMakeOutput.log".

@@ -1,0 +1,52 @@
+2026-11-18T02:18:41+0530
+compute00.local
+g++ (GCC) 9.3.1 20200408 (Red Hat 9.3.1-2)
+Copyright (C) 2019 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+TOOLCHAIN_OK
+cmake version 3.19.4
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+COMPILATION_LOG_LOCAL=/tmp/IMT2024022/lci-build-30845.master.local/make-30853.master.local-mpi--j8.log
+make[3]: Leaving directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/src/pm/hydra'
+make[2]: Leaving directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/src/pm/hydra'
+Making all in .
+make[2]: Entering directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi'
+Makefile:16279: warning: overriding recipe for target `lib/libmpi.la'
+Makefile:13007: warning: ignoring old recipe for target `lib/libmpi.la'
+make[2]: Leaving directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi'
+Making all in examples
+make[2]: Entering directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/examples'
+make[2]: Nothing to be done for `all'.
+make[2]: Leaving directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/examples'
+make[1]: Leaving directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi'
+COMPILATION_LOG_LOCAL=/tmp/IMT2024022/lci-build-30845.master.local/make-30853.master.local-mpi-install.log
+ /usr/bin/install -c -m 644 src/packaging/pkgconfig/mpich.pc '/tmp/IMT2024022/lci-build-30845.master.local/stage/home/student4/IMT2024022/lci-reproduction/install/mpi/lib/pkgconfig'
+make[3]: Leaving directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi'
+make[2]: Leaving directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi'
+Making install in examples
+COMPILATION_LOG_LOCAL=/tmp/IMT2024022/lci-build-30845.master.local/make-30853.master.local-examples-install.log
+make[2]: Entering directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/examples'
+make[3]: Entering directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/examples'
+make[3]: Nothing to be done for `install-exec-am'.
+make[3]: Nothing to be done for `install-data-am'.
+make[3]: Leaving directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/examples'
+make[2]: Leaving directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi/examples'
+make[1]: Leaving directory `/tmp/IMT2024022/lci-build-30845.master.local/build/mpi'
+<stdin>: In function 'int main()':
+<stdin>:2:31: error: 'ibv_td_init_attr' was not declared in this scope; did you mean 'ibv_qp_init_attr'?
+-- The C compiler identification is GNU 9.3.1
+-- The CXX compiler identification is GNU 9.3.1
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /tmp/IMT2024022/lci-build-30845.master.local/toolchain/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+fatal: Not a git repository: ../.git/modules/lci

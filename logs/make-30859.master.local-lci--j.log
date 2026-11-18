@@ -1,0 +1,78 @@
+Scanning dependencies of target pmi-test
+Scanning dependencies of target pmi2-test
+[  1%] Building C object lct/pmi/pmi1/CMakeFiles/pmi-test.dir/simple/simple_pmi.c.o
+[  3%] Building C object lct/pmi/pmi1/CMakeFiles/pmi-test.dir/simple/simple_pmiutil.c.o
+[  5%] Building C object lct/pmi/pmi1/CMakeFiles/pmi-test.dir/simple/test.c.o
+[  7%] Building C object lct/pmi/pmi2/CMakeFiles/pmi2-test.dir/client/test.c.o
+[  9%] Building C object lct/pmi/pmi2/CMakeFiles/pmi2-test.dir/client/pmi2_util.c.o
+[ 11%] Building C object lct/pmi/pmi2/CMakeFiles/pmi2-test.dir/client/pmi2_api.c.o
+Scanning dependencies of target LCT
+[ 14%] Building CXX object CMakeFiles/LCT.dir/lct/pmi/pmi_wrapper_file.cpp.o
+[ 14%] Building CXX object CMakeFiles/LCT.dir/lct/pmi/pmi_wrapper_local.cpp.o
+[ 16%] Building CXX object CMakeFiles/LCT.dir/lct/pmi/pmi_wrapper.cpp.o
+[ 18%] Building CXX object CMakeFiles/LCT.dir/lct/data_structure/queue/queue.cpp.o
+[ 20%] Building C object CMakeFiles/LCT.dir/lct/pmi/pmi1/simple/simple_pmi.c.o
+[ 22%] Building C object CMakeFiles/LCT.dir/lct/pmi/pmi1/simple/simple_pmiutil.c.o
+[ 24%] Building CXX object CMakeFiles/LCT.dir/lct/pmi/pmi_wrapper_pmi1.cpp.o
+[ 25%] Linking C executable pmi-test
+[ 27%] Building C object CMakeFiles/LCT.dir/lct/pmi/pmi2/client/pmi2_util.c.o
+[ 27%] Built target pmi-test
+[ 29%] Building C object CMakeFiles/LCT.dir/lct/pmi/pmi2/client/pmi2_api.c.o
+[ 31%] Building CXX object CMakeFiles/LCT.dir/lct/pmi/pmi_wrapper_pmi2.cpp.o
+[ 33%] Linking C executable pmi2-test
+[ 33%] Built target pmi2-test
+[ 35%] Building CXX object CMakeFiles/LCT.dir/lct/lct.cpp.o
+[ 37%] Building CXX object CMakeFiles/LCT.dir/lct/log/logger.cpp.o
+[ 38%] Building CXX object CMakeFiles/LCT.dir/lct/tbarrier/tbarrier.cpp.o
+[ 40%] Building CXX object CMakeFiles/LCT.dir/lct/util/thread.cpp.o
+[ 42%] Building CXX object CMakeFiles/LCT.dir/lct/args_parser/args_parser.cpp.o
+[ 46%] Building CXX object CMakeFiles/LCT.dir/lct/pcounter/pcounter.cpp.o
+[ 46%] Building CXX object CMakeFiles/LCT.dir/lct/util/time.cpp.o
+[ 48%] Building CXX object CMakeFiles/LCT.dir/lct/util/string.cpp.o
+[ 50%] Building CXX object CMakeFiles/LCT.dir/lct/util/io.cpp.o
+[ 51%] Linking CXX shared library liblct.so
+[ 51%] Built target LCT
+Scanning dependencies of target LCI
+make[2]: Warning: File `/tmp/IMT2024022/lci-build-30845.master.local/src/lci/src/binding/generated/binding.cpp' has modification time 2159 s in the future
+[ 53%] Building CXX object CMakeFiles/LCI.dir/src/binding/generated/binding.cpp.o
+[ 55%] Building CXX object CMakeFiles/LCI.dir/src/core/lci.cpp.o
+[ 59%] Building CXX object CMakeFiles/LCI.dir/src/util/random.cpp.o
+[ 59%] Building CXX object CMakeFiles/LCI.dir/src/util/log.cpp.o
+[ 61%] Building CXX object CMakeFiles/LCI.dir/src/monitor/performance_counter.cpp.o
+[ 62%] Building CXX object CMakeFiles/LCI.dir/src/bootstrap/bootstrap.cpp.o
+[ 66%] Building CXX object CMakeFiles/LCI.dir/src/matching_engine/matching_engine.cpp.o
+[ 66%] Building CXX object CMakeFiles/LCI.dir/src/network/network.cpp.o
+[ 68%] Building CXX object CMakeFiles/LCI.dir/src/global/global.cpp.o
+[ 70%] Building CXX object CMakeFiles/LCI.dir/src/packet_pool/packet_pool.cpp.o
+[ 72%] Building CXX object CMakeFiles/LCI.dir/src/comp/comp.cpp.o
+[ 74%] Building CXX object CMakeFiles/LCI.dir/src/rhandler_registry/rhandler_registry.cpp.o
+[ 75%] Building CXX object CMakeFiles/LCI.dir/src/runtime/runtime.cpp.o
+[ 77%] Building CXX object CMakeFiles/LCI.dir/src/core/communicate.cpp.o
+[ 79%] Building CXX object CMakeFiles/LCI.dir/src/core/progress.cpp.o
+[ 81%] Building CXX object CMakeFiles/LCI.dir/src/collective/collective.cpp.o
+[ 83%] Building CXX object CMakeFiles/LCI.dir/src/collective/alltoall.cpp.o
+[ 85%] Building CXX object CMakeFiles/LCI.dir/src/collective/barrier.cpp.o
+[ 87%] Building CXX object CMakeFiles/LCI.dir/src/collective/broadcast.cpp.o
+[ 88%] Building CXX object CMakeFiles/LCI.dir/src/collective/gather.cpp.o
+[ 90%] Building CXX object CMakeFiles/LCI.dir/src/collective/reduce_scatter.cpp.o
+[ 92%] Building CXX object CMakeFiles/LCI.dir/src/collective/allreduce.cpp.o
+[ 94%] Building CXX object CMakeFiles/LCI.dir/src/collective/reduce.cpp.o
+[ 96%] Building CXX object CMakeFiles/LCI.dir/src/network/ibv/backend_ibv.cpp.o
+[ 98%] Building CXX object CMakeFiles/LCI.dir/src/network/ibv/backend_ibv_detail.cpp.o
+/tmp/IMT2024022/lci-build-30845.master.local/src/lci/src/network/ibv/backend_ibv.cpp: In constructor 'lci::ibv_net_context_impl_t::ibv_net_context_impl_t(lci::runtime_t, lci::net_context_impl_t::attr_t)':
+/tmp/IMT2024022/lci-build-30845.master.local/src/lci/src/network/ibv/backend_ibv.cpp:70:35: error: 'IBV_ODP_SUPPORT_SRQ_RECV' was not declared in this scope; did you mean 'IBV_EXP_ODP_SUPPORT_SRQ_RECV'?
+   70 |                                   IBV_ODP_SUPPORT_SRQ_RECV;
+      |                                   ^~~~~~~~~~~~~~~~~~~~~~~~
+      |                                   IBV_EXP_ODP_SUPPORT_SRQ_RECV
+/tmp/IMT2024022/lci-build-30845.master.local/src/lci/src/network/ibv/backend_ibv_detail.cpp: In function 'void lci::ibv_detail::wire_gid_to_gid(const char*, ibv_gid*)':
+/tmp/IMT2024022/lci-build-30845.master.local/src/lci/src/network/ibv/backend_ibv_detail.cpp:271:3: error: '__be32' was not declared in this scope
+  271 |   __be32 v32;
+      |   ^~~~~~
+/tmp/IMT2024022/lci-build-30845.master.local/src/lci/src/network/ibv/backend_ibv_detail.cpp:277:24: error: 'v32' was not declared in this scope
+  277 |     sscanf(tmp, "%x", &v32);
+      |                        ^~~
+make[2]: *** [CMakeFiles/LCI.dir/src/network/ibv/backend_ibv_detail.cpp.o] Error 1
+make[2]: *** Waiting for unfinished jobs....
+make[2]: *** [CMakeFiles/LCI.dir/src/network/ibv/backend_ibv.cpp.o] Error 1
+make[1]: *** [CMakeFiles/LCI.dir/all] Error 2
+make: *** [all] Error 2
