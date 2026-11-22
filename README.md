@@ -4,7 +4,7 @@ This project adapts Section 6.2, Figures 3, 4, and 5 of Jiakun Yan and Marc Snir
 **LCI: a Lightweight Communication Interface for Efficient Asynchronous
 Multithreaded Communication**, SC 2025,
 [DOI 10.1145/3712285.3759881](https://doi.org/10.1145/3712285.3759881).
-The mixed-size interference extension is outside this project's scope.
+The mixed-size latency extension has a separate [experiment plan](docs/extension-plan.md).
 
 ## Execution status
 

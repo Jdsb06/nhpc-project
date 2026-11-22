@@ -4,3 +4,8 @@ __pycache__/
 *.tar
 *.tar.gz
 .venv/
+
+# Mixed-traffic campaign work files
+/extension/build/
+/extension/results/raw/
+/extension/logs/runs/

@@ -1,0 +1,19 @@
+# Mixed-size latency extension plan
+
+The SC 2025 reproduction is already committed at `5dd494d`. The local campaign audit and analysis integrity test passed. The preserved two-node PBS campaign recorded 78 configurations, six measured launches per configuration, and 468 successful measurements. Its archived LCW `pingpong_mt` has a separate correctness phase, an excluded warmup, and aggregate rate/bandwidth timing. It pairs ranks across nodes and pins workers to distinct physical cores before buffer placement. The existing driver records node topology and the MPI probe checks thread support, VCI count, and UCX transport.
+
+On NHPC the existing private installation is under `~/IMT2024022/lci-reproduction/install`. The documented setup is GCC 9.3.1, MPICH 4.3.0 CH4/UCX with per-VCI locking, UCX 1.17.0 `rc_verbs`, and the archived LCI 2.0.0-dev libibverbs build. The measured nodes were compute01 and compute05, with dual ten-core Xeon E5-2630 v4 sockets and 40 Gb/s QDR InfiniBand. The working LCW binary and original campaign files will remain in their existing locations. The extension will link the existing MPI and LCI libraries and use the established PBS route. Its separate executable will use the underlying APIs because the archived LCW LCI backend allocates an operation context on every post.
+
+## Measurement design
+
+Use one rank per node and bind the probe and up to eight workers to separate physical cores on the NIC-local socket when available. Rank zero stores each RTT in nanoseconds using its own monotonic clock. Use an untimed correctness warmup, complete the reply before the second timestamp, and validate its sequence and contents. Use matching point-to-point traffic in MPI and LCI. Give each background worker one bounded nonblocking transfer at a time and measure delivered payload volume during the probe window. Prime the bulk streams before the probe warmup and verify forward progress during the measured interval. Include an idle-worker control. Smoke jobs must pass before the main campaign.
+
+Shared mode places operations on one resource. Dedicated mode uses a probe resource and one resource per worker. Check LCI device selection directly and verify explicit MPICH VCI selection against the installed build and the archived MPICH source. Both layouts use the same physical NIC. Use bounded process launches and preserve diagnostic output. Sample the port counters when available and record rank placement, binary hashes, and runtime settings for every allocation.
+
+## Campaign and analysis
+
+Cross 8, 64, and 256 byte probes with 0, 1, 2, 4, and 8 workers for both libraries and resource modes. Use 1 MiB bulk payloads for the primary sweep and 64 KiB for the secondary sweep. Reuse a physically identical one-resource baseline per library and probe size if resource allocation is identical in both modes at zero workers. Measure eight idle workers for each probe size, library, and resource mode. Run six independent process launches per condition in seeded, shuffled repetition blocks. Keep raw timing samples outside Git and retain summary tables, plots, validation logs, and reproducibility instructions.
+
+Compute per-trial latency statistics and use between-trial variation for error bars. Match slowdown denominators within library, probe size, and repetition. Compare median and tail RTT against measured throughput and idle controls. The resource and load contrasts can support explanations, with causal attribution limited by the shared NIC, memory, and progress implementation. Compare the extension separately from the original paper and reproduction.
+
+Sources: [SC 2025 paper](https://doi.org/10.1145/3712285.3759881), [archived artifact](https://doi.org/10.5281/zenodo.16930346), [LCI](https://github.com/uiuc-hpc/lci), [LCW](https://github.com/JiakunYan/lcw).
