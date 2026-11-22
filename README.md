@@ -1,10 +1,17 @@
-# LCI vs MPI: two-node SC 2025 reproduction on NHPC
+# LCI vs MPI on NHPC
+
+The project contains a preserved SC 2025 reproduction and a mixed-message latency extension.
+
+- [Build, run, and analyze the latency extension](extension/README.md)
+- [Latency experiment methodology](docs/methodology.md)
+- [PBS experiment log](docs/experiment-log.md)
+
+## SC 2025 reproduction
 
 This project adapts Section 6.2, Figures 3, 4, and 5 of Jiakun Yan and Marc Snir,
 **LCI: a Lightweight Communication Interface for Efficient Asynchronous
 Multithreaded Communication**, SC 2025,
 [DOI 10.1145/3712285.3759881](https://doi.org/10.1145/3712285.3759881).
-The mixed-size latency extension has a separate [experiment plan](docs/extension-plan.md).
 
 ## Execution status
 
@@ -346,7 +353,7 @@ scripts, documentation, logs, raw outputs, and plots inside that archive.
 
 This is a hardware-adapted reproduction of the paper's InfiniBand experiments,
 not a reproduction of its absolute rates or 128-core scaling. It omits GASNet-EX,
-Slingshot, application benchmarks, and mixed-message interference as requested.
+Slingshot, and application benchmarks. The mixed-message experiment is documented separately above.
 Only the MPICH UCX transport is in scope for this implementation; the paper also
 contains an OFI baseline. All reported findings use the executed results and
 recorded configuration. The available hardware has 20 physical cores/node and
