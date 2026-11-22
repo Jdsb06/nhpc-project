@@ -10,7 +10,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
-from matplotlib.ticker import PercentFormatter
+from matplotlib.ticker import FuncFormatter
 import numpy as np
 
 from summarize import read_samples
@@ -137,7 +137,7 @@ def distribution(trials, run, output):
             ax.step(rtt / 1000, survival, where="pre", color=linecolor, linestyle=style, label=label)
         ax.set_title(library.upper(), loc="left", fontweight="bold")
         ax.set(xscale="log", yscale="log", xlabel="RTT threshold (µs)")
-        ax.yaxis.set_major_formatter(PercentFormatter(1, decimals=2))
+        ax.yaxis.set_major_formatter(FuncFormatter(lambda fraction, _: f"{100 * fraction:g}%"))
         ax.legend(frameon=False, fontsize=9)
     axes[0].set_ylabel("Samples at or above threshold")
     save(fig, output, "06-rtt-distribution", "Latency distribution with and without bulk",

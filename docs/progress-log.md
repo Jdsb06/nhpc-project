@@ -19,3 +19,7 @@ Added pinned background workers, idle controls, and rank-zero completion counter
 ## Full campaign and analysis tools
 
 Submitted job 31411 after the expanded pilot passed. The campaign shuffles conditions inside each of six repetition blocks. Wrote the scripts that collect the raw data, recheck the logs and sample records, compute the trial statistics, and plot the results. The local audit rechecked all 36,000 pilot samples, including affinity and resource evidence.
+
+## First campaign block
+
+The first full repetition completed with all 114 cases passing. Both campaign executable hashes matched the passing pilot. Early 1 MiB shared LCI RTTs clustered near multiples of the time for one bulk transfer, so I added a reproducible calculation to check this across all six blocks. These initial measurements helped choose the diagnostics for the final analysis.

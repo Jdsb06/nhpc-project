@@ -93,6 +93,8 @@ def audit(run, phase):
         if trial["background_gbps"] != 8.0 * window["bulk_bytes"] / window["elapsed_ns"]:
             raise ValueError("inconsistent payload throughput")
         samples = read_samples(run / trial["sample_path"], samples_expected)
+        if int(samples.sum()) > window["elapsed_ns"]:
+            raise ValueError(f"RTTs exceed the measured window in {trial['experiment_id']}")
         evidence.update(samples.astype("<u8", copy=False).tobytes())
         evidence.update(log.read_bytes())
         info = ("experiment_id", "timestamp", "job_id", "trial", "order", "resource_count",
@@ -101,7 +103,7 @@ def audit(run, phase):
         row = dict(zip(KEYS, condition))
         row.update({name: trial[name] for name in info})
         row.update(nodes=";".join(hosts),
-                   cpu_affinity=";".join(p["cpus"] for p in placement),
+                   cpu_affinity=";".join(",".join(p["cpus"].split(",")[:workers + 1]) for p in placement),
                    numa=";".join(p["numa"] for p in placement),
                    runtime=json.dumps(trial["runtime"], sort_keys=True, separators=(",", ":")))
         row.update(trial_statistics(samples))
@@ -159,6 +161,31 @@ def contrasts(rows):
     return result
 
 
+def serialization_bands(rows, run):
+    """Describe RTT clusters around whole 1 MiB transfer times at the measured rate."""
+    baselines = {(r["library"], r["probe_bytes"], r["trial"]): r["median_us"]
+                 for r in rows if r["mode"] == "none"}
+    result = []
+    for trial in rows:
+        if trial["mode"] != "active" or trial["bulk_bytes"] != 1048576:
+            continue
+        baseline = baselines[(trial["library"], trial["probe_bytes"], trial["trial"])]
+        us_per_transfer = 8 * trial["bulk_bytes"] / trial["background_gbps"] / 1000
+        rtt = read_samples(run / trial["sample_path"], trial["sample_count"]) / 1000
+        normalized = (rtt - baseline) / us_per_transfer
+        nearest = np.rint(normalized)
+        # The band is narrow enough to leave gaps between adjacent multiples.
+        within = np.abs(normalized - nearest) <= 0.07
+        fractions = [float(np.mean(within & (nearest == k))) for k in range(9)]
+        row = {name: trial[name] for name in KEYS + ("experiment_id", "trial")}
+        row.update(transfer_us_at_bulk_rate=us_per_transfer, baseline_median_us=baseline,
+                   band_half_width_transfers=0.07,
+                   fraction_near_positive_multiples=sum(fractions[1:trial["workers"] + 1]))
+        row.update({f"fraction_near_{k}": fraction for k, fraction in enumerate(fractions)})
+        result.append(row)
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", type=Path)
@@ -173,7 +200,19 @@ def main():
     comparisons = contrasts(rows)
     if comparisons:
         write_csv(args.output / "contrasts.csv", comparisons)
-    report = dict(job_id=args.run.name, phase=args.phase, trials=len(rows), configurations=len(summaries),
+    if args.phase == "campaign":
+        write_csv(args.output / "serialization-bands.csv", serialization_bands(rows, args.run))
+    checksums = {}
+    for line in (args.run / "binary.sha256").read_text().splitlines():
+        digest, filename = line.split(maxsplit=1)
+        if len(digest) != 64 or int(digest, 16) < 0:
+            raise ValueError("invalid binary checksum")
+        checksums[Path(filename).name] = digest
+    if set(checksums) != {"mpi_latency", "lci_latency"}:
+        raise ValueError("both binary checksums are required")
+    snapshot = (args.run / "snapshot").read_text().strip()
+    report = dict(job_id=args.run.name, phase=args.phase, source_snapshot=snapshot,
+                  binary_sha256=checksums, trials=len(rows), configurations=len(summaries),
                   samples=sum(r["sample_count"] for r in rows), repetitions=len({row["trial"] for row in rows}),
                   node_order=rows[0]["nodes"].split(";"), sample_log_manifest_sha256=evidence,
                   max_background_gbps=max(r["background_gbps"] for r in rows), status="pass")

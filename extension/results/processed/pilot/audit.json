@@ -1,6 +1,11 @@
 {
   "job_id": "31410.master.local",
   "phase": "pilot",
+  "source_snapshot": "7c05c27-20261122T005029-31068",
+  "binary_sha256": {
+    "lci_latency": "60861240299a0e1cde3f7d4e479764b4dbe8b77b3e3fa23de3803eeeb3b84a3d",
+    "mpi_latency": "08862110a2c63b98f3ba74978022cbb38ba00b9f9d97af4a8f0ec94f56194357"
+  },
   "trials": 18,
   "configurations": 18,
   "samples": 36000,
