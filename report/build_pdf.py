@@ -9,7 +9,7 @@ from xml.sax.saxutils import escape
 
 import markdown
 from reportlab.lib import colors
-from reportlab.lib.enums import TA_LEFT
+from reportlab.lib.enums import TA_CENTER, TA_LEFT
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.pdfbase import pdfmetrics
@@ -19,10 +19,10 @@ from reportlab.platypus import (
     SimpleDocTemplate, Table, TableStyle,
 )
 
-INK = colors.HexColor("#172a35")
-MUTED = colors.HexColor("#506474")
-ACCENT = colors.HexColor("#006c61")
-RULE = colors.HexColor("#d0dedf")
+INK = colors.HexColor("#161616")
+MUTED = colors.HexColor("#484848")
+LINK = colors.HexColor("#254d76")
+RULE = colors.HexColor("#bcbcbc")
 MARGIN = 46
 WIDTH = A4[0] - 2 * MARGIN
 
@@ -38,17 +38,21 @@ def styles(fonts):
     style = partial(ParagraphStyle, parent=body)
     return {
         "p": body,
-        "h1": style("title", fontName="LatoBold", fontSize=25, leading=29, textColor=INK,
-                    spaceBefore=6, spaceAfter=15, keepWithNext=True),
-        "h2": style("section", fontName="LatoBold", fontSize=16, leading=20, textColor=ACCENT,
-                    spaceBefore=15, spaceAfter=7, keepWithNext=True),
+        "h1": style("title", fontName="LatoBold", fontSize=23, leading=27, alignment=TA_CENTER,
+                    spaceBefore=5, spaceAfter=5, keepWithNext=True),
+        "subtitle": style("subtitle", fontSize=13, leading=17, alignment=TA_CENTER,
+                          spaceAfter=9, keepWithNext=True),
+        "author": style("author", alignment=TA_CENTER, spaceAfter=12, keepWithNext=True),
+        "h2": style("section", fontName="LatoBold", fontSize=15, leading=19,
+                    spaceBefore=13, spaceAfter=7, keepWithNext=True),
         "h3": style("subsection", fontName="LatoBold", fontSize=12, leading=16,
                     spaceBefore=9, spaceAfter=5, keepWithNext=True),
-        "caption": style("caption", fontName="LatoItalic", fontSize=9, leading=12.5,
-                         textColor=MUTED, spaceAfter=9),
+        "caption": style("caption", fontSize=9.2, leading=12.5, spaceBefore=3, spaceAfter=9),
+        "table_caption": style("table_caption", fontSize=9.2, leading=12.5,
+                               spaceBefore=4, spaceAfter=2, keepWithNext=True),
         "cell": style("cell", fontSize=9.1, leading=12.0, alignment=TA_LEFT, spaceAfter=0),
         "header": style("header", fontName="LatoBold", fontSize=9.1, leading=12.0,
-                        textColor=colors.white, alignment=TA_LEFT, spaceAfter=0),
+                        alignment=TA_LEFT, spaceAfter=0),
         "code": style("code", fontName="Courier", fontSize=8, leading=11,
                       leftIndent=9, spaceBefore=3, spaceAfter=10),
     }
@@ -65,7 +69,7 @@ def inline(element):
             content = start + content + stop
         if tag == "a" and child.attrib["href"].startswith(("https://", "http://")):
             href = escape(child.attrib["href"], {'"': "&quot;"})
-            content = f'<link href="{href}" color="#006c61">{content}</link>'
+            content = f'<link href="{href}" color="{LINK.hexval()}">{content}</link>'
         value += content + escape(child.tail or "")
     return value
 
@@ -73,16 +77,11 @@ def inline(element):
 def header_footer(canvas, doc):
     width, height = A4
     canvas.saveState()
-    canvas.setStrokeColor(RULE)
-    canvas.setLineWidth(0.7)
-    canvas.line(MARGIN, height - 40, width - MARGIN, height - 40)
-    canvas.line(MARGIN, 41, width - MARGIN, 41)
-    canvas.setFont("LatoBold", 8)
     canvas.setFillColor(MUTED)
-    canvas.drawString(MARGIN, height - 32, "NHPC  /  MIXED-MESSAGE LATENCY")
     canvas.setFont("Lato", 8)
-    canvas.drawString(MARGIN, 28, "Jashandeep Singh  ·  IMT2024022")
-    canvas.drawRightString(width - MARGIN, 28, str(doc.page))
+    if doc.page > 1:
+        canvas.drawString(MARGIN, height - 34, "Singh | Small-message latency on InfiniBand")
+    canvas.drawCentredString(width / 2, 29, str(doc.page))
     canvas.restoreState()
 
 
@@ -95,11 +94,11 @@ def table(element, look):
     widths = [first_width] + [(WIDTH - first_width) / (len(data[0]) - 1)] * (len(data[0]) - 1)
     result = Table(data, colWidths=widths, repeatRows=1, hAlign="LEFT", spaceBefore=5, spaceAfter=10)
     result.setStyle(TableStyle([
-        ("BACKGROUND", (0, 0), (-1, 0), ACCENT),
-        ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.HexColor("#eef5f5"), colors.white]),
+        ("LINEABOVE", (0, 0), (-1, 0), 0.7, INK),
+        ("LINEBELOW", (0, 0), (-1, 0), 0.5, RULE),
         ("VALIGN", (0, 0), (-1, -1), "TOP"),
         ("TOPPADDING", (0, 0), (-1, -1), 5), ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
-        ("LINEBELOW", (0, -1), (-1, -1), 0.5, RULE),
+        ("LINEBELOW", (0, -1), (-1, -1), 0.7, INK),
     ]))
     return result
 
@@ -109,8 +108,9 @@ def build(source, output, fonts):
     html = markdown.markdown(source.read_text(), extensions=["tables", "fenced_code"], output_format="xhtml")
     root = ET.fromstring("<report>" + html + "</report>")
     title = root.find("h1").text
+    has_front_matter = len(root) >= 3 and [block.tag for block in root[:3]] == ["h1", "p", "p"]
     story = []
-    for element in root:
+    for position, element in enumerate(root):
         if element.tag == "p" and element.find("img") is not None:
             figure = element.find("img")
             image = Image(str(source.parent / figure.attrib["src"]))
@@ -118,7 +118,14 @@ def build(source, output, fonts):
             image.drawWidth, image.drawHeight = scale * image.imageWidth, scale * image.imageHeight
             image.hAlign = "CENTER"
             story.append(KeepTogether([image, Paragraph(escape(figure.attrib["alt"]), look["caption"])]))
-        elif element.tag in ("h1", "h2", "h3", "p"):
+        elif element.tag == "p":
+            style = "p"
+            if has_front_matter and position in (1, 2):
+                style = "subtitle" if position == 1 else "author"
+            elif position + 1 < len(root) and root[position + 1].tag == "table":
+                style = "table_caption"
+            story.append(Paragraph(inline(element), look[style]))
+        elif element.tag in ("h1", "h2", "h3"):
             story.append(Paragraph(inline(element), look[element.tag]))
         elif element.tag == "table":
             story.append(KeepTogether([table(element, look)]))

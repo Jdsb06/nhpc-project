@@ -31,3 +31,7 @@ Job 31411 finished all 684 launches successfully. Collected the raw data and aud
 ## Final report
 
 Wrote the report and the short project summary. Checked the report table against the campaign data and rendered every PDF page. Reran the analysis and obtained the same tables and plots. The original reproduction audit and archive checksum still pass.
+
+## Manuscript revision
+
+Revised the abstract and organized the report as a formal academic manuscript. Added numbered citations, figure and table captions, and a reproducibility appendix. Checked the results table against the campaign summary and inspected all eight rendered PDF pages.

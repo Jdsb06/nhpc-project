@@ -1,154 +1,153 @@
-# Small-Message Latency Interference Under Concurrent Bulk Communication
+# Small-Message Latency Under Concurrent Bulk Communication on InfiniBand
 
-**An experimental comparison of LCI and MPI on InfiniBand**
+**An Experimental Comparison of LCI and MPI**
 
 Jashandeep Singh · IMT2024022 · November 2026
 
-## 1. Abstract
+## Abstract
 
-This study measures small-message round-trip time on two NHPC InfiniBand nodes while pinned threads transfer large messages. LCI over libibverbs and MPICH over UCX were tested with shared and dedicated resources. The campaign collected 6.84 million RTTs in 684 independent launches. For a 64 B probe and eight 1 MiB workers, a dedicated resource reduced mean per-trial p99 RTT from 2,129 to 22.2 µs in LCI and from 6,907 to 19.8 µs in MPI. Delivered bulk rates remained near 31.5–31.7 Gb/s in both layouts. MPI had lower baseline RTT, while the shared-resource ranking reversed between the 1 MiB and 64 KiB workloads. Resource separation protected the probe at similar bulk rates, even as the common link approached capacity.
+Latency-sensitive and bulk messages can compete for communication resources within the same process. This study evaluates whether dedicating those resources reduces small-message round-trip time (RTT) under concurrent bulk transfers. The experiment compares the Lightweight Communication Interface (LCI) over libibverbs with MPICH over UCX on two NHPC InfiniBand nodes. Across 114 conditions and six independent launches per condition, the campaign recorded 6.84 million RTT samples. With a 64 B probe and eight workers transferring 1 MiB messages, dedicated resources reduced the mean per-trial 99th-percentile RTT from 2,129.28 to 22.21 µs for LCI and from 6,907.40 to 19.81 µs for MPI. All four configurations delivered between 31.5 and 31.7 Gb/s of bulk payload at this operating point. The relative performance of the libraries depended on the bulk message size and resource allocation. Under the tested conditions, resource separation substantially reduced tail latency at comparable bulk throughput.
 
-## 2. Introduction
+**Keywords** · InfiniBand, LCI, MPI, latency interference, tail latency
 
-A process can exchange control messages and move large application buffers at the same time. These operations may rely on the same progress engine, communication contexts, and network interface. Good bulk bandwidth then says little about how quickly a small control message comes back. This project extends a reproduction of the SC 2025 LCI paper by measuring the median and tail of small-message round-trip time (RTT) while pinned threads transfer large messages.
+## 1. Introduction
 
-The comparison has two dimensions. The first is the communication backend, LCI over libibverbs or MPICH over UCX. The second is the allocation of software communication resources, shared by all threads or dedicated per lane. The bulk workload runs at the same worker counts for both libraries, and its achieved payload throughput is measured in every active trial.
+Multithreaded communication runtimes may exchange small control messages while transferring large application buffers. These operations can share software progress paths and network interface resources. A high aggregate transfer rate can therefore coexist with substantial delays for individual control messages. Characterizing this interference requires measuring both the distribution of probe RTTs and the bulk traffic delivered during the same interval.
 
-## 3. Background and related work
+This study extends an NHPC reproduction of the SC 2025 evaluation by Yan and Snir. It compares LCI and MPICH under shared and dedicated resource configurations, varies the number of bulk workers, and measures median and tail RTT alongside delivered payload throughput. The primary question is whether resource separation lowers RTT under load while maintaining bulk throughput. Secondary questions concern the relative performance of the libraries, the effect of idle workers, and the evidence for contention along the shared communication path. [\[1\]](https://doi.org/10.1145/3712285.3759881)
 
-LCI is a lightweight interface for asynchronous multithreaded communication. It exposes devices and completion objects, allowing a caller to control which resource progresses its operations. The libibverbs backend associates a device with verbs queue pairs, completion queues, and receive resources. In MPICH CH4, a virtual communication interface (VCI) supplies a communication context and progress state. On the UCX netmod it maps to a UCX worker. MPICH can place independent communicators on different VCIs in a per-VCI build. A device or VCI allocation is separate from a physical InfiniBand port. [LCI paper (1)](https://doi.org/10.1145/3712285.3759881) · [Zambre et al. (3)](https://arxiv.org/abs/2005.00263)
+## 2. Background and Related Work
 
-Earlier work on Justitia measured interference between latency-sensitive and bandwidth-sensitive RDMA flows on shared NICs and evaluated pacing and rate control. The present study varies resource allocation within one process per node. End-to-end RTT includes both the application-facing library and the shared NIC path. [Zhang et al. (4)](https://arxiv.org/abs/1905.04437)
+LCI exposes devices and completion objects for asynchronous multithreaded communication. In its libibverbs backend, a device is associated with verbs queue pairs, completion queues, and receive resources. In MPICH CH4, a virtual communication interface (VCI) provides communication state and a progress context. With the UCX network module, each VCI maps to a UCX worker. Dedicated LCI devices and MPICH VCIs can separate communication contexts while continuing to use the same physical InfiniBand port. [\[1\]](https://doi.org/10.1145/3712285.3759881) [\[3\]](https://arxiv.org/abs/2005.00263)
 
-## 4. Original paper
+Yan and Snir evaluated process-based message rate, multithreaded message rate, and multithreaded bandwidth on Expanse and Delta. Their evaluation also examined communication primitives and application workloads. The present study uses the shared and dedicated resource configurations to investigate the coexistence of latency-sensitive probes and bulk traffic. Zhang et al. previously characterized interference among RDMA flows on shared network interfaces and studied pacing and rate control. Here, the experimental intervention is resource allocation within one process per node. The measured RTT includes both library and network delays. [\[1\]](https://doi.org/10.1145/3712285.3759881) [\[4\]](https://arxiv.org/abs/1905.04437)
 
-Yan and Snir designed LCI for asynchronous runtimes in which many threads initiate and progress communication. The SC 2025 evaluation measured process-based message rate, threaded message rate, and threaded bandwidth on Expanse and Delta. It compared shared and dedicated resources and also studied runtime building blocks and application workloads. Its microbenchmarks varied thread count or message size within one traffic type. The extension asks how those resource configurations behave when a separate workload shares the link with latency-sensitive traffic. [Yan and Snir (1)](https://doi.org/10.1145/3712285.3759881)
+## 3. Reproduction of the SC 2025 Evaluation
 
-## 5. Reproduction methodology
+### 3.1. Reproduction Methodology
 
-The existing NHPC project adapted the paper's figures 3, 4, and 5 using the archived LCW benchmark, an LCI libibverbs build, and MPICH CH4/UCX. The process and threaded rate benchmarks used 8-byte active messages. The bandwidth benchmark used matched send and receive with ten threads within one socket. NHPC's two ten-core sockets and 40 Gb/s signaling rate differ from Expanse's 128 cores per node and two 50 Gb/s network links. The reproduction ran on compute01 and compute05. Each of the 78 conditions had a payload validation launch, an excluded warmup, and six measured independent launches. [Reproduction methods](../README.md) · [Archived artifact (2)](https://doi.org/10.5281/zenodo.16930346)
+The NHPC reproduction adapted Figures 3–5 from the LCI paper using the archived LCW benchmark, an LCI libibverbs build, and MPICH CH4/UCX. The process-based and multithreaded message-rate tests used 8 B active messages. The bandwidth test used matched send and receive operations with ten threads within one socket. The reproduction ran on compute01 and compute05. Each of the 78 conditions underwent payload validation and an excluded warmup, followed by six measured launches. NHPC provided two ten-core sockets per node and a 40 Gb/s signaling rate. The original Expanse configuration provided 128 cores per node and two 50 Gb/s links. [\[1\]](https://doi.org/10.1145/3712285.3759881) [\[2\]](https://doi.org/10.5281/zenodo.16930346) [Reproduction methods](../README.md)
 
-## 6. Reproduction results
+### 3.2. Reproduction Results
 
-Process-based message rates were comparable in the adapted sweep. At ten threads, LCI reached 679,000 messages/s with shared resources against MPI's 143,000 messages/s. With dedicated resources, the rates were 2.36 million and 1.98 million messages/s. The LCI shared-device bandwidth at 64 KiB was 3.94 GB/s. At 1 MiB, dedicated LCI and MPI achieved 3.74 and 3.59 GB/s in the original ping-pong throughput metric. The dedicated MPI message rate fell to 26,819 messages/s at 20 threads. Its cause is unresolved, and the mixed-traffic extension uses at most nine physical cores per node. The original 468 measured launches were retained. [Reproduction statistics](../results/processed/statistics.csv)
+The two libraries achieved comparable process-based message rates in the adapted sweep. At ten threads, LCI and MPI achieved approximately 679,000 and 143,000 messages/s with shared resources and 2.36 million and 1.98 million messages/s with dedicated resources, respectively. LCI achieved 3.94 GB/s with a shared device at a 64 KiB message size. At 1 MiB, dedicated LCI and MPI achieved 3.74 and 3.59 GB/s, respectively, under the original ping-pong throughput definition. Dedicated MPI throughput fell to 26,819 messages/s at 20 threads. Section 6.2 discusses this observation. [Reproduction statistics](../results/processed/statistics.csv)
 
-## 7. Research questions and hypotheses
+## 4. Experimental Methodology
 
-1. How do median, p95, and p99 RTT change as worker count and achieved bulk rate rise?
-2. Does dedicating an LCI device or MPI VCI protect the probe, and what happens to delivered bulk bandwidth?
-3. Under equivalent conditions, which library has lower latency, and where does that ranking reverse?
-4. How much can idle-control, matched-throughput, and near-capacity comparisons explain about software contention and the link?
+### 4.1. Hypotheses and Experimental Controls
 
-The working hypotheses were that active bulk traffic increases RTT and that dedicated resources reduce the tail by separating posting and progress. Dedicated device/VCI paths still share the link, so isolated progress was expected to leave some interference near the bulk-rate ceiling. The relative ordering of the two libraries was left to measurement.
+The first hypothesis was that active bulk communication would increase the median, 95th-percentile (p95), and 99th-percentile (p99) RTT of small probes. The second was that dedicating communication resources would reduce the extent of this interference. Because the configurations shared a physical link, residual delay was expected under load. The experiment compared zero-worker baselines, idle-worker controls, and active-worker conditions. Comparisons at similar delivered bulk rates were used to assess how RTT varied with resource allocation and worker count.
 
-## 8. Mixed-traffic benchmark design
+### 4.2. Mixed-Traffic Benchmark
 
-Exactly one rank runs on each node. Rank 0 timestamps a small request immediately before posting the send and after receiving the complete echo. Both ranks check its length, tag, sequence, and data. Rank 0 checks the reply bytes after the timestamp. It writes each RTT after the run, using a preallocated sample array and the local monotonic raw clock. Each trial includes 2,000 warmup and 10,000 measured ping-pongs.
+Each node hosted one rank. Rank 0 recorded an RTT by reading its local monotonic raw clock immediately before posting a probe and after completing receipt of the echo. Each rank validated the relevant completion metadata and compared the received payload with the expected sequence and byte pattern. Rank 0 performed its payload comparison after recording the end timestamp. Each launch included 2,000 warmup exchanges and 10,000 measured exchanges. Samples were stored in a preallocated array and emitted after measurement.
 
-The bulk workers on rank 1 send to rank 0 in the probe reply direction. Each worker uses a bounded nonblocking operation and progresses it before reuse. In the 64 KiB sweep, each lane uses a window of 16 tags and receives an acknowledgement before reusing those tags. This bounds eager buffers and preserves matching across concurrent pollers. The 1 MiB transfer uses the library's rendezvous path. The LCI worker pre-registers its 1 MiB buffer. The receiver validates the bulk sequence and size on every transfer and checks a payload sentinel or the entire payload.
+Bulk workers on rank 1 sent data to rank 0, in the same direction as the probe replies. Each worker used a bounded nonblocking operation and completed it before reusing its request or buffer. For 64 KiB messages, each worker pair used a 16-tag window and acknowledged completion before tag reuse. This bounded the number of eager deliveries awaiting consumption and preserved matching across concurrent pollers. The 1 MiB transfers used the library's rendezvous path, and LCI workers registered their 1 MiB buffers before measurement. The receiver validated bulk completion lengths and sequence numbers, with a payload sentinel or full payload check as appropriate.
 
-Each lane delivers at least two bulk messages before probe warmup. Every active lane must advance its receive counter in both halves of the measurement window. Rank 0 sends a stop message, bulk lanes transmit a terminal record, and both ranks join their workers before freeing communication resources. Bandwidth is completed payload bytes within the probe interval, converted to Gb/s. Pinned idle workers wait on a condition variable.
+Each worker pair completed at least two bulk transfers before probe warmup and advanced its receive counter in both halves of the measurement window. Rank 0 issued a stop message, the bulk senders transmitted terminal records, and both ranks joined their workers before releasing communication resources. Delivered bulk throughput was calculated from payload bytes received within the probe measurement interval. Workers in the idle control were pinned and waited on a condition variable. [Benchmark methodology](../docs/methodology.md)
 
-## 9. Experimental setup
+### 4.3. Platform, Resource Mapping, and Analysis
+
+**Table 1. Experimental platform and configuration.**
 
 | Item | Configuration |
 | --- | --- |
-| Hosts | compute01 and compute02. Exclusive PBS placement. |
+| Hosts | compute01 and compute02 on an exclusive PBS allocation |
 | CPUs | Two Intel Xeon E5-2630 v4 sockets per node, ten physical cores per socket |
-| Affinity | Probe on CPU 0, bulk and idle workers on CPUs 1–8 as needed, all on the NIC-local NUMA node |
-| Network | One 4× QDR InfiniBand port, 40 Gb/s signaling, 32 Gb/s after line coding |
-| LCI | Archived 2.0.0-dev, libibverbs, no thread domains, ODP, or prefetch |
+| Affinity | Probe on CPU 0 and up to eight workers on CPUs 1–8, all on the NIC-local NUMA node |
+| Network | One 4× QDR InfiniBand port per node, 40 Gb/s signaling and 32 Gb/s after line coding |
+| LCI | Archived 2.0.0-dev with libibverbs, with thread domains, ODP, and prefetch disabled |
 | MPI | MPICH 4.3.0 CH4/UCX 1.17.0, inter-node rc_verbs, GCC 9.3.1 |
-| Resources | One shared resource or distinct device/VCI per lane. MPI receive request pools and LCI device UIDs recorded per rank. |
-| Matrix | 8, 64, 256 B probes. 0, 1, 2, 4, 8 active workers. 1 MiB and 64 KiB bulk payloads. Eight-worker idle controls. |
+| Resources | One resource in shared mode and a distinct device or VCI for each communicating pair, including the probe, in dedicated mode |
+| Workloads | 8, 64, and 256 B probes, 1, 2, 4, or 8 active workers, 1 MiB or 64 KiB bulk payloads, zero-worker baselines, and eight-worker idle controls |
 
-A pilot with reserved MPIX Stream VCIs stalled during UCX initialization on this build. The experiment used communicator-mapped VCIs and verified them from the pool IDs of live inter-node receives. [Zhou et al. (5)](https://arxiv.org/abs/2208.13707)
+A pilot that used reserved MPIX Stream VCIs stalled during UCX initialization. The main campaign assigned VCIs through communicators and verified the mapping from the request-pool identifiers of live inter-node receives. LCI device identifiers were recorded per rank. The 18-case pilot verified resource mapping, affinity, traffic overlap, termination, and sample validity. [\[5\]](https://arxiv.org/abs/2208.13707) · [Experiment log](../docs/experiment-log.md) · [Transport validation](../extension/logs/transport-validation.txt)
 
-The six repetitions were separately launched in seeded shuffled blocks. One physical no-worker baseline is measured per library and probe size and used for both resource layouts. Plots average per-trial statistics and show ± one sample standard deviation across launches. Slowdown ratios divide each trial by its library- and size-matched baseline from the same repetition block. An 18-case pilot verified mapping, affinity, overlap, clean termination, and data validity before the campaign. [Methodology](../docs/methodology.md) · [Experiment log](../docs/experiment-log.md) · [Transport check](../extension/logs/transport-validation.txt)
+Six independently launched repetitions were organized into seeded, shuffled blocks. The zero-worker baseline was equivalent across resource layouts and was measured once per library and probe size in each repetition. For each condition, the analysis reports the mean of the six per-launch statistics. Figure error bars show one sample standard deviation across launches. Slowdown was calculated within each block by dividing the loaded statistic by the corresponding zero-worker statistic for the same library and probe size. Pooled empirical survival curves are reported separately from these per-launch estimates. [Analysis audit](../extension/results/processed/campaign/audit.json)
 
-## 10. Results
+## 5. Results
 
-Job 31411 completed 684 launches from 114 conditions, with six launches per condition and 10,000 RTTs per launch. All samples passed the local audit, including the placement, overlap, and resource records. The dataset contains 324 primary launches, 288 secondary active launches, and 72 idle control launches. Both campaign binaries matched the 18-case pilot. [Data audit](../extension/results/processed/campaign/audit.json)
+PBS job 31411 completed 684 launches across 114 conditions, with six launches per condition and 10,000 RTTs per launch. The campaign comprised 324 primary launches, 288 secondary active launches, and 72 idle-control launches. All samples passed the audit of placement, overlap, resource mapping, and valid timing records. The binary hashes matched those from the successful pilot. [Campaign audit](../extension/results/processed/campaign/audit.json)
 
-### Baseline and idle controls
+### 5.1. Baseline and Idle-Worker Controls
 
-MPI had lower baseline median and p99 RTT at all three probe sizes. At 64 B, medians were 3.90 µs for LCI and 3.21 µs for MPI. Their p99s were 8.01 and 3.99 µs. Eight idle background workers kept the mean paired median within 0.996–1.027× of the zero-worker baseline across all 12 idle conditions. The p99 ratios were 0.836–1.055×. Active transfers moved medians to 1.83–977.91× and p99s to 1.77–1,823.01× of baseline across conditions.
+MPI had lower baseline median and p99 RTT at all three probe sizes (Figure 1). For the 64 B probe, the median was 3.90 µs for LCI and 3.21 µs for MPI, and the corresponding p99 was 8.01 and 3.99 µs. Across the 12 idle conditions, the mean paired ratios to the zero-worker baseline ranged from 0.996 to 1.027 for median RTT and from 0.836 to 1.055 for p99. Across the active conditions, the corresponding ranges were 1.83–977.91 for median RTT and 1.77–1,823.01 for p99.
 
 ![Figure 1. Baseline RTT for 8, 64, and 256 B probes.](../extension/results/plots/01-baseline.png)
 
-### 1 MiB background transfers
+### 5.2. Interference Under 1 MiB Bulk Transfers
 
-Shared median and p99 RTT rose with worker count across the probe sizes. At 64 B, shared MPI p99 increased from 512 µs with one worker to 2,523 µs with two and 6,907 µs with eight. Shared LCI p99 went from 277 to 544 and 2,129 µs. Dedicated p99s at eight workers were 19.8 µs in MPI and 22.2 µs in LCI. Compared with their own idle-free baselines, these dedicated p99s still represented 4.97× and 2.77× slowdowns.
+Median and p99 RTT increased with worker count for each shared-resource configuration (Figures 2 and 3). For the 64 B probe, shared MPI p99 was 512 µs with one worker, 2,523 µs with two workers, and 6,907 µs with eight workers. The corresponding shared LCI values were 277, 544, and 2,129 µs. With eight workers and dedicated resources, mean p99 was 19.8 µs for MPI and 22.2 µs for LCI. These values represented mean paired slowdowns of 4.97 and 2.77 relative to the respective zero-worker baselines.
 
-| 64 B probe, 8 workers | Median (µs) | p95 (µs) | p99 (µs) | Bulk (Gb/s) |
+**Table 2. Mean per-launch latency statistics and delivered bulk throughput for a 64 B probe with eight 1 MiB workers. Each value summarizes six launches.**
+
+| Configuration | Median (µs) | p95 (µs) | p99 (µs) | Bulk (Gb/s) |
 | --- | ---: | ---: | ---: | ---: |
 | LCI shared | 1,062.84 | 1,945.39 | 2,129.28 | 31.689 |
 | LCI dedicated | 16.31 | 20.45 | 22.21 | 31.711 |
 | MPI shared | 2,925.49 | 5,531.31 | 6,907.40 | 31.540 |
 | MPI dedicated | 16.43 | 18.15 | 19.81 | 31.532 |
 
-The table gives the mean of six per-trial statistics. Using those means, dedicated resources reduced p99 by 95.9× for LCI and 348.6× for MPI. The reductions were achieved with changes of under 0.1% in delivered bulk rate at this operating point. For all 12 primary active conditions per library, average paired dedicated/shared p95 and p99 ratios were below 1. [Trial-level statistics](../extension/results/processed/campaign/trials.csv) · [Summary and trial SD](../extension/results/processed/campaign/summary.csv)
+At this operating point, the ratio of mean shared p99 to mean dedicated p99 was 95.9 for LCI and 348.6 for MPI. Delivered bulk throughput changed by less than 0.1% for either library. Across all 12 primary active conditions per library, the mean paired dedicated-to-shared ratios for p95 and p99 were below one. [Trial statistics](../extension/results/processed/campaign/trials.csv) · [Condition summary](../extension/results/processed/campaign/summary.csv)
 
-![Figure 2. Shared and dedicated median RTT across primary workloads.](../extension/results/plots/02-median-load.png)
+![Figure 2. Median RTT by resource allocation, probe size, and number of 1 MiB bulk workers.](../extension/results/plots/02-median-load.png)
 
-![Figure 3. Shared and dedicated p99 RTT across primary workloads.](../extension/results/plots/03-p99-load.png)
+![Figure 3. The 99th-percentile RTT by resource allocation, probe size, and number of 1 MiB bulk workers.](../extension/results/plots/03-p99-load.png)
 
-![Figure 4. Bulk payload throughput approaches the 32 Gb/s reference in both layouts.](../extension/results/plots/07-bulk-throughput.png)
+![Figure 4. Delivered payload throughput for 1 MiB bulk transfers. The dotted line denotes the 32 Gb/s post-encoding reference.](../extension/results/plots/07-bulk-throughput.png)
 
-### 64 KiB background transfers and library ranking
+### 5.3. Interference Under 64 KiB Bulk Transfers
 
-With shared resources, LCI had lower median and p99 in all 12 matched 1 MiB conditions. MPI had lower absolute median and p99 in all 12 matched shared 64 KiB conditions. At 64 B and eight 64 KiB workers, switching to dedicated resources lowered p99 from 1,890.9 to 24.0 µs for LCI and from 1,476.1 to 19.1 µs for MPI. Delivered rates held close to 31.5 Gb/s. With one 64 KiB worker, MPI dedicated resources increased 64 B probe bulk throughput from 20.41 to 25.37 Gb/s while lowering p99 from 65.75 to 10.60 µs.
+Under shared allocation, LCI had lower median and p99 RTT in all 12 matched 1 MiB conditions, and MPI had lower median and p99 in all 12 matched 64 KiB conditions. For a 64 B probe with eight 64 KiB workers, dedicating resources reduced p99 from 1,890.9 to 24.0 µs for LCI and from 1,476.1 to 19.1 µs for MPI. The delivered rates remained close to 31.5 Gb/s. For the same probe with one 64 KiB worker, dedicated MPI resources increased bulk throughput from 20.41 to 25.37 Gb/s while reducing p99 from 65.75 to 10.60 µs.
 
-Dedicated MPI achieved lower absolute p99 in all 24 active dedicated comparisons and lower median in 21 of 24. LCI had lower relative dedicated p99 slowdown in every comparison because its baseline p99 was higher. Across both message sizes, mean paired dedicated/shared p95 and p99 ratios improved in all 48 comparisons. The median ratio improved in 47. [Secondary results](../docs/results-summary.md) · [Paired contrasts](../extension/results/processed/campaign/contrasts.csv)
+Under dedicated allocation, MPI had lower absolute p99 in all 24 matched active comparisons and lower median RTT in 21. LCI had a smaller baseline-relative dedicated p99 slowdown in all 24 comparisons. Its zero-worker p99 was higher at each probe size. Across both bulk sizes, the mean paired dedicated-to-shared ratio was below one for p95 and p99 in all 48 comparisons and for median RTT in 47. [Secondary results](../docs/results-summary.md) · [Paired contrasts](../extension/results/processed/campaign/contrasts.csv)
 
-## 11. Discussion
+## 6. Discussion
 
-### Near-capacity throughput and resource-specific delay
+### 6.1. Throughput and Latency Interference
 
-The highest delivered payload rate was 31.898 Gb/s, close to the 32 Gb/s post-encoding limit and below the 40 Gb/s signaling rate. Shared MPI at a 64 B probe already delivered 31.58 Gb/s with two 1 MiB workers, yet p99 rose from 2.52 ms at two workers to 6.91 ms at eight. Dedicated trial latencies were much lower at similar delivered rates. The idle controls show that worker presence and resource allocation alone produced small changes. These observations point to contention or queueing in the active shared communication path as a major contributor, alongside the residual interference in dedicated configurations. The separate shares of software locks, progress, and NIC queues remain unmeasured.
+The highest observed payload rate was 31.898 Gb/s, near the post-encoding limit of 32 Gb/s. At the 64 B probe size, shared MPI delivered 31.58 Gb/s with two 1 MiB workers. Increasing the worker count to eight raised p99 from 2.52 to 6.91 ms at a comparable delivered rate. The dedicated configurations also delivered comparable bulk rates with substantially lower probe RTT. Together with the small changes in the idle controls, these observations support an association between latency interference and contention in the active shared communication path. Residual slowdown under dedicated allocation indicates that some interference persisted when communication contexts were separated. [\[6\]](https://www.infinibandta.org/wp-content/uploads/2023/01/Keysight_Infiniband_NDR_ATD_MOI_V1.1.pdf)
 
-### RTT clustering and variation across trials
+### 6.2. RTT Distribution and Exceptional Observations
 
-In eight-worker shared LCI trials with 64 B probes and 1 MiB transfers, the delivered rate implied an average serialization interval of 264.7 µs per message. After subtracting the matched baseline median, an average of 98.75% of observed RTTs were within ±7% of one interval of positive integer multiples from one to eight. Dedicated LCI had zero samples in the same positive bands at a comparable rate. The discrete shared-path distribution is consistent with queueing behind whole bulk transfers. The port rates and distribution alone cannot locate the queue. [Serialization analysis](../extension/results/processed/campaign/serialization-bands.csv)
+For the 64 B probe and eight 1 MiB workers, shared LCI achieved a mean estimated bulk serialization interval of 264.7 µs per message. After subtracting the matched baseline median, an average of 98.75% of the RTTs lay in bands centered on one to eight integer multiples of this interval. Each trial used a band half-width equal to 7% of its estimated interval. At a comparable delivered rate, the dedicated LCI trials had zero RTTs in those positive-multiple bands. The clustering is consistent with probes waiting behind bulk transfers along the shared path. The measurements leave the location of the queue unresolved. [Serialization analysis](../extension/results/processed/campaign/serialization-bands.csv)
 
-In the shared LCI one-worker case with a 64 B probe, five trial medians were 9.54–10.95 µs and the sixth was 267.62 µs. The p99 range remained 277.04–277.59 µs. Which mode crossed the 50th percentile changed the median sharply. This was the single case in which the average paired dedicated/shared median ratio slightly exceeded 1, at 1.021. The maximum raw RTT in the campaign was 51.24 ms, in a shared MPI eight-worker 1 MiB trial. The mean p99 at that point was 6.91 ± 0.16 ms across launches. The raw maximum was retained, and the cause of that particular observation remains open.
+The shared LCI condition with a 64 B probe and one 1 MiB worker exhibited substantial variation in median RTT. Five trial medians were between 9.54 and 10.95 µs, while the sixth was 267.62 µs. The trial p99 values remained between 277.04 and 277.59 µs. A change in which mode contained the 50th percentile accounted for the median variation. This condition was the sole case with a mean paired dedicated-to-shared median ratio above one, at 1.021. The largest retained campaign RTT was 51.24 ms in a shared MPI trial with eight 1 MiB workers. The condition's mean p99 was 6.91 ms, with a standard deviation of 0.16 ms across launches. The specific cause of the maximum remains unresolved.
 
-![Figure 5. Pooled empirical survival curves for 64 B RTT samples.](../extension/results/plots/06-rtt-distribution.png)
+![Figure 5. Empirical survival curves for 64 B probe RTTs. Each curve pools 60,000 observations across six launches.](../extension/results/plots/06-rtt-distribution.png)
 
-The original 20-thread dedicated MPI rate drop had a different setup. All six 20-thread rates were below 32,000 messages/s while all six 16-thread rates exceeded 2.38 million. Both layouts crossed sockets, so socket crossing alone is an incomplete explanation. The original probe verified the process-level VCI count, while per-lane mapping was unmeasured. [Original anomaly evidence](../docs/reproduction-anomaly.md)
+The 20-thread dedicated MPI throughput drop in the original reproduction arose under a separate workload. All six 20-thread rates were below 32,000 messages/s, while all six 16-thread rates exceeded 2.38 million messages/s. Both configurations crossed sockets. The reproduction verified the process-level VCI count, and the per-worker mapping remains unmeasured. These observations constrain explanations for the throughput drop, whose mechanism remains unresolved. [Original reproduction diagnostic](../docs/reproduction-anomaly.md)
 
-## 12. Limitations and threats to validity
+## 7. Threats to Validity
 
-The experiment is specific to one host pair, QDR fabric, and software stack. Repetitions reset the processes while sharing the allocation. The main workload is single-direction and uses one outstanding API transfer per worker. The conclusions therefore apply to the tested mix and posting policy. The 64 KiB and 1 MiB sweeps also differ in the control protocol, making message-size comparisons descriptive.
+The study used one node pair, one QDR fabric, and one software stack. Each repetition restarted the processes, and all repetitions shared the same PBS allocation. The main workload was unidirectional and used one outstanding API transfer per worker. Comparisons across 64 KiB and 1 MiB conditions also incorporate differences in the transfer protocol.
 
-Delivery counters reflect payload bytes at rank 0. NIC queue depth, per-port data counters, lock wait, and CPU cache and memory activity remain unmeasured. The 32 Gb/s reference excludes 8b/10b overhead and precedes packet overhead. Simultaneously changing software state and the NIC queue pairs or UCX workers limits causal attribution. Idle workers sleep, so that control tests the presence of pinned workers and allocated channels. Measuring CPU-only load would require a busy-worker control. [IBTA link rates (6)](https://www.infinibandta.org/wp-content/uploads/2023/01/Keysight_Infiniband_NDR_ATD_MOI_V1.1.pdf) · [Detailed limitations](../docs/limitations.md)
+The delivered rate was derived from receiver-side payload counters. Time spent waiting on locks, NIC queue occupancy, port counters, and CPU and memory activity remain unmeasured. Dedicated allocation changes both the library progress configuration and its use of network queues or UCX workers, which limits attribution of the measured effect to any single component. The idle control estimates the effect of pinned workers and allocated channels when workers are asleep. Estimating CPU-only interference would require an active control without bulk communication. [\[6\]](https://www.infinibandta.org/wp-content/uploads/2023/01/Keysight_Infiniband_NDR_ATD_MOI_V1.1.pdf) [Detailed limitations](../docs/limitations.md)
 
-## 13. Conclusion
+## 8. Conclusion and Future Work
 
-Concurrent bulk communication increased median and tail RTT in both libraries. Separating devices or VCIs sharply reduced interference while retaining near-capacity bulk throughput at high concurrency. At eight 1 MiB workers and a 64 B probe, all four configurations delivered about 31.5–31.7 Gb/s, while p99 fell from milliseconds in shared mode to tens of microseconds in dedicated mode. The best library depended on the bulk size, the resource layout, and whether latency was compared in absolute or baseline-relative units. The evidence supports resource separation as a latency-control technique on the tested QDR setup.
+Concurrent bulk communication increased median and tail RTT for LCI and MPI on the tested QDR platform. Allocating dedicated communication resources reduced mean paired p95 and p99 across all 48 matched bulk conditions. At high concurrency with 1 MiB transfers, it reduced p99 from milliseconds to tens of microseconds while sustaining comparable bulk throughput. The relative performance of the two libraries depended on bulk message size, resource allocation, and the use of absolute or baseline-relative latency.
 
-## 14. Future work
+Future work could replicate the measurements across node pairs and fabric generations, vary the offered bulk rate and number of outstanding operations, and include an active CPU-only control. Instrumenting port, NIC, and CPU counters could help distinguish progress delays from network queueing. A separate investigation of the original 20-thread throughput drop could verify per-worker request mapping and control socket placement.
 
-Repeat on multiple allocations and a faster fabric, and include a CPU-only busy control. Sweep the offered bulk rate and record port, NIC, and CPU counters to separate progression delays from wire utilization. Wider communication patterns could test bidirectional data and larger outstanding windows. The original 20-thread dedicated MPI throughput drop can be studied with verified request mapping and controlled one- and two-socket placement.
+## References
 
-## 15. References
+1. Jiakun Yan and Marc Snir. *LCI: A Lightweight Communication Interface for Efficient Asynchronous Multithreaded Communication*. SC 2025. [DOI 10.1145/3712285.3759881](https://doi.org/10.1145/3712285.3759881)
+2. Jiakun Yan and Marc Snir. *SC 2025 LCI Artifact*. Zenodo, 2025. [DOI 10.5281/zenodo.16930346](https://doi.org/10.5281/zenodo.16930346)
+3. Rohit Zambre, Aparna Chandramowlishwaran, and Pavan Balaji. *How I Learned to Stop Worrying About User-Visible Endpoints and Love MPI*. ICS 2020. [arXiv 2005.00263](https://arxiv.org/abs/2005.00263)
+4. Yiwen Zhang, Yue Tan, Brent Stephens, and Mosharaf Chowdhury. *RDMA Performance Isolation With Justitia*. 2019. [arXiv 1905.04437](https://arxiv.org/abs/1905.04437)
+5. Hui Zhou, Ken Raffenetti, Yanfei Guo, and Rajeev Thakur. *MPIX Stream: An Explicit Solution to Hybrid MPI+X Programming*. EuroMPI/USA 2022. [arXiv 2208.13707](https://arxiv.org/abs/2208.13707)
+6. Keysight Technologies. *InfiniBand NDR Active Time Domain Testing Method of Implementation*. Table 52, InfiniBand link data rates. [IBTA document](https://www.infinibandta.org/wp-content/uploads/2023/01/Keysight_Infiniband_NDR_ATD_MOI_V1.1.pdf)
 
-1. Jiakun Yan and Marc Snir. *LCI: A Lightweight Communication Interface for Efficient Asynchronous Multithreaded Communication*. SC 2025. [ACM DOI](https://doi.org/10.1145/3712285.3759881)
-2. Jiakun Yan and Marc Snir. *SC 2025 LCI artifact*. [Zenodo archive](https://doi.org/10.5281/zenodo.16930346)
-3. Rohit Zambre, Aparna Chandramowlishwaran, and Pavan Balaji. *How I Learned to Stop Worrying About User-Visible Endpoints and Love MPI*. ICS 2020. [Paper](https://arxiv.org/abs/2005.00263)
-4. Yiwen Zhang, Yue Tan, Brent Stephens, and Mosharaf Chowdhury. *RDMA Performance Isolation With Justitia*. 2019. [Paper](https://arxiv.org/abs/1905.04437)
-5. Hui Zhou, Ken Raffenetti, Yanfei Guo, and Rajeev Thakur. *MPIX Stream: An Explicit Solution to Hybrid MPI+X Programming*. EuroMPI/USA 2022. [Paper](https://arxiv.org/abs/2208.13707)
-6. Keysight Technologies. *InfiniBand NDR Active Time Domain Testing Method of Implementation*, Table 52, InfiniBand link data rates. [IBTA document](https://www.infinibandta.org/wp-content/uploads/2023/01/Keysight_Infiniband_NDR_ATD_MOI_V1.1.pdf)
+## Appendix A. Reproducibility
 
-## 16. Reproducibility appendix
-
-Use the documented private MPI, UCX, and LCI installation. The extension submission script stages its source and matrix under the project directory on NHPC, then compiles the two executables in PBS. The placement script checks the rank order and pins from the available physical cores. Check that the pilot reports zero failures before starting a campaign.
+The experiment depends on the documented MPI, UCX, and LCI installations. The submission script stages the source and experiment matrix and compiles both executables in the PBS allocation. The placement wrapper validates physical rank placement and pins probe and worker threads to the available NIC-local cores. Successful pilot completion is required before submitting the main campaign. The recorded results can be regenerated by collecting the original PBS job data and running the analysis from the local checkout.
 
 ```bash
-ssh nhpc
-# From the local checkout after returning from SSH:
 bash extension/scripts/submit.sh pilot
+# Submit after validating the pilot.
 bash extension/scripts/submit.sh campaign
+
 bash extension/scripts/collect.sh 31411.master.local
 run=extension/results/raw/31411.master.local
 out=extension/results/processed/campaign
@@ -157,4 +156,4 @@ python3 extension/analysis/plot.py "$run" "$out" extension/results/plots
 python3 report/build_pdf.py report/final-report.md report/final-report.pdf
 ```
 
-The source snapshot, run binaries, raw sample files, runtime settings, topology, job completion record, and per-trial worker and resource evidence are retained under the NHPC project directory. The GitHub tree includes the source, configuration, summary tables, plots, and analysis audit. The raw bundle is recovered by job ID. For a new run, replace the job ID in the commands with the ID printed by PBS. [Project README](../README.md) · [Analysis audit](../extension/results/processed/campaign/audit.json)
+The NHPC project directory retains the experiment snapshot, binaries, raw RTT samples, runtime settings, and validation records. The repository contains the source, configuration, statistical tables, plots, and audit. To process a new campaign, use the job ID returned by PBS. [Reproduction instructions](../extension/README.md) · [Analysis audit](../extension/results/processed/campaign/audit.json)
