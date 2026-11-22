@@ -24,7 +24,7 @@ awk '!host[$0]++' "$PBS_NODEFILE" > "$run/nodes"
 test "$(wc -l < "$run/nodes")" -eq 2
 device=${UCX_NET_DEVICES%:*}
 while read -r node; do
-  ssh -n "$node" "set -e; mkdir -p '$TMPDIR'; hostname; lscpu; ibv_devinfo -d '$device'; cat /sys/class/infiniband/'$device'/ports/1/rate; cat /sys/class/infiniband/'$device'/device/numa_node" > "$run/node-$node.txt"
+  ssh -n "$node" "set -e; mkdir -p '$TMPDIR'; hostname; lscpu; ibv_devinfo; cat /sys/class/infiniband/'$device'/ports/1/rate; cat /sys/class/infiniband/'$device'/device/numa_node" > "$run/node-$node.txt"
 done < "$run/nodes"
 hostlist=$(paste -sd, "$run/nodes")
 build="$run/bin"
@@ -48,6 +48,7 @@ if [[ "$mode" == baseline || "$mode" == lci ]]; then
   library=mpi
   if [[ "$mode" == lci ]]; then
     library=lci
+    export LCI_LOG_LEVEL=info LCI_LOG_WHITELIST=ibv LCI_LOG_OUTFILE=stderr
   else
     export UCX_LOG_LEVEL=info UCX_LOG_FILE="$run/ucx.%h.%p.log"
   fi
@@ -55,6 +56,9 @@ if [[ "$mode" == baseline || "$mode" == lci ]]; then
     python "$source_dir/scripts/place.py" "$device" "$hostlist" "$build/${library}_latency" 64 100 1000 \
     > "$run/$library-baseline.csv" 2> "$run/$library-baseline.log"
   test "$(wc -l < "$run/$library-baseline.csv")" -eq 1001
+  if [[ "$library" == lci ]]; then
+    test "$(grep -Fc "Select the best device ${UCX_NET_DEVICES}." "$run/lci-baseline.log")" -eq 2
+  fi
   echo BASELINE_SUCCESS
 else
   python "$source_dir/scripts/run.py" "$run" "$source_dir" "$mode"

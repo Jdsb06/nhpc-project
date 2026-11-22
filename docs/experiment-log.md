@@ -10,6 +10,9 @@
 | 31408.master.local | First mixed-traffic pilot | Shared MPI cases passed, but reserved-VCI MPI startup reached the launch timeout. |
 | 31409.master.local | Pilot using verified communicator-mapped VCIs | 13 of 14 cases passed. A 64 KiB shared LCI transfer failed the sequence check. |
 | 31410.master.local | Expanded pilot with tagged 64 KiB windows | 18 of 18 cases passed. All active workers completed transfers in both halves of the measured interval, and all processes cleaned up. |
-| 31411.master.local | Shuffled baseline, idle, and mixed-traffic campaign | Submitted after the passing pilot. |
+| 31411.master.local | Shuffled baseline, idle, and mixed-traffic campaign | 684 launches passed from 114 conditions, six launches per condition, and 6,840,000 audited RTTs. |
+| 31412.master.local | LCI physical port verification | Both ranks selected mlx5_0:1 with the campaign binary hash. 1,000 64 B RTTs passed. |
 
 Original measurement and pilot data remain in their own PBS job directories. Pilot RTTs are excluded from the final campaign.
+
+[Audited campaign](../extension/results/processed/campaign/audit.json) · [Transport evidence](../extension/logs/transport-validation.txt)

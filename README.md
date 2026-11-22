@@ -3,6 +3,7 @@
 The project contains a preserved SC 2025 reproduction and a mixed-message latency extension.
 
 - [Build, run, and analyze the latency extension](extension/README.md)
+- [Mixed-message findings and figures](docs/results-summary.md)
 - [Latency experiment methodology](docs/methodology.md)
 - [PBS experiment log](docs/experiment-log.md)
 
@@ -40,7 +41,8 @@ The remote working installation remains at
 at `install/lcw/bin/lcw_pingpong_mt`. The local delivery archive is
 `lci-nhpc-reproduction.tar.gz`; it contains scripts, source archives, extracted
 LCI/LCW sources, logs, results, plots, and this report. GCC/CMake are supplied by
-the cluster and are cached privately using the commands below.
+the cluster and are cached privately using the commands below. The delivery
+manifest and sidecar checksum describe the preserved pre-extension archive.
 
 ## Sources and provenance
 

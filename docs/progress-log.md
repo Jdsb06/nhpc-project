@@ -23,3 +23,7 @@ Submitted job 31411 after the expanded pilot passed. The campaign shuffles condi
 ## First campaign block
 
 The first full repetition completed with all 114 cases passing. Both campaign executable hashes matched the passing pilot. Early 1 MiB shared LCI RTTs clustered near multiples of the time for one bulk transfer, so I added a reproducible calculation to check this across all six blocks. These initial measurements helped choose the diagnostics for the final analysis.
+
+## Campaign results
+
+Job 31411 finished all 684 launches successfully. Collected the raw data and audited all 6.84 million RTTs against the resource, overlap, and affinity logs. Generated the PNG and PDF plots from those samples. A short follow-up verified that LCI selected the same InfiniBand port as MPI. The dedicated layouts reduced the tails at nearly the same bulk rate, and the library ordering varied with load and resource layout.

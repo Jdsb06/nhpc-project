@@ -48,3 +48,28 @@ python3 report/build_pdf.py report/final-report.md report/final-report.pdf
 ```
 
 The analysis verifies all expected configurations, the repetition IDs, the validity of every raw RTT record, and the agreement of per-trial mapping and overlap logs with the manifest. It aborts if the campaign is incomplete. The raw data remain in the corresponding PBS job directory and a local ignored copy. The tracked campaign summary, trial statistics, contrasts, and audit provide the numerical record. Regenerating the PDF requires Lato TrueType fonts, with the path configurable via `--fonts`.
+
+## Results
+
+PBS job 31411 completed 684 launches and 6.84 million valid RTT samples. Raw data are available under the remote project's `extension/results/31411.master.local` and the local ignored directory copied by `collect.sh`.
+
+- [Campaign audit](results/processed/campaign/audit.json)
+- [Condition summary](results/processed/campaign/summary.csv)
+- [Trial statistics and runtime metadata](results/processed/campaign/trials.csv)
+- [Paired contrasts](results/processed/campaign/contrasts.csv)
+- [Serialization bands](results/processed/campaign/serialization-bands.csv)
+- [Results interpretation](../docs/results-summary.md)
+
+| Figure | PNG | PDF |
+| --- | --- | --- |
+| Baseline RTT | [PNG](results/plots/01-baseline.png) | [PDF](results/plots/01-baseline.pdf) |
+| Median RTT under load | [PNG](results/plots/02-median-load.png) | [PDF](results/plots/02-median-load.pdf) |
+| p99 RTT under load | [PNG](results/plots/03-p99-load.png) | [PDF](results/plots/03-p99-load.pdf) |
+| Median slowdown | [PNG](results/plots/04-slowdown-median.png) | [PDF](results/plots/04-slowdown-median.pdf) |
+| p99 slowdown | [PNG](results/plots/04-slowdown-p99.png) | [PDF](results/plots/04-slowdown-p99.pdf) |
+| RTT versus bulk rate | [PNG](results/plots/05-latency-throughput.png) | [PDF](results/plots/05-latency-throughput.pdf) |
+| Empirical RTT distribution | [PNG](results/plots/06-rtt-distribution.png) | [PDF](results/plots/06-rtt-distribution.pdf) |
+| 1 MiB bulk-rate comparison | [PNG](results/plots/07-bulk-throughput.png) | [PDF](results/plots/07-bulk-throughput.pdf) |
+| 64 KiB median RTT | [PNG](results/plots/08-secondary-median_us.png) | [PDF](results/plots/08-secondary-median_us.pdf) |
+| 64 KiB p99 RTT | [PNG](results/plots/08-secondary-p99_us.png) | [PDF](results/plots/08-secondary-p99_us.pdf) |
+| 64 KiB bulk-rate comparison | [PNG](results/plots/08-secondary-background_gbps.png) | [PDF](results/plots/08-secondary-background_gbps.pdf) |

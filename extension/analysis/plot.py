@@ -44,9 +44,9 @@ def point(row, metric):
 
 
 def save(fig, output, name, title, description):
-    fig.suptitle(title, x=0.055, y=0.98, ha="left", fontsize=17, fontweight="bold")
-    fig.text(0.055, 0.916, description, ha="left", color="#445566", fontsize=9)
-    fig.subplots_adjust(left=0.09, right=0.975, top=0.80, bottom=0.20, wspace=0.32)
+    fig.suptitle(title, x=0.055, y=0.98, ha="left", va="top", fontsize=17, fontweight="bold")
+    fig.text(0.055, 0.88, description, ha="left", va="top", color="#445566", fontsize=9)
+    fig.subplots_adjust(left=0.09, right=0.975, top=0.775, bottom=0.20, wspace=0.32)
     for suffix in ("png", "pdf"):
         fig.savefig(output / f"{name}.{suffix}", facecolor="white")
     plt.close(fig)
@@ -61,10 +61,11 @@ def legend(fig):
 
 def draw_load(rows, output, bulk, metric, ylabel, filename, title, log=False):
     fig, axes = plt.subplots(1, 3, figsize=(10.8, 4.0), sharey=True)
+    grid = WORKERS[1:] if metric == "background_gbps" else WORKERS
     for ax, probe in zip(axes, PROBES):
         ax.set_title(f"{probe} B probe", loc="left", fontweight="bold")
         ax.set_xlabel("Background workers per node")
-        ax.set_xticks(WORKERS)
+        ax.set_xticks(grid)
         if log:
             ax.set_yscale("log")
         if metric == "background_gbps":
@@ -72,9 +73,9 @@ def draw_load(rows, output, bulk, metric, ylabel, filename, title, log=False):
         if metric.endswith("slowdown"):
             ax.axhline(1, color="#6a737d", linestyle=":", linewidth=1)
         for library, layout, _, color, marker in SERIES:
-            mean, sd = zip(*(point(cell(rows, library, layout, probe, n, bulk), metric) for n in WORKERS))
+            mean, sd = zip(*(point(cell(rows, library, layout, probe, n, bulk), metric) for n in grid))
             low = np.minimum(sd, np.asarray(mean) * 0.95) if log else sd
-            ax.errorbar(WORKERS, mean, yerr=(low, sd), color=color, marker=marker, markersize=4,
+            ax.errorbar(grid, mean, yerr=(low, sd), color=color, marker=marker, markersize=4,
                         linestyle="--" if layout == "dedicated" else "-", capsize=2, linewidth=1.35)
     axes[0].set_ylabel(ylabel)
     legend(fig)
@@ -82,7 +83,8 @@ def draw_load(rows, output, bulk, metric, ylabel, filename, title, log=False):
     note = " | Dotted line marks 32 Gb/s after line coding" if metric == "background_gbps" else ""
     if log:
         note += " | Lower error bars clipped at 5% of mean when needed"
-    save(fig, output, filename, title, f"{size} bulk messages | Mean ± trial SD | Six independent launches{note}")
+    n = int(rows[0]["n_trials"])
+    save(fig, output, filename, title, f"{size} bulk messages | Mean ± trial SD | {n} independent launches{note}")
 
 
 def baseline(rows, output):
@@ -96,8 +98,9 @@ def baseline(rows, output):
     ax.set_xlabel("Probe size (bytes)")
     ax.set_ylabel("RTT (µs)")
     ax.legend(frameon=False, ncol=2)
+    n = int(rows[0]["n_trials"])
     save(fig, output, "01-baseline", "Small-message RTT without bulk traffic",
-         "Zero background workers | Mean ± trial SD | Six independent launches")
+         f"Zero background workers | Mean ± trial SD | {n} independent launches")
 
 
 def bandwidth_scatter(rows, output):
@@ -122,6 +125,7 @@ def bandwidth_scatter(rows, output):
 
 def distribution(trials, run, output):
     fig, axes = plt.subplots(1, 2, figsize=(9.8, 4.3), sharex=True, sharey=True)
+    pooled_counts = set()
     for ax, (library, color) in zip(axes, (("lci", "#007766"), ("mpi", "#a24623"))):
         for workers, layout, label, style, linecolor in (
             (0, "shared", "No bulk", ":", "#4b5563"),
@@ -132,6 +136,7 @@ def distribution(trials, run, output):
                      and int(r["probe_bytes"]) == 64 and int(r["workers"]) == workers
                      and int(r["bulk_bytes"]) == (PRIMARY if workers else 0)]
             samples = np.concatenate([read_samples(run / r["sample_path"], int(r["sample_count"])) for r in group])
+            pooled_counts.add(len(samples))
             rtt, counts = np.unique(samples, return_counts=True)
             survival = (len(samples) - np.cumsum(counts) + counts) / len(samples)
             ax.step(rtt / 1000, survival, where="pre", color=linecolor, linestyle=style, label=label)
@@ -140,8 +145,11 @@ def distribution(trials, run, output):
         ax.yaxis.set_major_formatter(FuncFormatter(lambda fraction, _: f"{100 * fraction:g}%"))
         ax.legend(frameon=False, fontsize=9)
     axes[0].set_ylabel("Samples at or above threshold")
+    if len(pooled_counts) != 1:
+        raise ValueError("each distribution curve requires the same sample count")
+    n = pooled_counts.pop()
     save(fig, output, "06-rtt-distribution", "Latency distribution with and without bulk",
-         "64 B probe | 1 MiB bulk messages | 60,000 RTT samples pooled per curve")
+         f"64 B probe | 1 MiB bulk messages | {n:,} RTT samples pooled per curve")
 
 
 def main():

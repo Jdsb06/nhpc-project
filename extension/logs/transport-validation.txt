@@ -1,0 +1,8 @@
+LCI physical-port check, PBS 31412.master.local
+Campaign-matching LCI SHA-256: 60861240299a0e1cde3f7d4e479764b4dbe8b77b3e3fa23de3803eeeb3b84a3d
+rank=0 host=compute01.local Select the best device mlx5_0:1.
+rank=1 host=compute02.local Select the best device mlx5_0:1.
+
+MPI transport check, PBS 31410.master.local, dedicated 8-worker 1 MiB case
+host=compute01 UCX 1.17.0 inter-node tag(rc_verbs/mlx5_0:1)
+host=compute02 UCX 1.17.0 inter-node tag(rc_verbs/mlx5_0:1)
