@@ -27,3 +27,7 @@ The first full repetition completed with all 114 cases passing. Both campaign ex
 ## Campaign results
 
 Job 31411 finished all 684 launches successfully. Collected the raw data and audited all 6.84 million RTTs against the resource, overlap, and affinity logs. Generated the PNG and PDF plots from those samples. A short follow-up verified that LCI selected the same InfiniBand port as MPI. The dedicated layouts reduced the tails at nearly the same bulk rate, and the library ordering varied with load and resource layout.
+
+## Final report
+
+Wrote the report and the short project summary. Checked the report table against the campaign data and rendered every PDF page. Reran the analysis and obtained the same tables and plots. The original reproduction audit and archive checksum still pass.

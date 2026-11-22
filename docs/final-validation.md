@@ -1,0 +1,17 @@
+# Final validation
+
+| Check | Evidence |
+| --- | --- |
+| Build both executables | GCC 9.3.1 built MPI and LCI in PBS. The passing pilot and campaign recorded identical binary hashes. [Pilot audit](../extension/results/processed/pilot/audit.json) · [Campaign audit](../extension/results/processed/campaign/audit.json) |
+| Validate MPI and LCI communication | Both libraries passed individual two-node RTT smoke tests and all 18 mixed-pilot cases. Every campaign trial checked both probe payloads and completion lengths. [Experiment log](experiment-log.md) |
+| Measure complete RTTs | Rank 0 timestamps before posting the request and after the reply receive completes. The local audit verified positive individual RTTs and that their sum fits inside each trial window. [Benchmark source](../extension/src/benchmark.hpp) |
+| Confirm overlap and clean termination | Every active lane advanced in both measured halves. Each launch drained its traffic and exited zero. The campaign and follow-up jobs were absent from the active PBS queue after completion. [Run audit](../extension/results/processed/campaign/audit.json) |
+| Verify devices, VCIs, and physical port | LCI logged device UIDs and the follow-up confirmed the physical port. MPICH used live receive request pools to verify VCIs and UCX logged the inter-node transport. [Transport check](../extension/logs/transport-validation.txt) · [Methodology](methodology.md) |
+| Verify physical-core affinity and NUMA locality | Probe CPU 0 and worker CPUs 1–8 as needed were pinned to distinct NIC-local physical cores on both hosts. Every launch emitted CPU evidence for both ranks. [Trial metadata](../extension/results/processed/campaign/trials.csv) |
+| Verify data coverage and raw agreement | 114 conditions × six independent launches × 10,000 RTTs gave 6,840,000 accepted samples and zero failed or excluded campaign launches. The local audit rechecked manifest metadata, launch logs, counts, and raw RTTs. [Audit](../extension/results/processed/campaign/audit.json) |
+| Regenerate statistical tables and plots | A second local run produced byte-identical CSV and JSON tables and PNG files. All 11 corresponding PDFs open as single-page plots. [Reproduction commands and plot index](../extension/README.md) |
+| Verify report against measurements | The report table uses per-trial statistics from the campaign summary. Rendered and inspected all eight report pages with embedded figures. [Final report](../report/final-report.pdf) · [Condition summary](../extension/results/processed/campaign/summary.csv) |
+| Preserve original reproduction | Original campaign audit and analysis tests passed again. Archived delivery SHA-256 passed. The original scripts, jobs, logs, results, and paper have the same tracked contents as commit `5dd494d`. [Original audit](../results/processed/campaign-audit.json) |
+| Publish source and deliverables | Milestones are on branch `codex/mixed-message-latency` of the existing repository. Raw samples and compiled executables are stored in the campaign directory outside Git. [GitHub history](https://github.com/Jdsb06/nhpc-project/commits/codex/mixed-message-latency/) |
+
+Local regeneration used NumPy 2.3.5, Matplotlib 3.11.1, Python-Markdown 3.10.2, and ReportLab 4.4.9. Port queue occupancy, lock waiting time, and the mechanism of the original 20-thread throughput drop remain unresolved. [Limitations](limitations.md) · [Original anomaly](reproduction-anomaly.md)

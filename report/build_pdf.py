@@ -33,8 +33,8 @@ def styles(fonts):
         pdfmetrics.registerFont(TTFont(name, str(fonts / filename)))
     pdfmetrics.registerFontFamily("Lato", normal="Lato", bold="LatoBold",
                                   italic="LatoItalic", boldItalic="LatoBoldItalic")
-    body = ParagraphStyle("body", fontName="Lato", fontSize=10.7, leading=15.6,
-                          textColor=INK, spaceAfter=8, allowWidows=0, allowOrphans=0)
+    body = ParagraphStyle("body", fontName="Lato", fontSize=10.6, leading=14.45,
+                          textColor=INK, spaceAfter=7, allowWidows=0, allowOrphans=0)
     style = partial(ParagraphStyle, parent=body)
     return {
         "p": body,
@@ -121,9 +121,10 @@ def build(source, output, fonts):
         elif element.tag in ("h1", "h2", "h3", "p"):
             story.append(Paragraph(inline(element), look[element.tag]))
         elif element.tag == "table":
-            story.append(table(element, look))
+            story.append(KeepTogether([table(element, look)]))
         elif element.tag == "pre":
-            story.append(Preformatted("".join(element.itertext()).rstrip(), look["code"], maxLineLength=94))
+            code = Preformatted("".join(element.itertext()).rstrip(), look["code"], maxLineLength=94)
+            story.append(KeepTogether([code]))
         elif element.tag in ("ol", "ul"):
             items = [ListItem(Paragraph(inline(item), look["p"])) for item in element]
             story.append(ListFlowable(items, bulletType="1" if element.tag == "ol" else "bullet",

@@ -4,6 +4,8 @@ The project contains a preserved SC 2025 reproduction and a mixed-message latenc
 
 - [Build, run, and analyze the latency extension](extension/README.md)
 - [Mixed-message findings and figures](docs/results-summary.md)
+- [Final research report](report/final-report.pdf) and [professor-facing summary](presentation/final-summary.md)
+- [Final validation checklist](docs/final-validation.md)
 - [Latency experiment methodology](docs/methodology.md)
 - [PBS experiment log](docs/experiment-log.md)
 
