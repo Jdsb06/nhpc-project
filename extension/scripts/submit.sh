@@ -15,7 +15,7 @@ second=${NHPC_SECOND:-compute02}
 # Stage only extension source, configuration and scripts into a new snapshot.
 snapshot=$(git rev-parse --short HEAD)-$(date -u +%Y%m%dT%H%M%S)-$$
 remote="$root/extension"
-tar -cf - extension/src extension/scripts extension/configs | ssh nhpc "
+tar --exclude=__pycache__ -cf - extension/src extension/scripts extension/configs | ssh nhpc "
   set -e
   mkdir -p '$remote/snapshots/$snapshot' '$remote/logs' '$remote/results'
   tar -xf - -C '$remote/snapshots/$snapshot' --strip-components=1

@@ -1,0 +1,15 @@
+{
+  "job_id": "31410.master.local",
+  "phase": "pilot",
+  "trials": 18,
+  "configurations": 18,
+  "samples": 36000,
+  "repetitions": 1,
+  "node_order": [
+    "compute01.local",
+    "compute02.local"
+  ],
+  "sample_log_manifest_sha256": "ae96eba4903c11ed135900fa665a4a5b127832361930d416ea5a80fbfdeb609a",
+  "max_background_gbps": 31.69432540413263,
+  "status": "pass"
+}

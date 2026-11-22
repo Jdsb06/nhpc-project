@@ -15,3 +15,7 @@ Built the LCI test with the archived install and ran job 31407 on the same pair 
 ## Mixed-traffic pilot
 
 Added pinned background workers, idle controls, and rank-zero completion counters for both halves of the probe window. The initial MPIX Stream test stalled before returning from MPI initialization. MPICH's UCX startup flush uses implicit progress, so I switched to communicator-mapped VCIs and checked each live receive request pool on both ranks. The next pilot caught a 64 KiB LCI sequence mismatch with a shared device. Adding a bounded window with distinct tags and a delivery acknowledgement let both backends handle that size safely. Job 31410 passed all 18 pilot cases, including eight active workers and eight idle workers for each resource layout.
+
+## Full campaign and analysis tools
+
+Submitted job 31411 after the expanded pilot passed. The campaign shuffles conditions inside each of six repetition blocks. Wrote the scripts that collect the raw data, recheck the logs and sample records, compute the trial statistics, and plot the results. The local audit rechecked all 36,000 pilot samples, including affinity and resource evidence.
