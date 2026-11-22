@@ -29,20 +29,33 @@ done < "$run/nodes"
 hostlist=$(paste -sd, "$run/nodes")
 build="$run/bin"
 mkdir -p "$build"
-if [[ "$mode" == lci ]]; then
+if [[ "$mode" != baseline ]]; then
+  lci_lib="$ROOT/install/lci/lib64"
+  [[ -f "$lci_lib/liblci.so" ]] || lci_lib="$ROOT/install/lci/lib"
   g++ -std=c++17 -O3 -Wall -Wextra -Werror -pthread \
     -isystem "$ROOT/install/lci/include" "$source_dir/src/lci_latency.cpp" \
-    -L"$ROOT/install/lci/lib64" -llci -o "$build/lci_latency"
-  library=lci
-else
+    -L"$lci_lib" -llci -o "$build/lci_latency"
+fi
+if [[ "$mode" != lci ]]; then
   mpicxx -std=c++17 -O3 -Wall -Wextra -Werror -pthread "$source_dir/src/mpi_latency.cpp" -o "$build/mpi_latency"
   mpichversion > "$run/mpichversion.txt"
-  export UCX_LOG_LEVEL=info UCX_LOG_FILE="$run/ucx.%h.%p.log"
-  library=mpi
 fi
 sha256sum "$build"/* > "$run/binary.sha256"
-timeout -k 15 60 mpiexec -n 2 -ppn 1 -f "$run/nodes" -bind-to none \
-  python "$source_dir/scripts/place.py" "$device" "$hostlist" "$build/${library}_latency" 64 100 1000 \
-  > "$run/$library-baseline.csv" 2> "$run/$library-baseline.log"
-test "$(wc -l < "$run/$library-baseline.csv")" -eq 1001
-echo BASELINE_SUCCESS
+g++ --version > "$run/compiler.txt"
+cp "$source_dir/configs/matrix.json" "$run/matrix.json"
+printf '%s\n' "$snapshot" > "$run/snapshot"
+if [[ "$mode" == baseline || "$mode" == lci ]]; then
+  library=mpi
+  if [[ "$mode" == lci ]]; then
+    library=lci
+  else
+    export UCX_LOG_LEVEL=info UCX_LOG_FILE="$run/ucx.%h.%p.log"
+  fi
+  timeout -k 15 60 mpiexec -n 2 -ppn 1 -f "$run/nodes" -bind-to none \
+    python "$source_dir/scripts/place.py" "$device" "$hostlist" "$build/${library}_latency" 64 100 1000 \
+    > "$run/$library-baseline.csv" 2> "$run/$library-baseline.log"
+  test "$(wc -l < "$run/$library-baseline.csv")" -eq 1001
+  echo BASELINE_SUCCESS
+else
+  python "$source_dir/scripts/run.py" "$run" "$source_dir" "$mode"
+fi

@@ -1,0 +1,12 @@
+{
+  "seed": 2024022,
+  "repetitions": 6,
+  "samples": 10000,
+  "warmup": 2000,
+  "probe_bytes": [8, 64, 256],
+  "bulk_bytes": [1048576, 65536],
+  "workers": [1, 2, 4, 8],
+  "idle_workers": 8,
+  "pilot_samples": 2000,
+  "pilot_warmup": 500
+}

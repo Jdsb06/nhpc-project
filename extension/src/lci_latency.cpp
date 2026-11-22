@@ -4,13 +4,14 @@
 class LciChannel {
     lci::device_t device_;
     lci::comp_t cq_;
+    lci::mr_t mr_;
     int peer_;
     lci::tag_t tag_;
 
     void progress() const { lci::progress_x().device(device_)(); }
 
     template <class Post>
-    void transfer(Post post, void* buffer, int length, bool receive)
+    void transfer(Post post, void* buffer, int length, bool receive, lci::tag_t tag)
     {
         lci::status_t status;
         // The PBS launch also has a wall-clock timeout. This limit bounds
@@ -32,7 +33,7 @@ class LciChannel {
         } while (status.is_retry());
         require(status.is_done() && status.user_context == this, "incorrect LCI completion context");
         if (receive) {
-            require(status.rank == peer_ && status.tag == tag_ && status.is_buffer(),
+            require(status.rank == peer_ && status.tag == tag && status.is_buffer(),
                     "incorrect LCI receive completion");
             const auto data = status.data.get_buffer(lci::data_t::get_semantic_t::view);
             require(data.base == buffer && data.size == size_t(length), "incorrect LCI receive buffer");
@@ -47,43 +48,71 @@ public:
     LciChannel& operator=(const LciChannel&) = delete;
     ~LciChannel() { lci::free_comp(&cq_); }
 
-    void send(void* data, int length)
+    void prepare(void* data, int length)
     {
-        transfer([&] {
-            return lci::post_send_x(peer_, data, length, tag_, cq_)
-                .device(device_).user_context(this).allow_done(false)();
-        }, data, length, false);
+        if (length == 1048576)
+            mr_ = lci::register_memory_x(data, length).device(device_)();
     }
 
-    void recv(void* data, int length)
+    void release()
+    {
+        if (!mr_.is_empty())
+            lci::deregister_memory(&mr_);
+    }
+
+    void send(void* data, int length, int offset = 0)
     {
         transfer([&] {
-            return lci::post_recv_x(peer_, data, length, tag_, cq_)
-                .device(device_).user_context(this).allow_done(false)();
-        }, data, length, true);
+            return lci::post_send_x(peer_, data, length, tag_ + offset, cq_)
+                .device(device_).mr(mr_).user_context(this).allow_done(false)();
+        }, data, length, false, tag_ + offset);
+    }
+
+    void recv(void* data, int length, int offset = 0)
+    {
+        transfer([&] {
+            return lci::post_recv_x(peer_, data, length, tag_ + offset, cq_)
+                .device(device_).mr(mr_).user_context(this).allow_done(false)();
+        }, data, length, true, tag_ + offset);
     }
 };
 
 class LciTransport {
-    lci::device_t device_;
+    std::vector<lci::device_t> devices_;
+    int workers_;
+    bool dedicated_;
+
+    lci::device_t device(int id) const { return devices_[dedicated_ ? id : 0]; }
 
 public:
-    LciTransport()
+    LciTransport(bool dedicated, int workers) : workers_(workers), dedicated_(dedicated)
     {
         lci::g_runtime_init_x().alloc_default_device(false)();
         require(lci::get_rank_n() == 2, "need exactly two LCI ranks");
-        device_ = lci::alloc_device();
+        for (int i = 0; i < (dedicated_ ? workers_ + 1 : 1); ++i) {
+            auto created = lci::alloc_device();
+            for (auto previous : devices_)
+                require(previous.get_attr_uid() != created.get_attr_uid(), "duplicate LCI device UID");
+            devices_.push_back(created);
+        }
     }
 
     ~LciTransport()
     {
-        lci::free_device(&device_);
+        for (auto it = devices_.rbegin(); it != devices_.rend(); ++it)
+            lci::free_device(&*it);
         lci::g_runtime_fina();
     }
 
     int rank() const { return lci::get_rank_me(); }
-    void barrier() { lci::barrier_x().device(device_)(); }
-    LciChannel channel(int id) const { return LciChannel(device_, 1 - rank(), id); }
+    void barrier() { lci::barrier_x().device(device(0))(); }
+    LciChannel channel(int id) const { return LciChannel(device(id), 1 - rank(), id); }
+    void verify() const
+    {
+        for (int id = 0; id <= workers_; ++id)
+            std::fprintf(stderr, "RESOURCE rank=%d lane=%d device=%d\n",
+                         rank(), id, device(id).get_attr_uid());
+    }
 };
 
 int main(int argc, char** argv) { return run_probe<LciTransport>(argc, argv); }
