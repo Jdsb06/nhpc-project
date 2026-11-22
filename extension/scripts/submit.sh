@@ -1,9 +1,9 @@
 #!/bin/bash
 set -euo pipefail
 cd "$(dirname "$0")/../.."
-mode=${1:?Usage: extension/scripts/submit.sh baseline|pilot|campaign}
+mode=${1:?Usage: extension/scripts/submit.sh baseline|lci|pilot|campaign}
 case "$mode" in
-  baseline|pilot) walltime=00:15:00 ;;
+  baseline|lci|pilot) walltime=00:15:00 ;;
   campaign) walltime=03:00:00 ;;
   *) exit 2 ;;
 esac
