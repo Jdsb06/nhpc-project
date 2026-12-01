@@ -6,6 +6,7 @@ All audited jobs ran one rank per node on compute01 and compute02 over the QDR I
 | --- | --- | ---: | ---: |
 | [34039.master.local](../extension/pipeline/results/processed/34039.master.local/audit.json) | Standard validation pilot | 36 | 216 |
 | [34040.master.local](../extension/pipeline/results/processed/34040.master.local/audit.json) | Synthetic pipeline | 480 | 57,600 |
+| [34041.master.local](../extension/pipeline/results/processed/34041.master.local/audit.json) | Real CPU MLP | 168 | 20,160 |
 
 ## Synthetic pipeline
 
@@ -14,3 +15,9 @@ Paired shared/dedicated speedups for LCI were 1.323× at 1 MiB and 1.626× at 4 
 With a fixed shared layout, 1F1B accelerated the 1 MiB synthetic step over serialized execution by 1.359× in LCI and 1.828× in MPI. With a fixed dedicated layout, the ratios were 1.800× and 1.831×. The two allocation modes differed by about 0.1% under serialization. Under 1F1B the largest MPI penalty was at 32 microbatches, with a paired dedicated speedup of 0.969×.
 
 [Condition statistics](../extension/pipeline/results/processed/34040.master.local/conditions.csv) · [Shared/dedicated contrasts](../extension/pipeline/results/processed/34040.master.local/contrasts.csv) · [Schedule and library contrasts](../extension/pipeline/results/processed/34040.master.local/matched-controls.csv)
+
+## Real CPU MLP
+
+All six launches per library and layout produced identical loss sequences for each model case. At 16 KiB with eight microbatches, mean throughput was 79.5 to 79.9 thousand samples/s across layouts. With a fixed shared layout, 1F1B accelerated this case by 1.267× for LCI and 1.239× for MPI over serialized training. Across the seven MLP cases, the largest paired dedicated gain was 1.018× for MPI at 1 KiB. The largest LCI difference across cases was a 0.22% slowdown in the paired speed ratio at 256 KiB.
+
+[MLP condition statistics](../extension/pipeline/results/processed/34041.master.local/conditions.csv) · [Paired MLP contrasts](../extension/pipeline/results/processed/34041.master.local/contrasts.csv) · [Training loss by step](../extension/pipeline/results/processed/34041.master.local/loss-series.csv)

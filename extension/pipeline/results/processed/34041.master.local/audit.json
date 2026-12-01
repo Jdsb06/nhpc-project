@@ -1,0 +1,54 @@
+{
+  "job_id": "34041.master.local",
+  "mode": "mlp",
+  "status": "pass",
+  "nodes": [
+    "compute01.local",
+    "compute02.local"
+  ],
+  "launches": 168,
+  "cases": 7,
+  "steps": 20160,
+  "world_size": 2,
+  "repetitions": 6,
+  "binary_sha256": {
+    "pipeline_lci": "df6af895a1f477c8e1b003798f04314cd33087440ac4021bcbc71873128d72a2",
+    "pipeline_mpi": "d166b6a9ec2cee6dfb655588810ff2cfc6fa2aebb657d709846a5cf563b972a0",
+    "pipeline_schedule": "86209eebea754f9199b79a3cd559bd02efa54f4698cffb8bb6071d7c426b6fe7",
+    "regression_mpi_latency": "44d742b141ecec8a1a7006475bd5ea00534ad7bee760b06b7a0cfc7074e361cb"
+  },
+  "stack_metadata_sha256": {
+    "compiler.txt": "e75bb98126852a625c8cea2b1bc9094d3db5b558eecbf75b63b5a6fdbea6ad8b",
+    "mpichversion.txt": "4a200cb734ab2769e324ced5a87ec48b5a22a0c0592e22531c24e0e81ba9bd98",
+    "ucx-version.txt": "592b4a45ee80f27dc4b60b3cbf04471c0e4e508929a4673421149286e0af2b72",
+    "lci-library.sha256": "ba941fb8616c0ff00c49c902ee9e498d3efbcc620613fbdd68f3e2984691a159"
+  },
+  "manifest_sha256": "251e76e5e75e7ff74f8d593fb41a26cafef403a6f46614e6403c7612c42516ec",
+  "raw_checksum_list_sha256": "1f258a068755c11c660eae57cc4dad50a2aa42c2bed869f5100734d3f2f8be58",
+  "placement": {
+    "0": {
+      "rank": "0",
+      "host": "compute01",
+      "nic": "mlx5_0",
+      "nic_numa": "0",
+      "socket": "0",
+      "numa": "0",
+      "cpus": "0,1"
+    },
+    "1": {
+      "rank": "1",
+      "host": "compute02",
+      "nic": "mlx5_0",
+      "nic_numa": "0",
+      "socket": "0",
+      "numa": "0",
+      "cpus": "0,1"
+    }
+  },
+  "mlp_max_abs_error": {},
+  "revision": "3c9d5d9e4652f6be97ee1395d81961a69bbcbd65",
+  "snapshot": "3c9d5d9e46-20261201T222005-568611",
+  "staged_source_sha256": "85f08ecc827fdaa334a774d91030f3b3e710706af5476859870c7e6c0551b9cc",
+  "pilot": "34039.master.local",
+  "pbs_selection": "compute01+compute02"
+}

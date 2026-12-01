@@ -152,7 +152,7 @@ def synthetic(directory, output):
                      else "compute-{}k-{}us".format(size, us))]["step_mean_us_shared_over_dedicated_mean"])
                          for size in (64, 1024)] for us in (0, 50, 500)]) for library in ("lci", "mpi")]
     limit = max(.025, max(np.max(np.abs(panel - 1)) for panel in panels))
-    fig, axes = axes_grid("Paired dedicated speedup by compute dose", height=3.65)
+    fig, axes = axes_grid("Paired dedicated speedup by compute time", height=3.65)
     for ax, panel, library in zip(axes, panels, ("LCI", "MPI")):
         im = ax.imshow(panel, cmap="RdBu", norm=TwoSlopeNorm(1, 1 - limit, 1 + limit), aspect="auto")
         ax.set_title(library, loc="left", weight="bold")
