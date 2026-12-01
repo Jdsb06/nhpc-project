@@ -6,8 +6,8 @@ Baseline is Git revision `3d7160b`, the formal mixed-message report on `codex/mi
 - [x] Confirm that cluster login, PBS, compute01 and compute02 are available for pilot preparation.
 - [x] Implement and locally validate 1F1B, serialized control, and asynchronous backends.
 - [x] Validate physical placement, transport, mapping, overlap, and training correctness in the PBS pilot.
-- [ ] Run and audit the synthetic and MLP campaigns. Evaluate secondary controls if justified.
-- [ ] Analyze, plot, update the report, and validate reproduction and Git delivery.
+- [x] Run and audit the synthetic and MLP campaigns, plus the direction and background controls.
+- [x] Analyze the campaigns, regenerate the plots and report, and verify the local submission.
 
 The proposed design pins a stage thread and a progress thread to two physical cores on the NIC-local NUMA node. All layouts use the same scheduling, memory, and thread policy. Host-local clocks establish overlap of outstanding API requests and computation.
 
@@ -30,3 +30,5 @@ The direction-control job `34042.master.local` passed 96 independent launches an
 The three-core background pilot `34043.master.local` passed all 28 launches. The audit checked the idle and CPU workloads, overlap of active bulk requests with training, and the third stream mapping in both directions. The six-block background campaign was submitted after validating the pilot.
 
 PBS accepted the final background campaign as `34044.master.local`. It uses the same compute nodes and the audited background pilot as its binary and software-stack reference.
+
+The background campaign `34044.master.local` passed all 168 launches and 20,160 measured steps. Isolating the activation-direction bulk resource improved the synthetic training interval by 1.33× for LCI and up to 1.94× for MPI. The six audited jobs retained 976 launches and 109,824 measured steps including pilots. All raw file checksums passed, and the six audit records agree with their raw manifests. The preserved reproduction, original probe data, and historical plots were compared against the baseline. The report contains 19 verified figures, the full results, analysis commands, and the AI assistance disclosure.

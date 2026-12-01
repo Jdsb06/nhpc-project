@@ -9,6 +9,9 @@ All audited jobs ran one rank per node on compute01 and compute02 over the QDR I
 | [34041.master.local](../extension/pipeline/results/processed/34041.master.local/audit.json) | Real CPU MLP | 168 | 20,160 |
 | [34042.master.local](../extension/pipeline/results/processed/34042.master.local/audit.json) | Direction controls | 96 | 11,520 |
 | [34043.master.local](../extension/pipeline/results/processed/34043.master.local/audit.json) | Background validation pilot | 28 | 168 |
+| [34044.master.local](../extension/pipeline/results/processed/34044.master.local/audit.json) | Background campaign | 168 | 20,160 |
+
+The four campaigns comprise 912 launches and 109,440 measured steps. With both pilots included, the independent audits cover 976 launches and 109,824 measured steps.
 
 ## Synthetic pipeline
 
@@ -29,3 +32,9 @@ All six launches per library and layout produced identical loss sequences for ea
 At 1 MiB, dependency-free bidirectional traffic with the shared layout delivered 29.86 Gb/s per direction in LCI and 30.24 Gb/s per direction in MPI. In each stack the bidirectional activation rate was within about 2.1% of the one-direction rate, and dedication changed the two-direction rate by about 0.1% or less.
 
 [Direction condition statistics](../extension/pipeline/results/processed/34042.master.local/conditions.csv) · [Paired direction comparisons](../extension/pipeline/results/processed/34042.master.local/matched-controls.csv)
+
+## Background interference
+
+Holding the pipeline's own shared layout fixed, isolating the background stream gave paired synthetic training speedups of 1.332× for LCI and 1.945× for MPI in the activation direction, and 1.199× for LCI and 1.849× for MPI in the gradient direction. CPU-only activity changed mean paired training time by at most 0.25% relative to idle. Active bulk delayed stage dependencies, and the application interval improved when the bulk resource was isolated. The fixed-work outer step includes the bulk drain, so its improvement was smaller.
+
+[Background condition statistics](../extension/pipeline/results/processed/34044.master.local/conditions.csv) · [Matched background contrasts](../extension/pipeline/results/processed/34044.master.local/matched-controls.csv)

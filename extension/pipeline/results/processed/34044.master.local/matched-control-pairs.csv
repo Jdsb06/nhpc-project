@@ -1,0 +1,397 @@
+comparison,case,library,layout,block,metric,ratio,difference
+LCI / MPI,bg-activation-isolated,LCI and MPI,dedicated,1,step_mean_us,1.0215371375623281,50.81815000000006
+LCI / MPI,bg-activation-isolated,LCI and MPI,dedicated,1,rank0_dependency_us_mean,1.2143525533031287,98.84805833333326
+LCI / MPI,bg-activation-isolated,LCI and MPI,dedicated,1,rank1_dependency_us_mean,1.226360230304936,85.45808333333338
+LCI / MPI,bg-activation-isolated,LCI and MPI,dedicated,2,step_mean_us,1.021356582781424,50.37817499999983
+LCI / MPI,bg-activation-isolated,LCI and MPI,dedicated,2,rank0_dependency_us_mean,1.2054183122995894,95.5411166666666
+LCI / MPI,bg-activation-isolated,LCI and MPI,dedicated,2,rank1_dependency_us_mean,1.2171164866086448,82.87442500000003
+LCI / MPI,bg-activation-isolated,LCI and MPI,dedicated,3,step_mean_us,1.0205599001469303,48.55048333333343
+LCI / MPI,bg-activation-isolated,LCI and MPI,dedicated,3,rank0_dependency_us_mean,1.1888498829408654,88.93240000000003
+LCI / MPI,bg-activation-isolated,LCI and MPI,dedicated,3,rank1_dependency_us_mean,1.211840124810989,81.34306666666663
+LCI / MPI,bg-activation-isolated,LCI and MPI,dedicated,4,step_mean_us,1.0203980996128696,48.1566499999999
+LCI / MPI,bg-activation-isolated,LCI and MPI,dedicated,4,rank0_dependency_us_mean,1.189899526726603,89.32928333333336
+LCI / MPI,bg-activation-isolated,LCI and MPI,dedicated,4,rank1_dependency_us_mean,1.2126770826489695,81.63003333333336
+LCI / MPI,bg-activation-isolated,LCI and MPI,dedicated,5,step_mean_us,1.020874158182468,49.26996666666673
+LCI / MPI,bg-activation-isolated,LCI and MPI,dedicated,5,rank0_dependency_us_mean,1.189318761754902,88.96368333333334
+LCI / MPI,bg-activation-isolated,LCI and MPI,dedicated,5,rank1_dependency_us_mean,1.2061414838184448,79.45790833333336
+LCI / MPI,bg-activation-isolated,LCI and MPI,dedicated,6,step_mean_us,1.0212964667543811,50.2339916666665
+LCI / MPI,bg-activation-isolated,LCI and MPI,dedicated,6,rank0_dependency_us_mean,1.2100734198108638,97.09816666666671
+LCI / MPI,bg-activation-isolated,LCI and MPI,dedicated,6,rank1_dependency_us_mean,1.2283261854933858,86.71696666666668
+LCI / MPI,bg-activation-isolated,LCI and MPI,shared,1,step_mean_us,1.0212762903134247,50.1575499999999
+LCI / MPI,bg-activation-isolated,LCI and MPI,shared,1,rank0_dependency_us_mean,1.262439851246382,115.76653333333331
+LCI / MPI,bg-activation-isolated,LCI and MPI,shared,1,rank1_dependency_us_mean,1.2746904289166376,99.75132500000001
+LCI / MPI,bg-activation-isolated,LCI and MPI,shared,2,step_mean_us,1.0199214002570598,46.986525000000256
+LCI / MPI,bg-activation-isolated,LCI and MPI,shared,2,rank0_dependency_us_mean,1.2652760426271785,117.06564999999995
+LCI / MPI,bg-activation-isolated,LCI and MPI,shared,2,rank1_dependency_us_mean,1.268996724640067,98.19559999999996
+LCI / MPI,bg-activation-isolated,LCI and MPI,shared,3,step_mean_us,1.0200710090074447,47.3421166666667
+LCI / MPI,bg-activation-isolated,LCI and MPI,shared,3,rank0_dependency_us_mean,1.2485277415789466,110.75753333333336
+LCI / MPI,bg-activation-isolated,LCI and MPI,shared,3,rank1_dependency_us_mean,1.2598423775768093,95.38342499999999
+LCI / MPI,bg-activation-isolated,LCI and MPI,shared,4,step_mean_us,1.020794703719508,49.03704166666648
+LCI / MPI,bg-activation-isolated,LCI and MPI,shared,4,rank0_dependency_us_mean,1.243173771805475,108.75971666666663
+LCI / MPI,bg-activation-isolated,LCI and MPI,shared,4,rank1_dependency_us_mean,1.261849844625855,95.98404999999997
+LCI / MPI,bg-activation-isolated,LCI and MPI,shared,5,step_mean_us,1.0204935105128359,48.33096666666643
+LCI / MPI,bg-activation-isolated,LCI and MPI,shared,5,rank0_dependency_us_mean,1.2701844641014906,118.93298333333331
+LCI / MPI,bg-activation-isolated,LCI and MPI,shared,5,rank1_dependency_us_mean,1.2691194701369441,98.02679166666667
+LCI / MPI,bg-activation-isolated,LCI and MPI,shared,6,step_mean_us,1.0206128867848774,48.61803333333319
+LCI / MPI,bg-activation-isolated,LCI and MPI,shared,6,rank0_dependency_us_mean,1.2459882639018123,109.75618333333335
+LCI / MPI,bg-activation-isolated,LCI and MPI,shared,6,rank1_dependency_us_mean,1.2557737797621527,94.19374166666671
+LCI / MPI,bg-activation-shared,LCI and MPI,dedicated,1,step_mean_us,0.9867010221058828,-32.83834999999999
+LCI / MPI,bg-activation-shared,LCI and MPI,dedicated,1,rank0_dependency_us_mean,0.6178787506098194,-628.3369749999999
+LCI / MPI,bg-activation-shared,LCI and MPI,dedicated,1,rank1_dependency_us_mean,0.592730848667962,-637.8233083333334
+bulk sharing activation / idle,bg-activation-shared,lci,dedicated,1,training_mean_us,1.4565855450925074,577.2147916666665
+activation-direction bulk shared / isolated,bg-activation-shared,lci,dedicated,1,training_mean_us,1.3299353505329665,456.82473333333314
+LCI / MPI,bg-activation-shared,LCI and MPI,dedicated,2,step_mean_us,0.9866400979412822,-33.0020999999997
+LCI / MPI,bg-activation-shared,LCI and MPI,dedicated,2,rank0_dependency_us_mean,0.6182064983054525,-628.125075
+LCI / MPI,bg-activation-shared,LCI and MPI,dedicated,2,rank1_dependency_us_mean,0.5914948958457985,-640.6732916666666
+bulk sharing activation / idle,bg-activation-shared,lci,dedicated,2,training_mean_us,1.456616481242769,577.8877
+activation-direction bulk shared / isolated,bg-activation-shared,lci,dedicated,2,training_mean_us,1.330350577040842,457.7686583333334
+LCI / MPI,bg-activation-shared,LCI and MPI,dedicated,3,step_mean_us,0.9864469201778131,-33.51030000000037
+LCI / MPI,bg-activation-shared,LCI and MPI,dedicated,3,rank0_dependency_us_mean,0.6182825677415478,-628.9051083333334
+LCI / MPI,bg-activation-shared,LCI and MPI,dedicated,3,rank1_dependency_us_mean,0.5938349890107526,-636.9077666666667
+bulk sharing activation / idle,bg-activation-shared,lci,dedicated,3,training_mean_us,1.4565804052339864,578.5390583333333
+activation-direction bulk shared / isolated,bg-activation-shared,lci,dedicated,3,training_mean_us,1.3325139263322097,460.56185000000005
+LCI / MPI,bg-activation-shared,LCI and MPI,dedicated,4,step_mean_us,0.9870978451785273,-31.874675000000025
+LCI / MPI,bg-activation-shared,LCI and MPI,dedicated,4,rank0_dependency_us_mean,0.6184776593845619,-627.6359166666667
+LCI / MPI,bg-activation-shared,LCI and MPI,dedicated,4,rank1_dependency_us_mean,0.5926705564996231,-638.0965833333333
+bulk sharing activation / idle,bg-activation-shared,lci,dedicated,4,training_mean_us,1.457318660269144,578.6233
+activation-direction bulk shared / isolated,bg-activation-shared,lci,dedicated,4,training_mean_us,1.3314498833927668,459.01255833333335
+LCI / MPI,bg-activation-shared,LCI and MPI,dedicated,5,step_mean_us,0.9876523132184496,-30.50364166666668
+LCI / MPI,bg-activation-shared,LCI and MPI,dedicated,5,rank0_dependency_us_mean,0.6177178476529008,-629.0761
+LCI / MPI,bg-activation-shared,LCI and MPI,dedicated,5,rank1_dependency_us_mean,0.5916460683188579,-640.3840250000001
+bulk sharing activation / idle,bg-activation-shared,lci,dedicated,5,training_mean_us,1.4548814487408375,576.399275
+activation-direction bulk shared / isolated,bg-activation-shared,lci,dedicated,5,training_mean_us,1.3318351213974833,459.3298749999999
+LCI / MPI,bg-activation-shared,LCI and MPI,dedicated,6,step_mean_us,0.9868575569916124,-32.459333333333234
+LCI / MPI,bg-activation-shared,LCI and MPI,dedicated,6,rank0_dependency_us_mean,0.6177726468959025,-628.6946916666667
+LCI / MPI,bg-activation-shared,LCI and MPI,dedicated,6,rank1_dependency_us_mean,0.592785335713418,-638.2454166666666
+bulk sharing activation / idle,bg-activation-shared,lci,dedicated,6,training_mean_us,1.454940682648612,576.1723999999999
+activation-direction bulk shared / isolated,bg-activation-shared,lci,dedicated,6,training_mean_us,1.3298793995318015,457.0733499999999
+LCI / MPI,bg-activation-shared,LCI and MPI,shared,1,step_mean_us,0.9849411235795027,-37.23846666666668
+LCI / MPI,bg-activation-shared,LCI and MPI,shared,1,rank0_dependency_us_mean,0.6168793844093541,-630.4960833333332
+LCI / MPI,bg-activation-shared,LCI and MPI,shared,1,rank1_dependency_us_mean,0.5898526555118393,-643.103175
+bulk sharing activation / idle,bg-activation-shared,lci,shared,1,training_mean_us,1.4671190741283904,586.2313083333333
+activation-direction bulk shared / isolated,bg-activation-shared,lci,shared,1,training_mean_us,1.3318820391117332,458.8014250000001
+LCI / MPI,bg-activation-shared,LCI and MPI,shared,2,step_mean_us,0.9866834022859303,-32.92109999999957
+LCI / MPI,bg-activation-shared,LCI and MPI,shared,2,rank0_dependency_us_mean,0.6184710458409275,-627.9547666666667
+LCI / MPI,bg-activation-shared,LCI and MPI,shared,2,rank1_dependency_us_mean,0.5909213626938966,-641.2673833333333
+bulk sharing activation / idle,bg-activation-shared,lci,shared,2,training_mean_us,1.4683470977645754,588.0582083333334
+activation-direction bulk shared / isolated,bg-activation-shared,lci,shared,2,training_mean_us,1.3300155933995312,457.4661249999999
+LCI / MPI,bg-activation-shared,LCI and MPI,shared,3,step_mean_us,0.9852936705458701,-36.3632749999997
+LCI / MPI,bg-activation-shared,LCI and MPI,shared,3,rank0_dependency_us_mean,0.6166378002227619,-630.8057499999999
+LCI / MPI,bg-activation-shared,LCI and MPI,shared,3,rank1_dependency_us_mean,0.5902039622682389,-643.0735250000001
+bulk sharing activation / idle,bg-activation-shared,lci,shared,3,training_mean_us,1.467273712471537,586.1409333333334
+activation-direction bulk shared / isolated,bg-activation-shared,lci,shared,3,training_mean_us,1.3319333933979571,458.68049999999994
+LCI / MPI,bg-activation-shared,LCI and MPI,shared,4,step_mean_us,0.9855244196409969,-35.784233333333304
+LCI / MPI,bg-activation-shared,LCI and MPI,shared,4,rank0_dependency_us_mean,0.6183796200672609,-627.4050749999999
+LCI / MPI,bg-activation-shared,LCI and MPI,shared,4,rank1_dependency_us_mean,0.5923450545247693,-639.3836000000001
+bulk sharing activation / idle,bg-activation-shared,lci,shared,4,training_mean_us,1.4650993142619457,585.4757916666665
+activation-direction bulk shared / isolated,bg-activation-shared,lci,shared,4,training_mean_us,1.3344926292759862,462.2752916666666
+LCI / MPI,bg-activation-shared,LCI and MPI,shared,5,step_mean_us,0.9854571505302245,-35.96300833333362
+LCI / MPI,bg-activation-shared,LCI and MPI,shared,5,rank0_dependency_us_mean,0.6170040829534069,-630.5449833333332
+LCI / MPI,bg-activation-shared,LCI and MPI,shared,5,rank1_dependency_us_mean,0.5906014682168819,-642.6142749999999
+bulk sharing activation / idle,bg-activation-shared,lci,shared,5,training_mean_us,1.4675993112261232,587.1983833333334
+activation-direction bulk shared / isolated,bg-activation-shared,lci,shared,5,training_mean_us,1.3307273126700705,458.0358583333334
+LCI / MPI,bg-activation-shared,LCI and MPI,shared,6,step_mean_us,0.985434456966124,-36.00500000000011
+LCI / MPI,bg-activation-shared,LCI and MPI,shared,6,rank0_dependency_us_mean,0.616736534883443,-630.8042666666668
+LCI / MPI,bg-activation-shared,LCI and MPI,shared,6,rank1_dependency_us_mean,0.5907712405261566,-641.2339250000001
+bulk sharing activation / idle,bg-activation-shared,lci,shared,6,training_mean_us,1.4681467786760483,586.9093666666665
+activation-direction bulk shared / isolated,bg-activation-shared,lci,shared,6,training_mean_us,1.3319917821491825,458.75865
+bulk sharing activation / idle,bg-activation-shared,mpi,dedicated,1,training_mean_us,2.226445902669277,1359.0109583333333
+activation-direction bulk shared / isolated,bg-activation-shared,mpi,dedicated,1,training_mean_us,1.9169744807748421,1180.1239583333331
+bulk sharing activation / idle,bg-activation-shared,mpi,dedicated,2,training_mean_us,2.226101740755821,1359.4170500000002
+activation-direction bulk shared / isolated,bg-activation-shared,mpi,dedicated,2,training_mean_us,1.9111424229894884,1176.6964083333335
+bulk sharing activation / idle,bg-activation-shared,mpi,dedicated,3,training_mean_us,2.2270135386075114,1361.1342166666668
+activation-direction bulk shared / isolated,bg-activation-shared,mpi,dedicated,3,training_mean_us,1.9065200767174377,1174.65545
+bulk sharing activation / idle,bg-activation-shared,mpi,dedicated,4,training_mean_us,2.2277451709733933,1360.3588583333333
+activation-direction bulk shared / isolated,bg-activation-shared,mpi,dedicated,4,training_mean_us,1.9045641840868752,1172.3425833333333
+bulk sharing activation / idle,bg-activation-shared,mpi,dedicated,5,training_mean_us,2.223951139642932,1358.3988166666668
+activation-direction bulk shared / isolated,bg-activation-shared,mpi,dedicated,5,training_mean_us,1.904706364632836,1172.3791
+bulk sharing activation / idle,bg-activation-shared,mpi,dedicated,6,training_mean_us,2.2235762479508283,1357.9537249999998
+activation-direction bulk shared / isolated,bg-activation-shared,mpi,dedicated,6,training_mean_us,1.9158915003418455,1179.7203666666665
+bulk sharing activation / idle,bg-activation-shared,mpi,shared,1,training_mean_us,2.2251836867344,1359.230033333333
+activation-direction bulk shared / isolated,bg-activation-shared,mpi,shared,1,training_mean_us,1.9479429473360756,1201.3335083333332
+bulk sharing activation / idle,bg-activation-shared,mpi,shared,2,training_mean_us,2.225603987715237,1359.1447666666666
+activation-direction bulk shared / isolated,bg-activation-shared,mpi,shared,2,training_mean_us,1.9481424103703113,1201.2027416666665
+bulk sharing activation / idle,bg-activation-shared,mpi,shared,3,training_mean_us,2.228319875038287,1360.8580666666664
+activation-direction bulk shared / isolated,bg-activation-shared,mpi,shared,3,training_mean_us,1.9409104622121964,1196.800283333333
+bulk sharing activation / idle,bg-activation-shared,mpi,shared,4,training_mean_us,2.2266000092553284,1359.5273166666666
+activation-direction bulk shared / isolated,bg-activation-shared,mpi,shared,4,training_mean_us,1.939996413321184,1195.7832083333333
+bulk sharing activation / idle,bg-activation-shared,mpi,shared,5,training_mean_us,2.225693707156855,1359.4842833333332
+activation-direction bulk shared / isolated,bg-activation-shared,mpi,shared,5,training_mean_us,1.9496823418593219,1202.46415
+bulk sharing activation / idle,bg-activation-shared,mpi,shared,6,training_mean_us,2.2212142099458374,1356.9004916666665
+activation-direction bulk shared / isolated,bg-activation-shared,mpi,shared,6,training_mean_us,1.9408829625105306,1196.4177583333333
+LCI / MPI,bg-cpu,LCI and MPI,dedicated,1,step_mean_us,1.1459895858431375,163.3190083333334
+LCI / MPI,bg-cpu,LCI and MPI,dedicated,1,rank0_dependency_us_mean,1.5452312313005445,157.48140833333338
+LCI / MPI,bg-cpu,LCI and MPI,dedicated,1,rank1_dependency_us_mean,1.6629846340256087,141.17858333333336
+active CPU / idle,bg-cpu,lci,dedicated,1,training_mean_us,1.0051836463876178,6.553158333333386
+LCI / MPI,bg-cpu,LCI and MPI,dedicated,2,step_mean_us,1.1433136431109876,160.27902500000005
+LCI / MPI,bg-cpu,LCI and MPI,dedicated,2,rank0_dependency_us_mean,1.5490520185741088,157.97789999999998
+LCI / MPI,bg-cpu,LCI and MPI,dedicated,2,rank1_dependency_us_mean,1.6633375289259955,140.80865833333334
+active CPU / idle,bg-cpu,lci,dedicated,2,training_mean_us,1.0017110115841408,2.1654333333333398
+LCI / MPI,bg-cpu,LCI and MPI,dedicated,3,step_mean_us,1.1404320429359183,157.37254166666685
+LCI / MPI,bg-cpu,LCI and MPI,dedicated,3,rank0_dependency_us_mean,1.532801701018,154.47849166666668
+LCI / MPI,bg-cpu,LCI and MPI,dedicated,3,rank1_dependency_us_mean,1.6562753805861186,139.59616666666665
+active CPU / idle,bg-cpu,lci,dedicated,3,training_mean_us,0.9996938644997674,-0.38790833333337105
+LCI / MPI,bg-cpu,LCI and MPI,dedicated,4,step_mean_us,1.1419843491131771,158.99955
+LCI / MPI,bg-cpu,LCI and MPI,dedicated,4,rank0_dependency_us_mean,1.536821485239897,155.60561666666666
+LCI / MPI,bg-cpu,LCI and MPI,dedicated,4,rank1_dependency_us_mean,1.6622971245705385,140.59331666666665
+active CPU / idle,bg-cpu,lci,dedicated,4,training_mean_us,1.0019685803407248,2.4907499999999345
+LCI / MPI,bg-cpu,LCI and MPI,dedicated,5,step_mean_us,1.1410566058167393,157.96388333333334
+LCI / MPI,bg-cpu,LCI and MPI,dedicated,5,rank0_dependency_us_mean,1.5379108138194237,155.55158333333333
+LCI / MPI,bg-cpu,LCI and MPI,dedicated,5,rank1_dependency_us_mean,1.6502159908636698,138.91554166666666
+active CPU / idle,bg-cpu,lci,dedicated,5,training_mean_us,0.9998077234321522,-0.24364166666669007
+LCI / MPI,bg-cpu,LCI and MPI,dedicated,6,step_mean_us,1.1425700047580696,159.49249166666664
+LCI / MPI,bg-cpu,LCI and MPI,dedicated,6,rank0_dependency_us_mean,1.549676770187106,158.03095833333333
+LCI / MPI,bg-cpu,LCI and MPI,dedicated,6,rank1_dependency_us_mean,1.6568631988777227,139.9049916666667
+active CPU / idle,bg-cpu,lci,dedicated,6,training_mean_us,1.000859187133316,1.0881416666666155
+LCI / MPI,bg-cpu,LCI and MPI,shared,1,step_mean_us,1.1293621581724191,145.0594583333334
+LCI / MPI,bg-cpu,LCI and MPI,shared,1,rank0_dependency_us_mean,1.5034452914638872,145.23058333333336
+LCI / MPI,bg-cpu,LCI and MPI,shared,1,rank1_dependency_us_mean,1.5859694051765347,125.84513333333331
+active CPU / idle,bg-cpu,lci,shared,1,training_mean_us,1.000874951550206,1.098058333333256
+LCI / MPI,bg-cpu,LCI and MPI,shared,2,step_mean_us,1.1295959458147347,145.33944166666652
+LCI / MPI,bg-cpu,LCI and MPI,shared,2,rank0_dependency_us_mean,1.5032867012717543,145.51072499999998
+LCI / MPI,bg-cpu,LCI and MPI,shared,2,rank1_dependency_us_mean,1.5908415563875131,126.56501666666668
+active CPU / idle,bg-cpu,lci,shared,2,training_mean_us,1.0008534542037717,1.0715999999999894
+LCI / MPI,bg-cpu,LCI and MPI,shared,3,step_mean_us,1.1307368304678596,146.4386833333333
+LCI / MPI,bg-cpu,LCI and MPI,shared,3,rank0_dependency_us_mean,1.5105382133231613,146.4441
+LCI / MPI,bg-cpu,LCI and MPI,shared,3,rank1_dependency_us_mean,1.5971361306688077,127.41396666666665
+active CPU / idle,bg-cpu,lci,shared,3,training_mean_us,1.0014240050838212,1.7862500000001091
+LCI / MPI,bg-cpu,LCI and MPI,shared,4,step_mean_us,1.1253346259108712,141.0084833333333
+LCI / MPI,bg-cpu,LCI and MPI,shared,4,rank0_dependency_us_mean,1.4994550045321193,144.43075833333336
+LCI / MPI,bg-cpu,LCI and MPI,shared,4,rank1_dependency_us_mean,1.5842096423000713,125.62115833333331
+active CPU / idle,bg-cpu,lci,shared,4,training_mean_us,0.9974091586276934,-3.2614000000000942
+LCI / MPI,bg-cpu,LCI and MPI,shared,5,step_mean_us,1.1268462954750191,142.5254500000001
+LCI / MPI,bg-cpu,LCI and MPI,shared,5,rank0_dependency_us_mean,1.4922527717497733,143.00690833333334
+LCI / MPI,bg-cpu,LCI and MPI,shared,5,rank1_dependency_us_mean,1.5932439942067962,126.77886666666669
+active CPU / idle,bg-cpu,lci,shared,5,training_mean_us,0.9999236459399458,-0.09588333333340415
+LCI / MPI,bg-cpu,LCI and MPI,shared,6,step_mean_us,1.1308455138985398,146.63682500000004
+LCI / MPI,bg-cpu,LCI and MPI,shared,6,rank0_dependency_us_mean,1.5051096307461167,146.01664166666666
+LCI / MPI,bg-cpu,LCI and MPI,shared,6,rank1_dependency_us_mean,1.5919719232085325,126.37486666666666
+active CPU / idle,bg-cpu,lci,shared,6,training_mean_us,1.0026561727632126,3.330008333333353
+active CPU / idle,bg-cpu,mpi,dedicated,1,training_mean_us,1.0022380201105274,2.479925000000094
+active CPU / idle,bg-cpu,mpi,dedicated,2,training_mean_us,1.0013435028772084,1.489583333333485
+active CPU / idle,bg-cpu,mpi,dedicated,3,training_mean_us,1.0030930508000824,3.43114166666669
+active CPU / idle,bg-cpu,mpi,dedicated,4,training_mean_us,1.0031975076849584,3.542883333333293
+active CPU / idle,bg-cpu,mpi,dedicated,5,training_mean_us,1.0016646359693147,1.8474916666668832
+active CPU / idle,bg-cpu,mpi,dedicated,6,training_mean_us,1.0007886914455058,0.8753083333333507
+active CPU / idle,bg-cpu,mpi,shared,1,training_mean_us,1.0019918860415657,2.209816666666484
+active CPU / idle,bg-cpu,mpi,shared,2,training_mean_us,1.0021504023077976,2.384708333333265
+active CPU / idle,bg-cpu,mpi,shared,3,training_mean_us,1.0022033461713618,2.44109166666658
+active CPU / idle,bg-cpu,mpi,shared,4,training_mean_us,1.0046377991896738,5.1404
+active CPU / idle,bg-cpu,mpi,shared,5,training_mean_us,1.003989516102942,4.424991666666756
+active CPU / idle,bg-cpu,mpi,shared,6,training_mean_us,0.9998806446317886,-0.1326166666667632
+LCI / MPI,bg-gradient-isolated,LCI and MPI,dedicated,1,step_mean_us,1.024393492167172,57.298091666667005
+LCI / MPI,bg-gradient-isolated,LCI and MPI,dedicated,1,rank0_dependency_us_mean,1.299287230999378,128.83634166666667
+LCI / MPI,bg-gradient-isolated,LCI and MPI,dedicated,1,rank1_dependency_us_mean,1.319541037759588,108.04415833333331
+LCI / MPI,bg-gradient-isolated,LCI and MPI,dedicated,2,step_mean_us,1.0253716680091516,59.57814999999982
+LCI / MPI,bg-gradient-isolated,LCI and MPI,dedicated,2,rank0_dependency_us_mean,1.2859691948294336,124.32342499999999
+LCI / MPI,bg-gradient-isolated,LCI and MPI,dedicated,2,rank1_dependency_us_mean,1.3134116035111931,106.59364999999997
+LCI / MPI,bg-gradient-isolated,LCI and MPI,dedicated,3,step_mean_us,1.0261294876263858,61.3462999999997
+LCI / MPI,bg-gradient-isolated,LCI and MPI,dedicated,3,rank0_dependency_us_mean,1.2953646413092732,127.51554166666665
+LCI / MPI,bg-gradient-isolated,LCI and MPI,dedicated,3,rank1_dependency_us_mean,1.3157868976024865,107.04610833333334
+LCI / MPI,bg-gradient-isolated,LCI and MPI,dedicated,4,step_mean_us,1.0240877038368756,56.583541666666406
+LCI / MPI,bg-gradient-isolated,LCI and MPI,dedicated,4,rank0_dependency_us_mean,1.2961182565303417,127.60702499999996
+LCI / MPI,bg-gradient-isolated,LCI and MPI,dedicated,4,rank1_dependency_us_mean,1.3158436956429775,106.8277
+LCI / MPI,bg-gradient-isolated,LCI and MPI,dedicated,5,step_mean_us,1.0247654216285862,58.195374999999785
+LCI / MPI,bg-gradient-isolated,LCI and MPI,dedicated,5,rank0_dependency_us_mean,1.292007164954007,126.12019166666664
+LCI / MPI,bg-gradient-isolated,LCI and MPI,dedicated,5,rank1_dependency_us_mean,1.3171007726585882,107.38344166666667
+LCI / MPI,bg-gradient-isolated,LCI and MPI,dedicated,6,step_mean_us,1.0246273805927406,57.82842500000015
+LCI / MPI,bg-gradient-isolated,LCI and MPI,dedicated,6,rank0_dependency_us_mean,1.298677033798713,128.78772500000002
+LCI / MPI,bg-gradient-isolated,LCI and MPI,dedicated,6,rank1_dependency_us_mean,1.3118742378146968,106.11938333333336
+LCI / MPI,bg-gradient-isolated,LCI and MPI,shared,1,step_mean_us,1.024698188367711,58.00737499999968
+LCI / MPI,bg-gradient-isolated,LCI and MPI,shared,1,rank0_dependency_us_mean,1.2841138997548047,123.07005833333335
+LCI / MPI,bg-gradient-isolated,LCI and MPI,shared,1,rank1_dependency_us_mean,1.3062908079440363,104.24275833333337
+LCI / MPI,bg-gradient-isolated,LCI and MPI,shared,2,step_mean_us,1.0242202484438365,56.88261666666676
+LCI / MPI,bg-gradient-isolated,LCI and MPI,shared,2,rank0_dependency_us_mean,1.2985138330177657,128.40460833333339
+LCI / MPI,bg-gradient-isolated,LCI and MPI,shared,2,rank1_dependency_us_mean,1.3044721727966515,103.22781666666668
+LCI / MPI,bg-gradient-isolated,LCI and MPI,shared,3,step_mean_us,1.0254867936553143,59.86355000000003
+LCI / MPI,bg-gradient-isolated,LCI and MPI,shared,3,rank0_dependency_us_mean,1.2780874028189506,120.97604999999993
+LCI / MPI,bg-gradient-isolated,LCI and MPI,shared,3,rank1_dependency_us_mean,1.288440682573633,98.78383333333329
+LCI / MPI,bg-gradient-isolated,LCI and MPI,shared,4,step_mean_us,1.0240477414319575,56.4825583333336
+LCI / MPI,bg-gradient-isolated,LCI and MPI,shared,4,rank0_dependency_us_mean,1.2792943098384348,121.17486666666667
+LCI / MPI,bg-gradient-isolated,LCI and MPI,shared,4,rank1_dependency_us_mean,1.3023174973875082,102.65326666666664
+LCI / MPI,bg-gradient-isolated,LCI and MPI,shared,5,step_mean_us,1.0244420158851535,57.38484166666649
+LCI / MPI,bg-gradient-isolated,LCI and MPI,shared,5,rank0_dependency_us_mean,1.2855850904480792,123.24545
+LCI / MPI,bg-gradient-isolated,LCI and MPI,shared,5,rank1_dependency_us_mean,1.3015118509031973,102.1866
+LCI / MPI,bg-gradient-isolated,LCI and MPI,shared,6,step_mean_us,1.026548904090356,62.33289999999988
+LCI / MPI,bg-gradient-isolated,LCI and MPI,shared,6,rank0_dependency_us_mean,1.2850862920946309,123.39921666666669
+LCI / MPI,bg-gradient-isolated,LCI and MPI,shared,6,rank1_dependency_us_mean,1.308519867122265,104.63184166666667
+LCI / MPI,bg-gradient-shared,LCI and MPI,dedicated,1,step_mean_us,1.0478041536162448,111.45496666666668
+LCI / MPI,bg-gradient-shared,LCI and MPI,dedicated,1,rank0_dependency_us_mean,0.5711790450818728,-645.72905
+LCI / MPI,bg-gradient-shared,LCI and MPI,dedicated,1,rank1_dependency_us_mean,0.6160077176903973,-429.75558333333333
+bulk sharing gradient / idle,bg-gradient-shared,lci,dedicated,1,training_mean_us,1.3342413416225727,422.547425
+gradient-direction bulk shared / isolated,bg-gradient-shared,lci,dedicated,1,training_mean_us,1.217918108426258,301.80395
+LCI / MPI,bg-gradient-shared,LCI and MPI,dedicated,2,step_mean_us,1.050484820976325,117.3572916666667
+LCI / MPI,bg-gradient-shared,LCI and MPI,dedicated,2,rank0_dependency_us_mean,0.5730430704495516,-639.8820083333334
+LCI / MPI,bg-gradient-shared,LCI and MPI,dedicated,2,rank1_dependency_us_mean,0.6183634248554952,-424.9429
+bulk sharing gradient / idle,bg-gradient-shared,lci,dedicated,2,training_mean_us,1.3321053586271114,420.30809166666654
+gradient-direction bulk shared / isolated,bg-gradient-shared,lci,dedicated,2,training_mean_us,1.2163788292803317,299.89992499999994
+LCI / MPI,bg-gradient-shared,LCI and MPI,dedicated,3,step_mean_us,1.0481225686440911,112.09812499999998
+LCI / MPI,bg-gradient-shared,LCI and MPI,dedicated,3,rank0_dependency_us_mean,0.5648300794404648,-654.6327333333332
+LCI / MPI,bg-gradient-shared,LCI and MPI,dedicated,3,rank1_dependency_us_mean,0.6153585939346622,-429.607525
+bulk sharing gradient / idle,bg-gradient-shared,lci,dedicated,3,training_mean_us,1.3230486694743084,409.33923333333337
+gradient-direction bulk shared / isolated,bg-gradient-shared,lci,dedicated,3,training_mean_us,1.2107716037607592,291.8375083333333
+LCI / MPI,bg-gradient-shared,LCI and MPI,dedicated,4,step_mean_us,1.0503715860179468,117.12732500000038
+LCI / MPI,bg-gradient-shared,LCI and MPI,dedicated,4,rank0_dependency_us_mean,0.5791925788757312,-630.1530499999999
+LCI / MPI,bg-gradient-shared,LCI and MPI,dedicated,4,rank1_dependency_us_mean,0.6207206938232485,-422.6043750000001
+bulk sharing gradient / idle,bg-gradient-shared,lci,dedicated,4,training_mean_us,1.3380517964976761,427.7206749999998
+gradient-direction bulk shared / isolated,bg-gradient-shared,lci,dedicated,4,training_mean_us,1.2227003204795452,308.3548166666667
+LCI / MPI,bg-gradient-shared,LCI and MPI,dedicated,5,step_mean_us,1.0477507906467467,111.23225000000002
+LCI / MPI,bg-gradient-shared,LCI and MPI,dedicated,5,rank0_dependency_us_mean,0.5658320392979993,-652.3059416666665
+LCI / MPI,bg-gradient-shared,LCI and MPI,dedicated,5,rank1_dependency_us_mean,0.6134267379283959,-431.7359333333334
+bulk sharing gradient / idle,bg-gradient-shared,lci,dedicated,5,training_mean_us,1.3225506341338686,408.71737499999995
+gradient-direction bulk shared / isolated,bg-gradient-shared,lci,dedicated,5,training_mean_us,1.2102079766667309,291.0896
+LCI / MPI,bg-gradient-shared,LCI and MPI,dedicated,6,step_mean_us,1.0489971216178406,113.98559999999998
+LCI / MPI,bg-gradient-shared,LCI and MPI,dedicated,6,rank0_dependency_us_mean,0.5695770468095601,-645.7874666666667
+LCI / MPI,bg-gradient-shared,LCI and MPI,dedicated,6,rank1_dependency_us_mean,0.6160989473864692,-428.03207499999985
+bulk sharing gradient / idle,bg-gradient-shared,lci,dedicated,6,training_mean_us,1.3264889392841115,413.49108333333334
+gradient-direction bulk shared / isolated,bg-gradient-shared,lci,dedicated,6,training_mean_us,1.2126800721606013,294.633325
+LCI / MPI,bg-gradient-shared,LCI and MPI,shared,1,step_mean_us,1.0455732453940578,106.2796000000003
+LCI / MPI,bg-gradient-shared,LCI and MPI,shared,1,rank0_dependency_us_mean,0.5504809737717989,-676.0380916666666
+LCI / MPI,bg-gradient-shared,LCI and MPI,shared,1,rank1_dependency_us_mean,0.6038279225247205,-442.48183333333327
+bulk sharing gradient / idle,bg-gradient-shared,lci,shared,1,training_mean_us,1.3174484344524653,398.39565833333313
+gradient-direction bulk shared / isolated,bg-gradient-shared,lci,shared,1,training_mean_us,1.1938058064002746,268.41583333333324
+LCI / MPI,bg-gradient-shared,LCI and MPI,shared,2,step_mean_us,1.0470629705236638,109.62282499999992
+LCI / MPI,bg-gradient-shared,LCI and MPI,shared,2,rank0_dependency_us_mean,0.5581897560871284,-663.4704416666666
+LCI / MPI,bg-gradient-shared,LCI and MPI,shared,2,rank1_dependency_us_mean,0.6081630911138565,-437.1126416666667
+bulk sharing gradient / idle,bg-gradient-shared,lci,shared,2,training_mean_us,1.3249798928016072,408.0458583333334
+gradient-direction bulk shared / isolated,bg-gradient-shared,lci,shared,2,training_mean_us,1.2020082381656252,279.5911416666668
+LCI / MPI,bg-gradient-shared,LCI and MPI,shared,3,step_mean_us,1.0454535093372248,106.01693333333333
+LCI / MPI,bg-gradient-shared,LCI and MPI,shared,3,rank0_dependency_us_mean,0.5535321460566187,-671.7842
+LCI / MPI,bg-gradient-shared,LCI and MPI,shared,3,rank1_dependency_us_mean,0.6038404899604694,-443.5533333333334
+bulk sharing gradient / idle,bg-gradient-shared,lci,shared,3,training_mean_us,1.321740472625394,403.5862833333333
+gradient-direction bulk shared / isolated,bg-gradient-shared,lci,shared,3,training_mean_us,1.200097312375954,276.44050833333336
+LCI / MPI,bg-gradient-shared,LCI and MPI,shared,4,step_mean_us,1.0486035667658795,113.09962499999983
+LCI / MPI,bg-gradient-shared,LCI and MPI,shared,4,rank0_dependency_us_mean,0.5547050400400306,-667.5647333333333
+LCI / MPI,bg-gradient-shared,LCI and MPI,shared,4,rank1_dependency_us_mean,0.6094010303957367,-434.6669833333333
+bulk sharing gradient / idle,bg-gradient-shared,lci,shared,4,training_mean_us,1.317353011550563,399.48995833333333
+gradient-direction bulk shared / isolated,bg-gradient-shared,lci,shared,4,training_mean_us,1.2006822232411614,277.1700083333335
+LCI / MPI,bg-gradient-shared,LCI and MPI,shared,5,step_mean_us,1.0473936954318637,110.46570833333362
+LCI / MPI,bg-gradient-shared,LCI and MPI,shared,5,rank0_dependency_us_mean,0.5507581357865824,-675.1901750000001
+LCI / MPI,bg-gradient-shared,LCI and MPI,shared,5,rank1_dependency_us_mean,0.6040529569295733,-442.5071916666666
+bulk sharing gradient / idle,bg-gradient-shared,lci,shared,5,training_mean_us,1.3165714980486747,397.54179999999997
+gradient-direction bulk shared / isolated,bg-gradient-shared,lci,shared,5,training_mean_us,1.1972157595229378,272.34827500000006
+LCI / MPI,bg-gradient-shared,LCI and MPI,shared,6,step_mean_us,1.0464244496663186,108.23248333333322
+LCI / MPI,bg-gradient-shared,LCI and MPI,shared,6,rank0_dependency_us_mean,0.5564862310866562,-666.6423416666668
+LCI / MPI,bg-gradient-shared,LCI and MPI,shared,6,rank1_dependency_us_mean,0.6070628688131221,-439.318975
+bulk sharing gradient / idle,bg-gradient-shared,lci,shared,6,training_mean_us,1.3264548867401063,409.27213333333316
+gradient-direction bulk shared / isolated,bg-gradient-shared,lci,shared,6,training_mean_us,1.2015805933252892,278.98271666666665
+bulk sharing gradient / idle,bg-gradient-shared,mpi,dedicated,1,training_mean_us,2.101718292656376,1220.8016916666666
+gradient-direction bulk shared / isolated,bg-gradient-shared,mpi,dedicated,1,training_mean_us,1.854337390166913,1072.9752999999998
+bulk sharing gradient / idle,bg-gradient-shared,mpi,dedicated,2,training_mean_us,2.0943545039522813,1213.3448
+gradient-direction bulk shared / isolated,bg-gradient-shared,mpi,dedicated,2,training_mean_us,1.8419797092042403,1061.4344583333334
+bulk sharing gradient / idle,bg-gradient-shared,mpi,dedicated,3,training_mean_us,2.0979937602462657,1218.0117250000003
+gradient-direction bulk shared / isolated,bg-gradient-shared,mpi,dedicated,3,training_mean_us,1.8519210419539411,1070.6133833333336
+bulk sharing gradient / idle,bg-gradient-shared,mpi,dedicated,4,training_mean_us,2.0964709140788393,1214.9051416666664
+gradient-direction bulk shared / isolated,bg-gradient-shared,mpi,dedicated,4,training_mean_us,1.8473230399300615,1065.4676416666664
+bulk sharing gradient / idle,bg-gradient-shared,mpi,dedicated,5,training_mean_us,2.096599651464052,1217.0581166666666
+gradient-direction bulk shared / isolated,bg-gradient-shared,mpi,dedicated,5,training_mean_us,1.8502014004654035,1069.2555999999997
+bulk sharing gradient / idle,bg-gradient-shared,mpi,dedicated,6,training_mean_us,2.0941764428391676,1214.342775
+gradient-direction bulk shared / isolated,bg-gradient-shared,mpi,dedicated,6,training_mean_us,1.8476616457077721,1066.27025
+bulk sharing gradient / idle,bg-gradient-shared,mpi,shared,1,training_mean_us,2.098426751199749,1218.604725
+gradient-direction bulk shared / isolated,bg-gradient-shared,mpi,shared,1,training_mean_us,1.8499119499220913,1069.5681166666666
+bulk sharing gradient / idle,bg-gradient-shared,mpi,shared,2,training_mean_us,2.0970589020565,1216.5935166666666
+gradient-direction bulk shared / isolated,bg-gradient-shared,mpi,shared,2,training_mean_us,1.8517704717128791,1069.6990416666665
+bulk sharing gradient / idle,bg-gradient-shared,mpi,shared,3,training_mean_us,2.102074828488518,1220.9909249999998
+gradient-direction bulk shared / isolated,bg-gradient-shared,mpi,shared,3,training_mean_us,1.8461436409906538,1067.4022916666665
+bulk sharing gradient / idle,bg-gradient-shared,mpi,shared,4,training_mean_us,2.0960418208516534,1214.8204666666666
+gradient-direction bulk shared / isolated,bg-gradient-shared,mpi,shared,4,training_mean_us,1.8458355290112969,1064.5788666666665
+bulk sharing gradient / idle,bg-gradient-shared,mpi,shared,5,training_mean_us,2.0979043370539485,1217.7460666666666
+gradient-direction bulk shared / isolated,bg-gradient-shared,mpi,shared,5,training_mean_us,1.8503601828496548,1069.3615333333332
+bulk sharing gradient / idle,bg-gradient-shared,mpi,shared,6,training_mean_us,2.094865040158649,1216.5129583333335
+gradient-direction bulk shared / isolated,bg-gradient-shared,mpi,shared,6,training_mean_us,1.849894326703931,1069.3754500000002
+LCI / MPI,bg-idle,LCI and MPI,dedicated,1,step_mean_us,1.1426163650682384,158.3371583333335
+LCI / MPI,bg-idle,LCI and MPI,dedicated,1,rank0_dependency_us_mean,1.540785920381033,155.61177500000002
+LCI / MPI,bg-idle,LCI and MPI,dedicated,1,rank1_dependency_us_mean,1.6545059664150565,138.90646666666663
+idle buffer / no background buffer,bg-idle,lci,dedicated,1,training_mean_us,0.9998373146900696,-0.2056999999999789
+LCI / MPI,bg-idle,LCI and MPI,dedicated,2,step_mean_us,1.1431054921138726,158.94392500000004
+LCI / MPI,bg-idle,LCI and MPI,dedicated,2,rank0_dependency_us_mean,1.547479921853008,157.37296666666668
+LCI / MPI,bg-idle,LCI and MPI,dedicated,2,rank1_dependency_us_mean,1.6569734190037535,139.52788333333336
+idle buffer / no background buffer,bg-idle,lci,dedicated,2,training_mean_us,1.0005035773757311,0.637000000000171
+LCI / MPI,bg-idle,LCI and MPI,dedicated,3,step_mean_us,1.1440368090581403,160.06273333333343
+LCI / MPI,bg-idle,LCI and MPI,dedicated,3,rank0_dependency_us_mean,1.5411963171924687,155.925
+LCI / MPI,bg-idle,LCI and MPI,dedicated,3,rank1_dependency_us_mean,1.668304930173708,141.55455833333332
+idle buffer / no background buffer,bg-idle,lci,dedicated,3,training_mean_us,1.0021222280201072,2.6834083333333183
+LCI / MPI,bg-idle,LCI and MPI,dedicated,4,step_mean_us,1.1436021803513603,159.3982000000001
+LCI / MPI,bg-idle,LCI and MPI,dedicated,4,rank0_dependency_us_mean,1.5466324059830103,157.05307499999998
+LCI / MPI,bg-idle,LCI and MPI,dedicated,4,rank1_dependency_us_mean,1.661557998979938,139.85910000000004
+idle buffer / no background buffer,bg-idle,lci,dedicated,4,training_mean_us,1.000899146644275,1.1366250000000946
+LCI / MPI,bg-idle,LCI and MPI,dedicated,5,step_mean_us,1.1432865657353246,159.34406666666678
+LCI / MPI,bg-idle,LCI and MPI,dedicated,5,rank0_dependency_us_mean,1.5442945138897965,157.19346666666667
+LCI / MPI,bg-idle,LCI and MPI,dedicated,5,rank1_dependency_us_mean,1.660283034718111,140.36564166666665
+idle buffer / no background buffer,bg-idle,lci,dedicated,5,training_mean_us,1.0007010902545428,0.887758333333295
+LCI / MPI,bg-idle,LCI and MPI,dedicated,6,step_mean_us,1.1444764898716897,160.61955000000012
+LCI / MPI,bg-idle,LCI and MPI,dedicated,6,rank0_dependency_us_mean,1.5397655830014232,156.14841666666666
+LCI / MPI,bg-idle,LCI and MPI,dedicated,6,rank1_dependency_us_mean,1.6557605696586888,138.78451666666666
+idle buffer / no background buffer,bg-idle,lci,dedicated,6,training_mean_us,0.9995179304309272,-0.6108249999999771
+LCI / MPI,bg-idle,LCI and MPI,shared,1,step_mean_us,1.1312708606369468,146.11349166666673
+LCI / MPI,bg-idle,LCI and MPI,shared,1,rank0_dependency_us_mean,1.5046143328826076,145.32815833333336
+LCI / MPI,bg-idle,LCI and MPI,shared,1,rank1_dependency_us_mean,1.5972242896545685,127.31786666666667
+idle buffer / no background buffer,bg-idle,lci,shared,1,training_mean_us,1.0009044609127709,1.1340666666667403
+LCI / MPI,bg-idle,LCI and MPI,shared,2,step_mean_us,1.1321534037023258,147.06228333333343
+LCI / MPI,bg-idle,LCI and MPI,shared,2,rank0_dependency_us_mean,1.5081444416705676,146.31393333333335
+LCI / MPI,bg-idle,LCI and MPI,shared,2,rank1_dependency_us_mean,1.6034046016360126,128.43949166666667
+idle buffer / no background buffer,bg-idle,lci,shared,2,training_mean_us,1.0003630117070146,0.4556333333332532
+LCI / MPI,bg-idle,LCI and MPI,shared,3,step_mean_us,1.1321594275787648,146.92270833333328
+LCI / MPI,bg-idle,LCI and MPI,shared,3,rank0_dependency_us_mean,1.5013406549296695,144.5277916666667
+LCI / MPI,bg-idle,LCI and MPI,shared,3,rank1_dependency_us_mean,1.6008243046630786,127.6449833333333
+idle buffer / no background buffer,bg-idle,lci,shared,3,training_mean_us,1.0007825691008583,0.9808749999999691
+LCI / MPI,bg-idle,LCI and MPI,shared,4,step_mean_us,1.1357571959216741,150.9786999999999
+LCI / MPI,bg-idle,LCI and MPI,shared,4,rank0_dependency_us_mean,1.514868365221724,147.935025
+LCI / MPI,bg-idle,LCI and MPI,shared,4,rank1_dependency_us_mean,1.6121136035729315,130.12303333333332
+idle buffer / no background buffer,bg-idle,lci,shared,4,training_mean_us,1.0024935671539408,3.1311416666667355
+LCI / MPI,bg-idle,LCI and MPI,shared,5,step_mean_us,1.1320164502775545,146.94881666666652
+LCI / MPI,bg-idle,LCI and MPI,shared,5,rank0_dependency_us_mean,1.5113724571274147,147.124775
+LCI / MPI,bg-idle,LCI and MPI,shared,5,rank1_dependency_us_mean,1.5983920642857627,127.24030833333336
+idle buffer / no background buffer,bg-idle,lci,shared,5,training_mean_us,1.0002495899491755,0.3133499999999003
+LCI / MPI,bg-idle,LCI and MPI,shared,6,step_mean_us,1.1267289693870906,141.4837666666665
+LCI / MPI,bg-idle,LCI and MPI,shared,6,rank0_dependency_us_mean,1.492485628000099,142.75712500000003
+LCI / MPI,bg-idle,LCI and MPI,shared,6,rank1_dependency_us_mean,1.6020240143095794,127.73437500000003
+idle buffer / no background buffer,bg-idle,lci,shared,6,training_mean_us,0.9965693824703631,-4.315724999999929
+idle buffer / no background buffer,bg-idle,mpi,dedicated,1,training_mean_us,0.9987264029047511,-1.4130583333333107
+idle buffer / no background buffer,bg-idle,mpi,dedicated,2,training_mean_us,0.9996823653119297,-0.35228333333338924
+idle buffer / no background buffer,bg-idle,mpi,dedicated,3,training_mean_us,1.000699845236596,0.7757999999998901
+idle buffer / no background buffer,bg-idle,mpi,dedicated,4,training_mean_us,0.9991534355782405,-0.938799999999901
+idle buffer / no background buffer,bg-idle,mpi,dedicated,5,training_mean_us,1.0009524712122675,1.056091666666589
+idle buffer / no background buffer,bg-idle,mpi,dedicated,6,training_mean_us,1.000456557172048,0.5064666666667108
+idle buffer / no background buffer,bg-idle,mpi,shared,1,training_mean_us,1.0009659653637126,1.070616666666865
+idle buffer / no background buffer,bg-idle,mpi,shared,2,training_mean_us,0.9996128648543867,-0.4294833333333372
+idle buffer / no background buffer,bg-idle,mpi,shared,3,training_mean_us,0.9986721353509116,-1.4730999999999312
+idle buffer / no background buffer,bg-idle,mpi,shared,4,training_mean_us,1.0000751910991181,0.08333333333325754
+idle buffer / no background buffer,bg-idle,mpi,shared,5,training_mean_us,0.99943486656792,-0.6271750000000793
+idle buffer / no background buffer,bg-idle,mpi,shared,6,training_mean_us,1.0006807451974418,0.755866666666634
+LCI / MPI,bg-none,LCI and MPI,dedicated,1,step_mean_us,1.141246362481911,156.99625000000015
+LCI / MPI,bg-none,LCI and MPI,dedicated,1,rank0_dependency_us_mean,1.5421671794617104,155.9236166666667
+LCI / MPI,bg-none,LCI and MPI,dedicated,1,rank1_dependency_us_mean,1.6481808405941087,138.12854166666665
+LCI / MPI,bg-none,LCI and MPI,dedicated,2,step_mean_us,1.1422785658880141,158.09075833333327
+LCI / MPI,bg-none,LCI and MPI,dedicated,2,rank0_dependency_us_mean,1.5431849192861589,156.329
+LCI / MPI,bg-none,LCI and MPI,dedicated,2,rank1_dependency_us_mean,1.662665374190806,140.34583333333336
+LCI / MPI,bg-none,LCI and MPI,dedicated,3,step_mean_us,1.1422450235561852,157.96776666666665
+LCI / MPI,bg-none,LCI and MPI,dedicated,3,rank0_dependency_us_mean,1.5433900206373383,156.132875
+LCI / MPI,bg-none,LCI and MPI,dedicated,3,rank1_dependency_us_mean,1.648873414949253,138.139175
+LCI / MPI,bg-none,LCI and MPI,dedicated,4,step_mean_us,1.1412304003098517,156.95924999999988
+LCI / MPI,bg-none,LCI and MPI,dedicated,4,rank0_dependency_us_mean,1.5425094884217976,156.04625833333336
+LCI / MPI,bg-none,LCI and MPI,dedicated,4,rank1_dependency_us_mean,1.6462364809748615,137.86745
+LCI / MPI,bg-none,LCI and MPI,dedicated,5,step_mean_us,1.143827811619821,159.7720750000001
+LCI / MPI,bg-none,LCI and MPI,dedicated,5,rank0_dependency_us_mean,1.547460477645665,157.46140833333334
+LCI / MPI,bg-none,LCI and MPI,dedicated,5,rank1_dependency_us_mean,1.6610233789444246,139.746925
+LCI / MPI,bg-none,LCI and MPI,dedicated,6,step_mean_us,1.1439998508659424,160.02766666666685
+LCI / MPI,bg-none,LCI and MPI,dedicated,6,rank0_dependency_us_mean,1.5447749538272275,157.27805
+LCI / MPI,bg-none,LCI and MPI,dedicated,6,rank1_dependency_us_mean,1.6610479940952227,140.03625833333334
+LCI / MPI,bg-none,LCI and MPI,shared,1,step_mean_us,1.130914692939374,145.63867500000015
+LCI / MPI,bg-none,LCI and MPI,shared,1,rank0_dependency_us_mean,1.5038440516438893,145.08750833333335
+LCI / MPI,bg-none,LCI and MPI,shared,1,rank1_dependency_us_mean,1.6003570030704928,127.69388333333333
+LCI / MPI,bg-none,LCI and MPI,shared,2,step_mean_us,1.131329607392604,146.18865833333348
+LCI / MPI,bg-none,LCI and MPI,shared,2,rank0_dependency_us_mean,1.5013018603354416,144.35474166666665
+LCI / MPI,bg-none,LCI and MPI,shared,2,rank1_dependency_us_mean,1.6057697406299738,128.806925
+LCI / MPI,bg-none,LCI and MPI,shared,3,step_mean_us,1.1297175458436686,144.39684166666666
+LCI / MPI,bg-none,LCI and MPI,shared,3,rank0_dependency_us_mean,1.4999118175242239,144.11224999999996
+LCI / MPI,bg-none,LCI and MPI,shared,3,rank1_dependency_us_mean,1.591378868867064,126.08265
+LCI / MPI,bg-none,LCI and MPI,shared,4,step_mean_us,1.1329332329541841,147.8372750000001
+LCI / MPI,bg-none,LCI and MPI,shared,4,rank0_dependency_us_mean,1.5119977028406484,147.25135
+LCI / MPI,bg-none,LCI and MPI,shared,4,rank1_dependency_us_mean,1.6031349413085276,127.81056666666663
+LCI / MPI,bg-none,LCI and MPI,shared,5,step_mean_us,1.1312590190608471,146.1627500000002
+LCI / MPI,bg-none,LCI and MPI,shared,5,rank0_dependency_us_mean,1.5086464565307838,146.30387499999995
+LCI / MPI,bg-none,LCI and MPI,shared,5,rank1_dependency_us_mean,1.599993293636036,127.93675000000002
+LCI / MPI,bg-none,LCI and MPI,shared,6,step_mean_us,1.1328079363971881,147.96321666666654
+LCI / MPI,bg-none,LCI and MPI,shared,6,rank0_dependency_us_mean,1.5047004671635242,146.0202083333333
+LCI / MPI,bg-none,LCI and MPI,shared,6,rank1_dependency_us_mean,1.6148432555333367,130.553875
