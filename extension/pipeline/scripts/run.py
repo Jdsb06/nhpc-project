@@ -31,6 +31,7 @@ def write_json(path, data):
 
 LIBRARIES = ("lci", "mpi")
 LAYOUTS = ("shared", "dedicated")
+PILOTS = ("pilot", "background-pilot")
 
 
 def matrix(config, phase):
@@ -50,21 +51,28 @@ def matrix(config, phase):
             shuffled[i], shuffled[j] = shuffled[j], shuffled[i]
         for case, library, layout in shuffled:
             order += 1
-            yield {
+            trial = {
                 "order": order, "block": block, "case": case["name"], "kind": case["kind"],
                 "library": library, "layout": layout, "schedule": case.get("schedule", "1f1b"),
                 "mb": case["mb"], "warmup": section["warmup"], "steps": section["steps"],
-                "validate": int(phase == "pilot"),
+                "validate": int(phase in PILOTS),
                 "shape": case.get("shape", []), "compute": case.get("compute", [0] * 4),
                 "tensor": (case.get("tensor") or [4 * case["shape"][2] * case["shape"][4]] * 2),
             }
+            if "background" in case:
+                trial["background"] = case["background"]
+            yield trial
 
 
 def arguments(trial, directory):
-    return [str(directory), trial["layout"], trial["kind"], trial["schedule"],
+    args = [str(directory), trial["layout"], trial["kind"], trial["schedule"],
             str(trial["mb"]), str(trial["warmup"]), str(trial["steps"]), str(trial["validate"])] + [
                 str(number) for number in trial["tensor"] + trial["compute"]
             ] + [",".join(map(str, trial["shape"])) or "-"]
+    if "background" in trial:
+        bg = trial["background"]
+        args.extend(str(bg[key]) for key in ("activity", "source", "isolated", "messages", "bytes"))
+    return args
 
 
 def records(path, prefix):
@@ -80,7 +88,9 @@ def validate_log(directory, trial, hosts, pilot):
     threads = {(int(row["rank"]), row["role"], row["cpu"]) for row in records(log, "THREAD")}
     resources = records(log, "RESOURCE")
     validation = records(log, "VALIDATED")
-    if len(placements) != 2 or len(resources) != 4 or len(validation) != 2:
+    background = trial.get("background")
+    streams = 2 + int(background is not None)
+    if len(placements) != 2 or len(resources) != 2 * streams or len(validation) != 2:
         raise ValueError("missing rank, mapping, or correctness evidence")
     if {int(row["rank"]) for row in validation} != {0, 1}:
         raise ValueError("missing correctness evidence for a rank")
@@ -88,14 +98,24 @@ def validate_log(directory, trial, hosts, pilot):
         if (int(placement["rank"]) != rank or host.split(".")[0] != placement["host"] or
                 placement["nic_numa"] != placement["numa"] or int(placement["numa"]) < 0):
             raise ValueError("invalid physical placement or NIC-local NUMA node")
-        stage, progress = placement["cpus"].split(",")
-        if stage == progress or (rank, "stage", stage) not in threads or (rank, "progress", progress) not in threads:
+        cpus = placement["cpus"].split(",")
+        roles = ("stage", "progress", "background")[:streams]
+        if len(set(cpus)) != streams or len(cpus) != streams or any(
+                (rank, role, cpu) not in threads for role, cpu in zip(roles, cpus)):
             raise ValueError("invalid thread affinity")
         mapping = {int(row["stream"]): int(row["id"]) for row in resources if int(row["rank"]) == rank}
         dedicated = trial["layout"] == "dedicated"
-        if set(mapping) != {0, 1} or len(set(mapping.values())) != (2 if dedicated else 1):
+        if set(mapping) != set(range(streams)) or (mapping[0] != mapping[1]) != dedicated:
             raise ValueError("invalid stream resource assignment")
-        if trial["library"] == "mpi" and mapping != ({0: 1, 1: 2} if dedicated else {0: 0, 1: 0}):
+        wanted = {0: 1, 1: 2} if dedicated else {0: 0, 1: 0}
+        if background:
+            isolated = background["isolated"]
+            if isolated and mapping[2] in (mapping[0], mapping[1]):
+                raise ValueError("background resource is not isolated")
+            if not isolated and mapping[2] != mapping[background["source"]]:
+                raise ValueError("background resource does not match the selected stream")
+            wanted[2] = (3 if dedicated else 1) if isolated else wanted[background["source"]]
+        if trial["library"] == "mpi" and mapping != wanted:
             raise ValueError("unexpected MPI VCI mapping")
     if any(int(row["checked"]) != trial["validate"] for row in validation):
         raise ValueError("unexpected correctness check mode")
@@ -127,7 +147,10 @@ def launch(run, source, hosts, trial, pilot):
     executable = join(run, "bin", "pipeline_" + trial["library"])
     trial["binary_sha256"] = hashlib.sha256(read(executable, True)).hexdigest()
     env = os.environ.copy()
-    env["MPIR_CVAR_CH4_NUM_VCIS"] = "3" if trial["layout"] == "dedicated" else "1"
+    isolation = trial.get("background", {}).get("isolated", 0)
+    env["MPIR_CVAR_CH4_NUM_VCIS"] = str(1 + 2 * (trial["layout"] == "dedicated") + isolation)
+    if "background" in trial:
+        env["PIPELINE_PLACEMENT_CORES"] = "3"
     if pilot and trial["library"] == "mpi":
         env.update(UCX_LOG_LEVEL="info", UCX_LOG_FILE=join(directory, "ucx.%h.%p.log"))
     if pilot and trial["library"] == "lci":
@@ -173,13 +196,13 @@ def main():
     with open(join(args.run, "manifest.jsonl"), "w") as manifest:
         for trial in plan:
             trial.update(identity)
-            row = launch(args.run, args.source, hosts, trial, args.phase == "pilot")
+            row = launch(args.run, args.source, hosts, trial, args.phase in PILOTS)
             failures += row["status"] != "pass"
             manifest.write(json.dumps(row, sort_keys=True) + "\n")
             manifest.flush()
             print(row["id"], row["status"], row.get("error", ""))
             sys.stdout.flush()
-            if failures and args.phase == "pilot":
+            if failures and args.phase in PILOTS:
                 break
     completion = dict(mode=args.phase, trials=len(plan), finished=trial["order"], failures=failures,
                       status="fail" if failures else "pass")

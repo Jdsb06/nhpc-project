@@ -1,20 +1,22 @@
 #!/bin/bash
 set -euo pipefail
 cd "$(dirname "$0")/../../.."
-phase=${1:?Usage: submit.sh pilot|synthetic|mlp|controls [PASSED_PILOT_JOB]}
+phase=${1:?Usage: submit.sh pilot|synthetic|mlp|controls|background-pilot|background [PASSED_PILOT_JOB]}
 cluster=${PIPELINE_SSH_HOST:-nhpc}
 root=${NHPC_ROOT:-/home/student4/IMT2024022/lci-reproduction}
 first=${NHPC_FIRST:-compute01}
 second=${NHPC_SECOND:-compute02}
 pilot=${2:-}
 case "$phase" in
-  pilot) wall=00:20:00 ;;
-  synthetic|mlp|controls)
+  pilot|background-pilot) wall=00:20:00 ;;
+  synthetic|mlp|controls|background)
     wall=02:00:00
     [[ "$pilot" =~ ^[0-9]+\.[a-zA-Z0-9.-]+$ ]]
     test -s "extension/pipeline/results/processed/$pilot/audit.json"
-    python3 -c 'import json,sys; a=json.load(open(sys.argv[1])); assert a["status"] == "pass" and a["mode"] == "pilot"' \
-      "extension/pipeline/results/processed/$pilot/audit.json"
+    required_pilot=pilot
+    [[ "$phase" != background ]] || required_pilot=background-pilot
+    python3 -c 'import json,sys; a=json.load(open(sys.argv[1])); assert a["status"] == "pass" and a["mode"] == sys.argv[2]' \
+      "extension/pipeline/results/processed/$pilot/audit.json" "$required_pilot"
     ;;
   *) exit 2 ;;
 esac

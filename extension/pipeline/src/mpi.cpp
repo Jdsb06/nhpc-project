@@ -5,19 +5,33 @@ namespace pipeline {
 class Mpi final : public Transport {
     MpiTransport runtime_;
     bool dedicated_;
-    std::array<MPI_Request, 2> requests_{MPI_REQUEST_NULL, MPI_REQUEST_NULL};
+    Background background_;
+    std::array<MPI_Request, streams> requests_;
+
+    static int private_vcis(bool dedicated, const Background& background)
+    {
+        return 2 * int(dedicated) + int(background.isolated);
+    }
 
 public:
-    explicit Mpi(bool dedicated) : runtime_(dedicated, 2), dedicated_(dedicated)
+    Mpi(bool dedicated, const Background& background)
+        : runtime_(private_vcis(dedicated, background) > 0, private_vcis(dedicated, background)),
+          dedicated_(dedicated), background_(background)
     {
-        for (int stream = 0; stream < 2; ++stream) {
+        requests_.fill(MPI_REQUEST_NULL);
+        for (int stream = 0; stream < 2 + int(background.enabled()); ++stream) {
             const auto comm = runtime_.communicator(resource(stream));
             const int pool = MpiChannel(comm, 1 - rank(), stream * 64).verify_pool(rank());
             require(pool == resource(stream), "pipeline MPI setup receive VCI differs");
         }
     }
     int rank() const override { return runtime_.rank(); }
-    int resource(int stream) const override { return dedicated_ ? stream + 1 : 0; }
+    int resource(int stream) const override
+    {
+        if (stream != 2)
+            return dedicated_ ? stream + 1 : 0;
+        return background_.isolated ? private_vcis(dedicated_, background_) : resource(background_.source);
+    }
     void barrier() override { runtime_.barrier(); }
     void prepare(int, void*, size_t, int) override {}
     bool post(Transfer& task) override
@@ -55,5 +69,8 @@ public:
     void progress() override {} // Each pending request is driven by MPI_Test.
 };
 
-std::unique_ptr<Transport> connect(bool dedicated) { return std::make_unique<Mpi>(dedicated); }
+std::unique_ptr<Transport> connect(bool dedicated, const Background& background)
+{
+    return std::make_unique<Mpi>(dedicated, background);
+}
 }

@@ -608,5 +608,327 @@
         "schedule": "1f1b"
       }
     ]
+  },
+  "background-pilot": {
+    "repetitions": 1,
+    "warmup": 1,
+    "steps": 6,
+    "cases": [
+      {
+        "name": "bg-none",
+        "kind": "synth",
+        "mb": 8,
+        "tensor": [
+          65536,
+          65536
+        ],
+        "compute": [
+          50,
+          50,
+          50,
+          50
+        ],
+        "background": {
+          "activity": "none",
+          "source": 0,
+          "isolated": 0,
+          "messages": 8,
+          "bytes": 1048576
+        }
+      },
+      {
+        "name": "bg-idle",
+        "kind": "synth",
+        "mb": 8,
+        "tensor": [
+          65536,
+          65536
+        ],
+        "compute": [
+          50,
+          50,
+          50,
+          50
+        ],
+        "background": {
+          "activity": "idle",
+          "source": 0,
+          "isolated": 0,
+          "messages": 8,
+          "bytes": 1048576
+        }
+      },
+      {
+        "name": "bg-cpu",
+        "kind": "synth",
+        "mb": 8,
+        "tensor": [
+          65536,
+          65536
+        ],
+        "compute": [
+          50,
+          50,
+          50,
+          50
+        ],
+        "background": {
+          "activity": "cpu",
+          "source": 0,
+          "isolated": 0,
+          "messages": 8,
+          "bytes": 1048576
+        }
+      },
+      {
+        "name": "bg-activation-shared",
+        "kind": "synth",
+        "mb": 8,
+        "tensor": [
+          65536,
+          65536
+        ],
+        "compute": [
+          50,
+          50,
+          50,
+          50
+        ],
+        "background": {
+          "activity": "bulk",
+          "source": 0,
+          "isolated": 0,
+          "messages": 8,
+          "bytes": 1048576
+        }
+      },
+      {
+        "name": "bg-activation-isolated",
+        "kind": "synth",
+        "mb": 8,
+        "tensor": [
+          65536,
+          65536
+        ],
+        "compute": [
+          50,
+          50,
+          50,
+          50
+        ],
+        "background": {
+          "activity": "bulk",
+          "source": 0,
+          "isolated": 1,
+          "messages": 8,
+          "bytes": 1048576
+        }
+      },
+      {
+        "name": "bg-gradient-shared",
+        "kind": "synth",
+        "mb": 8,
+        "tensor": [
+          65536,
+          65536
+        ],
+        "compute": [
+          50,
+          50,
+          50,
+          50
+        ],
+        "background": {
+          "activity": "bulk",
+          "source": 1,
+          "isolated": 0,
+          "messages": 8,
+          "bytes": 1048576
+        }
+      },
+      {
+        "name": "bg-gradient-isolated",
+        "kind": "synth",
+        "mb": 8,
+        "tensor": [
+          65536,
+          65536
+        ],
+        "compute": [
+          50,
+          50,
+          50,
+          50
+        ],
+        "background": {
+          "activity": "bulk",
+          "source": 1,
+          "isolated": 1,
+          "messages": 8,
+          "bytes": 1048576
+        }
+      }
+    ]
+  },
+  "background": {
+    "repetitions": 6,
+    "warmup": 15,
+    "steps": 120,
+    "cases": [
+      {
+        "name": "bg-none",
+        "kind": "synth",
+        "mb": 8,
+        "tensor": [
+          65536,
+          65536
+        ],
+        "compute": [
+          50,
+          50,
+          50,
+          50
+        ],
+        "background": {
+          "activity": "none",
+          "source": 0,
+          "isolated": 0,
+          "messages": 8,
+          "bytes": 1048576
+        }
+      },
+      {
+        "name": "bg-idle",
+        "kind": "synth",
+        "mb": 8,
+        "tensor": [
+          65536,
+          65536
+        ],
+        "compute": [
+          50,
+          50,
+          50,
+          50
+        ],
+        "background": {
+          "activity": "idle",
+          "source": 0,
+          "isolated": 0,
+          "messages": 8,
+          "bytes": 1048576
+        }
+      },
+      {
+        "name": "bg-cpu",
+        "kind": "synth",
+        "mb": 8,
+        "tensor": [
+          65536,
+          65536
+        ],
+        "compute": [
+          50,
+          50,
+          50,
+          50
+        ],
+        "background": {
+          "activity": "cpu",
+          "source": 0,
+          "isolated": 0,
+          "messages": 8,
+          "bytes": 1048576
+        }
+      },
+      {
+        "name": "bg-activation-shared",
+        "kind": "synth",
+        "mb": 8,
+        "tensor": [
+          65536,
+          65536
+        ],
+        "compute": [
+          50,
+          50,
+          50,
+          50
+        ],
+        "background": {
+          "activity": "bulk",
+          "source": 0,
+          "isolated": 0,
+          "messages": 8,
+          "bytes": 1048576
+        }
+      },
+      {
+        "name": "bg-activation-isolated",
+        "kind": "synth",
+        "mb": 8,
+        "tensor": [
+          65536,
+          65536
+        ],
+        "compute": [
+          50,
+          50,
+          50,
+          50
+        ],
+        "background": {
+          "activity": "bulk",
+          "source": 0,
+          "isolated": 1,
+          "messages": 8,
+          "bytes": 1048576
+        }
+      },
+      {
+        "name": "bg-gradient-shared",
+        "kind": "synth",
+        "mb": 8,
+        "tensor": [
+          65536,
+          65536
+        ],
+        "compute": [
+          50,
+          50,
+          50,
+          50
+        ],
+        "background": {
+          "activity": "bulk",
+          "source": 1,
+          "isolated": 0,
+          "messages": 8,
+          "bytes": 1048576
+        }
+      },
+      {
+        "name": "bg-gradient-isolated",
+        "kind": "synth",
+        "mb": 8,
+        "tensor": [
+          65536,
+          65536
+        ],
+        "compute": [
+          50,
+          50,
+          50,
+          50
+        ],
+        "background": {
+          "activity": "bulk",
+          "source": 1,
+          "isolated": 1,
+          "messages": 8,
+          "bytes": 1048576
+        }
+      }
+    ]
   }
 }

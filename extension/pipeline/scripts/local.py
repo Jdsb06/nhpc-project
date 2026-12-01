@@ -12,23 +12,29 @@ from run import arguments, matrix
 
 def launch(executable, output, trial, timeout=20):
     cpus = sorted(os.sched_getaffinity(0))
-    if len(cpus) < 2:
-        raise RuntimeError("local test requires at least two allowed logical CPUs")
+    ncpus = 2 + int("background" in trial)
+    if len(cpus) < ncpus:
+        raise RuntimeError("not enough local logical CPUs")
     output.mkdir(parents=True)
     processes = []
     logs = []
     sockets = socket.socketpair()
+    background = socket.socketpair() if trial.get("background", {}).get("activity") == "bulk" else ()
     try:
         for rank, endpoint in enumerate(sockets):
             fd = endpoint.fileno()
-            pair = cpus[2 * rank:2 * rank + 2] if len(cpus) >= 4 else cpus[:2][::(1 - 2 * rank)]
+            pair = [cpus[(rank * ncpus + i) % len(cpus)] for i in range(ncpus)]
             env = dict(os.environ, PIPELINE_LOCAL_RANK=str(rank), PIPELINE_LOCAL_FD=str(fd),
                        NHPC_CPU_LIST=",".join(map(str, pair)))
+            fds = [fd]
+            if background:
+                fds.append(background[rank].fileno())
+                env["PIPELINE_LOCAL_BACKGROUND_FD"] = str(fds[-1])
             log = (output / ("rank{}.log".format(rank))).open("wb")
             logs.append(log)
             processes.append(subprocess.Popen([str(executable.resolve())] + arguments(trial, output),
-                                              pass_fds=(fd,), env=env, stdout=log, stderr=log))
-        for endpoint in sockets:
+                                              pass_fds=tuple(fds), env=env, stdout=log, stderr=log))
+        for endpoint in sockets + background:
             endpoint.close()
         deadline = time.monotonic() + timeout
         for process in processes:
@@ -40,7 +46,7 @@ def launch(executable, output, trial, timeout=20):
             if process.poll() is None:
                 process.kill()
                 process.wait()
-        for endpoint in sockets:
+        for endpoint in sockets + background:
             endpoint.close()
         for log in logs:
             log.close()

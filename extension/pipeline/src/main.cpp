@@ -1,3 +1,4 @@
+#include "background.hpp"
 #include "model.hpp"
 #include "schedule.hpp"
 
@@ -12,14 +13,15 @@ struct Options {
     std::array<int, 2> bytes;
     std::array<int, 4> compute;
     Shape shape{};
+    Background background{};
     std::string kind, output;
 };
 
 Options options(int argc, char** argv)
 {
-    require(argc == 16, "usage: binary out shared|dedicated synth|mlp|unidir|bidir 1f1b|serial "
+    require(argc == 16 || argc == 21, "usage: binary out shared|dedicated synth|mlp|unidir|bidir 1f1b|serial "
                         "microbatches warmup steps validate tensorA tensorG fA bA fB bB "
-                        "input,hidden,boundary,output,samples");
+                        "input,hidden,boundary,output,samples [background-mode sender isolate messages bytes]");
     Options opt{};
     opt.output = argv[1];
     const std::string layout = argv[2], schedule_name = argv[4];
@@ -58,6 +60,20 @@ Options options(int argc, char** argv)
         require(std::all_of(opt.compute.begin(), opt.compute.end(), [](int x) { return x == 0; }),
                 "MLP compute durations must be zero");
     }
+    if (argc == 21) {
+        const std::string activity = argv[16];
+        const std::vector<std::string> names{"disabled", "none", "idle", "cpu", "bulk"};
+        const auto match = std::find(names.begin() + 1, names.end(), activity);
+        require(match != names.end(), "unknown background activity");
+        opt.background.activity = static_cast<Background::Activity>(match - names.begin());
+        opt.background.source = number(argv[17], 0, 1);
+        opt.background.isolated = number(argv[18], 0, 1);
+        opt.background.messages = number(argv[19], 1, 16);
+        opt.background.bytes = number(argv[20], 8, 4 * 1024 * 1024);
+        require(opt.background.bytes % sizeof(float) == 0 && (!opt.background.isolated || opt.background.transfers()),
+                "invalid background buffer or isolation");
+        require(opt.kind == "synth", "background suite uses the synthetic pipeline");
+    }
     require((uint64_t(opt.bytes[0]) + opt.bytes[1]) * opt.microbatches <= 256 * 1024 * 1024,
             "pipeline tensor storage exceeds 256 MiB per rank");
     return opt;
@@ -73,14 +89,15 @@ struct Event {
 struct Step {
     uint64_t elapsed, compute, sync, update, progress, polls;
     double loss;
+    uint64_t training, background_active, background_iterations;
 };
 
 class Pump {
     Transport& transport_;
-    std::array<std::unique_ptr<Transfer[]>, 2>& tasks_;
-    std::array<int, 2> counts_;
+    std::array<std::unique_ptr<Transfer[]>, streams>& tasks_;
+    std::array<int, streams> counts_;
     int cpu_;
-    std::atomic<int> epoch_{0}, done_{0};
+    std::atomic<int> epoch_{0}, done_{0}, pipeline_done_{0};
     uint64_t progress_ns_ = 0, cycles_ = 0;
     std::thread worker_;
 
@@ -95,11 +112,12 @@ class Pump {
             if (epoch < 0)
                 return;
             progress_ns_ = cycles_ = 0;
-            std::array<int, 2> next{};
+            std::array<int, streams> next{};
+            bool pipeline_signaled = false;
             while (next != counts_) {
                 const auto begin = now_ns();
                 bool work = false;
-                for (int stream = 0; stream < 2; ++stream) {
+                for (int stream = 0; stream < streams; ++stream) {
                     if (next[stream] == counts_[stream])
                         continue;
                     auto& task = tasks_[stream][next[stream]];
@@ -123,6 +141,10 @@ class Pump {
                         }
                     }
                 }
+                if (!pipeline_signaled && next[0] == counts_[0] && next[1] == counts_[1]) {
+                    pipeline_done_.store(epoch, std::memory_order_release);
+                    pipeline_signaled = true;
+                }
                 if (work) {
                     transport_.progress();
                     progress_ns_ += now_ns() - begin;
@@ -136,8 +158,8 @@ class Pump {
     }
 
 public:
-    Pump(Transport& transport, std::array<std::unique_ptr<Transfer[]>, 2>& tasks,
-         std::array<int, 2> counts, int cpu)
+    Pump(Transport& transport, std::array<std::unique_ptr<Transfer[]>, streams>& tasks,
+         std::array<int, streams> counts, int cpu)
         : transport_(transport), tasks_(tasks), counts_(counts), cpu_(cpu), worker_(&Pump::run, this) {}
     ~Pump()
     {
@@ -148,6 +170,11 @@ public:
     void finish(int step)
     {
         while (done_.load(std::memory_order_acquire) != step + 1)
+            _mm_pause();
+    }
+    void finish_pipeline(int step)
+    {
+        while (pipeline_done_.load(std::memory_order_acquire) != step + 1)
             _mm_pause();
     }
     uint64_t progress_ns() const { return progress_ns_; }
@@ -178,38 +205,44 @@ const char* phase(Phase item)
     return "steady";
 }
 
-void run(const Options& opt, Transport& net, int progress_cpu)
+void run(const Options& opt, Transport& net, const std::vector<int>& cpus)
 {
     const int rank = net.rank(), count = opt.microbatches;
     const bool diagnostic = opt.kind == "unidir" || opt.kind == "bidir";
-    const std::array<int, 2> counts{count, opt.kind == "unidir" ? 0 : count};
-    std::array<std::unique_ptr<Transfer[]>, 2> tasks;
-    std::array<std::vector<float>, 2> slabs;
+    const auto bg = opt.background;
+    const std::array<int, streams> counts{count, opt.kind == "unidir" ? 0 : count,
+                                         bg.transfers() ? bg.messages : 0};
+    const std::array<int, streams> bytes{opt.bytes[0], opt.bytes[1], bg.bytes};
+    std::array<std::unique_ptr<Transfer[]>, streams> tasks;
+    std::array<std::vector<float>, streams> slabs;
     const auto actions = schedule(rank, count, opt.serialized);
     std::vector<Timing> action_timings(actions.size());
     std::unique_ptr<Stage> model;
     if (opt.mlp)
         model = std::make_unique<Stage>(rank, opt.shape, count, opt.validate);
-    for (int stream = 0; stream < 2; ++stream) {
+    for (int stream = 0; stream < 2 + int(bg.enabled()); ++stream) {
         auto& slab = slabs[stream];
-        slab.resize(size_t(count) * opt.bytes[stream] / sizeof(float));
-        if (!model && rank == stream)
+        const int sender = stream == 2 ? bg.source : stream;
+        const int slots = stream == 2 ? (bg.activity == Background::none ? 0 : bg.messages) : count;
+        slab.resize(size_t(slots) * bytes[stream] / sizeof(float));
+        if (!model && !slab.empty() && rank == sender)
             std::memset(slab.data(), 0x57 + stream, slab.size() * sizeof(float));
-        net.prepare(stream, slab.data(), slab.size() * sizeof(float), opt.bytes[stream]);
-        tasks[stream] = std::make_unique<Transfer[]>(count);
-        for (int mb = 0; mb < count; ++mb) {
+        if (!slab.empty())
+            net.prepare(stream, slab.data(), slab.size() * sizeof(float), bytes[stream]);
+        tasks[stream] = std::make_unique<Transfer[]>(counts[stream]);
+        for (int mb = 0; mb < counts[stream]; ++mb) {
             auto& task = tasks[stream][mb];
-            task.buffer = slab.data() + mb * (opt.bytes[stream] / sizeof(float));
-            task.bytes = opt.bytes[stream];
+            task.buffer = slab.data() + mb * (bytes[stream] / sizeof(float));
+            task.bytes = bytes[stream];
             task.stream = stream;
             task.tag = 64 * stream + mb;
-            task.receive = rank != stream;
+            task.receive = rank != sender;
         }
         std::fprintf(stderr, "RESOURCE rank=%d stream=%d id=%d\n", rank, stream, net.resource(stream));
     }
 
-    const auto seq = [count](int stream, int step, int mb) {
-        return (uint64_t(0x398a42 + stream) << 32) | (uint64_t(step) * count + mb);
+    const auto seq = [](int stream, int step, int mb) {
+        return (uint64_t(0x398a42 + stream) << 32) | (uint64_t(step) * 32 + mb);
     };
     const auto ready = [&](int stream, int mb, int step) {
         auto& task = tasks[stream][mb];
@@ -239,17 +272,31 @@ void run(const Options& opt, Transport& net, int progress_cpu)
     const std::string prefix = opt.output + "/rank" + std::to_string(rank);
     std::ofstream steps(prefix + "-steps.csv"), events(prefix + "-events.csv");
     require(steps && events, "cannot open output");
-    steps << "step,elapsed,compute,sync,update,progress,polls,loss\n" << std::setprecision(10);
+    steps << "step,elapsed,compute,sync,update,progress,polls,loss,training,background_active,background_iterations\n"
+          << std::setprecision(10);
     events << "step,kind,phase,mb,stream,ready,start,end,retries\n";
-    const size_t communications = counts[0] + counts[1];
+    const size_t communications = counts[0] + counts[1] + counts[2];
     const size_t per_step = communications + (diagnostic ? 0 : actions.size());
     std::vector<Step> step_records(opt.steps);
     std::vector<Event> event_records(size_t(opt.steps) * per_step);
     {
-        Pump pump(net, tasks, counts, progress_cpu);
+        Pump pump(net, tasks, counts, cpus[1]);
+        std::unique_ptr<BackgroundWorker> worker;
+        if (bg.enabled()) {
+            worker = std::make_unique<BackgroundWorker>(bg, cpus[2], rank, [&](int step) {
+                for (int mb = 0; mb < counts[2]; ++mb)
+                    ready(2, mb, step);
+                for (int mb = 0; mb < counts[2]; ++mb) {
+                    if (tasks[2][mb].receive)
+                        consume(2, mb, step);
+                    else
+                        wait(tasks[2][mb]);
+                }
+            });
+        }
         net.barrier();
         for (int step = 0; step < opt.warmup + opt.steps; ++step) {
-            for (int stream = 0; stream < 2; ++stream)
+            for (int stream = 0; stream < streams; ++stream)
                 for (int mb = 0; mb < counts[stream]; ++mb) {
                     auto& task = tasks[stream][mb];
                     task.state.store(Transfer::empty, std::memory_order_relaxed);
@@ -259,6 +306,8 @@ void run(const Options& opt, Transport& net, int progress_cpu)
                 model->begin(step);
             const uint64_t begin = now_ns();
             pump.start(step);
+            if (worker)
+                worker->start(step);
             uint64_t compute = 0;
             if (diagnostic) {
                 for (int mb = 0; mb < count; ++mb) {
@@ -311,10 +360,19 @@ void run(const Options& opt, Transport& net, int progress_cpu)
                     }
                 }
             }
-            pump.finish(step);
+            if (worker)
+                pump.finish_pipeline(step);
+            else
+                pump.finish(step);
             const uint64_t update = now_ns();
             if (model)
                 model->finish();
+            const uint64_t training = now_ns();
+            if (worker) {
+                worker->finish_training();
+                worker->finish_step(step);
+                pump.finish(step);
+            }
             const uint64_t sync = now_ns();
             net.barrier();
             const uint64_t end = now_ns();
@@ -322,10 +380,11 @@ void run(const Options& opt, Transport& net, int progress_cpu)
             if (step < opt.warmup)
                 continue;
             const int measured = step - opt.warmup;
-            step_records[measured] = {end - begin, compute, end - sync, sync - update,
-                pump.progress_ns(), pump.cycles(), model ? model->loss : 0};
+            step_records[measured] = {end - begin, compute, end - sync, training - update,
+                pump.progress_ns(), pump.cycles(), model ? model->loss : 0, training - begin,
+                worker ? worker->active_ns() : 0, worker ? worker->iterations() : 0};
             auto* event = event_records.data() + measured * per_step;
-            for (int stream = 0; stream < 2; ++stream)
+            for (int stream = 0; stream < streams; ++stream)
                 for (int mb = 0; mb < counts[stream]; ++mb) {
                     const auto& task = tasks[stream][mb];
                     *event++ = {{task.ready_ns - begin, task.post_ns - begin, task.end_ns - begin},
@@ -340,15 +399,16 @@ void run(const Options& opt, Transport& net, int progress_cpu)
     for (int measured = 0; measured < opt.steps; ++measured) {
         const auto& step = step_records[measured];
         steps << measured << ',' << step.elapsed << ',' << step.compute << ',' << step.sync
-              << ',' << step.update << ',' << step.progress << ',' << step.polls << ',' << step.loss << '\n';
+              << ',' << step.update << ',' << step.progress << ',' << step.polls << ',' << step.loss
+              << ',' << step.training << ',' << step.background_active << ',' << step.background_iterations << '\n';
         const auto* event = event_records.data() + measured * per_step;
         const auto write_timing = [&events](const Event& value) {
             events << value.timing.begin << ',' << value.timing.start << ',' << value.timing.end
                    << ',' << value.retries << '\n';
         };
-        for (int stream = 0; stream < 2; ++stream)
+        for (int stream = 0; stream < streams; ++stream)
             for (int mb = 0; mb < counts[stream]; ++mb) {
-                events << measured << ',' << (rank != stream ? "recv" : "send") << ",-," << mb
+                events << measured << ',' << (tasks[stream][mb].receive ? "recv" : "send") << ",-," << mb
                        << ',' << stream << ',';
                 write_timing(*event++);
             }
@@ -375,9 +435,9 @@ int main(int argc, char** argv)
 {
     const auto opt = pipeline::options(argc, argv);
     const auto cpus = placement();
-    require(cpus.size() >= 2, "pipeline needs two distinct allowed CPUs");
+    require(cpus.size() >= size_t(2 + int(opt.background.enabled())), "insufficient distinct allowed CPUs");
     pin_cpu(cpus[0]);
-    auto net = pipeline::connect(opt.dedicated);
+    auto net = pipeline::connect(opt.dedicated, opt.background);
     std::fprintf(stderr, "THREAD rank=%d role=stage cpu=%d\n", net->rank(), sched_getcpu());
-    pipeline::run(opt, *net, cpus[1]);
+    pipeline::run(opt, *net, cpus);
 }

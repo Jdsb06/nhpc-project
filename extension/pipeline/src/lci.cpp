@@ -4,26 +4,37 @@
 namespace pipeline {
 class Lci final : public Transport {
     std::vector<lci::device_t> devices_;
-    std::array<lci::comp_t, 2> queues_;
-    std::array<lci::mr_t, 2> registration_;
+    bool dedicated_;
+    Background background_;
+    std::array<lci::comp_t, streams> queues_;
+    std::array<lci::mr_t, streams> registration_;
 
-    lci::device_t device(int stream) const { return devices_[devices_.size() == 2 ? stream : 0]; }
+    size_t device_index(int stream) const
+    {
+        if (stream != 2)
+            return dedicated_ ? stream : 0;
+        return background_.isolated ? devices_.size() - 1 : device_index(background_.source);
+    }
+    lci::device_t device(int stream) const { return devices_[device_index(stream)]; }
 
 public:
-    explicit Lci(bool dedicated)
+    Lci(bool dedicated, const Background& background)
+        : dedicated_(dedicated), background_(background)
     {
         lci::g_runtime_init_x().alloc_default_device(false)();
         require(lci::get_rank_n() == 2, "need two LCI ranks");
-        for (int i = 0; i < (dedicated ? 2 : 1); ++i)
+        for (int i = 0; i < 1 + int(dedicated) + int(background.isolated); ++i)
             devices_.push_back(lci::alloc_device());
-        require(!dedicated || resource(0) != resource(1), "duplicate LCI device UID");
-        for (auto& queue : queues_)
-            queue = lci::alloc_cq();
+        for (size_t i = 0; i < devices_.size(); ++i)
+            for (size_t j = 0; j < i; ++j)
+                require(devices_[i].get_attr_uid() != devices_[j].get_attr_uid(), "duplicate device UID");
+        for (int stream = 0; stream < 2 + int(background.enabled()); ++stream)
+            queues_[stream] = lci::alloc_cq();
     }
     ~Lci() override
     {
-        for (auto& queue : queues_)
-            lci::free_comp(&queue);
+        for (int stream = 0; stream < 2 + int(background_.enabled()); ++stream)
+            lci::free_comp(&queues_[stream]);
         for (auto it = devices_.rbegin(); it != devices_.rend(); ++it)
             lci::free_device(&*it);
         lci::g_runtime_fina();
@@ -80,5 +91,8 @@ public:
     }
 };
 
-std::unique_ptr<Transport> connect(bool dedicated) { return std::make_unique<Lci>(dedicated); }
+std::unique_ptr<Transport> connect(bool dedicated, const Background& background)
+{
+    return std::make_unique<Lci>(dedicated, background);
+}
 }

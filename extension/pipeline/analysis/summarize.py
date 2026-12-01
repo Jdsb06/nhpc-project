@@ -15,7 +15,7 @@ from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from run import matrix, records, validate_log  # noqa: E402
+from run import PILOTS, matrix, records, validate_log  # noqa: E402
 
 
 def load_csv(directory, name):
@@ -72,6 +72,12 @@ def expected_actions(rank, count, schedule):
 def timing_metrics(directory, trial, rank):
     count = trial["mb"]
     diagnostic = trial["kind"] in ("unidir", "bidir")
+    background = trial.get("background", {})
+    counts = {0: count}
+    if trial["kind"] != "unidir":
+        counts[1] = count
+    if background.get("activity") == "bulk":
+        counts[2] = background["messages"]
     steps = load_csv(directory, "rank{}-steps".format(rank))
     events = load_csv(directory, "rank{}-events".format(rank))
     by_step = defaultdict(list)
@@ -82,37 +88,55 @@ def timing_metrics(directory, trial, rank):
     delays = defaultdict(list)
     means = defaultdict(list)
     loss = []
-    time_values = []
+    time_values, training_values = [], []
     for step, row in enumerate(steps):
         check(int(row["step"]) == step, "step sequence differs")
         elapsed, compute, sync, update, progress, polls = (
             int(row[key]) for key in ("elapsed", "compute", "sync", "update", "progress", "polls"))
+        training = int(row.get("training", elapsed))
+        background_active = int(row.get("background_active", 0))
+        background_iterations = int(row.get("background_iterations", 0))
         loss.append(float(row["loss"]))
         check(elapsed > 0 and min(compute, sync, update, progress) >= 0 and polls > 0 and
               compute + sync + update <= elapsed and progress <= elapsed and
               math.isfinite(loss[-1]) and loss[-1] >= 0, "invalid timing or loss record")
         time_values.append(elapsed)
+        training_values.append(training)
+        if background:
+            check(0 < training <= elapsed - sync and background_active >= 0 and background_iterations >= 0,
+                  "invalid background or training timing")
+            activity = background["activity"]
+            if activity in ("none", "idle"):
+                check(background_active == background_iterations == 0, "passive worker executed activity")
+            if activity == "bulk":
+                check(background_active > 0 and background_iterations == 0, "invalid bulk worker activity")
+            means["background_active_us"].append(background_active / 1000)
+            means["background_iterations"].append(background_iterations)
+            means["background_drain_us"].append((elapsed - sync - training) / 1000)
         actions, transfers = [], {}
         retries = 0
         for event in by_step[step]:
             start, end, ready, mb, retry = (int(event[key]) for key in
                                            ("start", "end", "ready", "mb", "retries"))
-            check(0 <= ready <= start <= end <= elapsed and 0 <= mb < count and retry >= 0,
+            check(0 <= ready <= start <= end <= elapsed and 0 <= mb and retry >= 0,
                   "invalid event timing or microbatch")
             kind = event["kind"]
             if kind in ("F", "B"):
                 actions.append((kind, mb, event["phase"], ready, start, end))
             else:
                 stream = int(event["stream"])
-                check(stream in (0, 1) and kind == ("send" if rank == stream else "recv") and
+                sender = background["source"] if stream == 2 else stream
+                check(stream in counts and mb < counts[stream] and
+                      kind == ("send" if rank == sender else "recv") and
                       (stream, mb) not in transfers, "invalid or duplicate transfer")
+                if background and stream != 2:
+                    check(end <= training, "pipeline transfer remained incomplete at training end")
                 transfers[stream, mb] = (ready, start, end)
-                channel = ("activation" if stream == 0 else "gradient") + "_" + kind
+                channel = ("activation", "gradient", "background")[stream] + "_" + kind
                 delays[channel].append((end - start) / 1000)
                 delays[channel + "_dispatch"].append((start - ready) / 1000)
                 retries += retry
-        streams = range(1 if trial["kind"] == "unidir" else 2)
-        check(set(transfers) == {(stream, mb) for stream in streams for mb in range(count)},
+        check(set(transfers) == {(stream, mb) for stream, limit in counts.items() for mb in range(limit)},
               "missing transfer")
         expected = [] if diagnostic else expected_actions(rank, count, trial["schedule"])
         check([entry[:3] for entry in actions] == expected, "pipeline ordering differs")
@@ -138,18 +162,28 @@ def timing_metrics(directory, trial, rank):
         check(sum(end - start for start, end in computation) == compute and
               waits + compute + sync + update <= elapsed, "inconsistent stage duration breakdown")
         flight = []
-        for stream in streams:
-            stream_intervals = [transfers[stream, mb][1:] for mb in range(count)]
+        for stream, limit in counts.items():
+            stream_intervals = [transfers[stream, mb][1:] for mb in range(limit)]
             check(all(left[1] <= right[0] for left, right in zip(stream_intervals, stream_intervals[1:])),
                   "stream exceeds one outstanding request")
             flight.append(stream_intervals)
-        both = intersect(*flight) if len(flight) == 2 else 0
-        any_flight = union(itertools.chain.from_iterable(flight))
+        both = intersect(*flight[:2]) if len(flight) >= 2 else 0
+        any_flight = union(itertools.chain.from_iterable(flight[:2]))
+        if 2 in counts:
+            background_flight = flight[2]
+            bg_overlap = intersect(any_flight, background_flight)
+            triple = intersect(union([(max(a, c), min(b, d)) for a, b in flight[0]
+                                     for c, d in flight[1] if max(a, c) < min(b, d)]),
+                               background_flight)
+            means["background_pipeline_overlap_us"].append(bg_overlap / 1000)
+            means["background_training_overlap_us"].append(intersect([(0, training)], background_flight) / 1000)
+        else:
+            bg_overlap = triple = 0
         active = sum(end - start for start, end in any_flight)
         compute_overlap = intersect(computation, any_flight)
         means["duplex_us"].append(both / 1000)
         means["duplex_steps"].append(int(both > 0))
-        means["outstanding_max"].append(2 if both > 0 else 1)
+        means["outstanding_max"].append(3 if triple > 0 else 2 if both > 0 or bg_overlap > 0 else 1)
         means["api_active_us"].append(active / 1000)
         means["compute_overlap_us"].append(compute_overlap / 1000)
         means["compute_overlap_steps"].append(int(compute_overlap > 0))
@@ -164,12 +198,16 @@ def timing_metrics(directory, trial, rank):
         means["post_retries"].append(retries)
         for phase in ("warmup", "steady", "drain"):
             means[phase + "_action_us"].append(phase_times[phase] / 1000)
+    if background.get("activity") == "cpu":
+        check(any(means["background_iterations"]), "CPU-only worker never executed")
+    if 2 in counts:
+        check(any(means["background_training_overlap_us"]), "bulk traffic never overlapped training")
     metrics = {"rank{}_{}_mean".format(rank, key): statistics.mean(values)
                for key, values in means.items()}
     for key, values in delays.items():
         metrics.update({"rank{}_{}_{}".format(rank, key, suffix): value
                         for suffix, value in quantiles(values).items()})
-    return time_values, metrics, loss
+    return time_values, metrics, loss, training_values
 
 
 def quantiles(values):
@@ -183,8 +221,8 @@ def quantiles(values):
 
 def single_launch(run, trial):
     directory = run / "trials" / trial["id"]
-    first, metrics_a, _ = timing_metrics(directory, trial, 0)
-    second, metrics_b, losses = timing_metrics(directory, trial, 1)
+    first, metrics_a, _, train_a = timing_metrics(directory, trial, 0)
+    second, metrics_b, losses, train_b = timing_metrics(directory, trial, 1)
     # The two local durations each end at the intra-step synchronization. The
     # launch reports the larger of the local elapsed durations for each step.
     seconds = [max(a, b) / 1e9 for a, b in zip(first, second)]
@@ -202,6 +240,13 @@ def single_launch(run, trial):
         "activation_payload_gbps": batch_rate * trial["tensor"][0] * 8 / 1e9,
     }
     result.update({"step_" + key: value for key, value in quantiles(step_us).items()})
+    if "background" in trial:
+        bg = trial["background"]
+        training_us = [max(a, b) / 1000 for a, b in zip(train_a, train_b)]
+        result.update(training_mean_us=statistics.mean(training_us), background_activity=bg["activity"],
+                      background_source=bg["source"], background_isolated=bg["isolated"])
+        if bg["activity"] == "bulk":
+            result["background_payload_gbps"] = len(seconds) * bg["bytes"] * bg["messages"] * 8 / total / 1e9
     if trial["kind"] != "unidir":
         result["gradient_payload_gbps"] = batch_rate * trial["tensor"][1] * 8 / 1e9
     if samples is not None:
@@ -218,9 +263,10 @@ def aggregate(launches):
     for row in launches:
         groups[row["case"], row["library"], row["layout"]].append(row)
     conditions = []
-    fields = ("case", "kind", "library", "layout", "tensor_a", "tensor_g", "mb", "compute", "schedule")
+    fields = ("case", "kind", "library", "layout", "tensor_a", "tensor_g", "mb", "compute", "schedule",
+              "background_activity", "background_source", "background_isolated")
     for _, rows in sorted(groups.items()):
-        result = {key: rows[0][key] for key in fields}
+        result = {key: rows[0][key] for key in fields if key in rows[0]}
         result["launches"] = len(rows)
         for key, value in rows[0].items():
             if key in fields or key in ("block", "steps") or not isinstance(value, (int, float)):
@@ -235,7 +281,7 @@ def aggregate(launches):
 def compare(launches):
     index = {(row["case"], row["library"], row["block"], row["layout"]): row for row in launches}
     pairs = []
-    keys = ("step_mean_us", "rank0_dependency_us_mean", "rank1_dependency_us_mean",
+    keys = ("step_mean_us", "training_mean_us", "rank0_dependency_us_mean", "rank1_dependency_us_mean",
             "rank0_activation_send_p95_us", "rank1_gradient_send_p95_us",
             "rank0_activation_send_p99_us", "rank1_gradient_send_p99_us")
     for (case, library, block, layout), shared in sorted(index.items()):
@@ -295,10 +341,13 @@ def audit(run, output, pilot=None):
     provenance = json.loads((run / "provenance.json").read_text())
     hashes = {Path(path).name: digest for digest, path in
               (line.split() for line in (run / "binary.sha256").read_text().splitlines())}
-    if phase != "pilot":
-        check(pilot is not None and pilot["status"] == "pass" and pilot["mode"] == "pilot" and
+    if phase not in PILOTS:
+        pilot_mode = "background-pilot" if phase == "background" else "pilot"
+        check(pilot is not None and pilot["status"] == "pass" and pilot["mode"] == pilot_mode and
               pilot["job_id"] == provenance["pilot"] and pilot["nodes"] == hosts,
               "missing audited pilot on the same nodes")
+        check(all(hashes[key] == pilot["binary_sha256"][key] for key in ("pipeline_lci", "pipeline_mpi")),
+              "campaign backend binaries differ from the audited pilot")
     old_device = os.environ.get("UCX_NET_DEVICES")
     try:
         launches = []
@@ -311,7 +360,7 @@ def audit(run, output, pilot=None):
                   "trial metadata or binary identity differs")
             directory = run / "trials" / trial["id"]
             os.environ["UCX_NET_DEVICES"] = trial["environment"]["UCX_NET_DEVICES"]
-            validate_log(directory, {**trial, "compressed": phase != "pilot"}, hosts, phase == "pilot")
+            validate_log(directory, {**trial, "compressed": phase not in PILOTS}, hosts, phase in PILOTS)
             for placement in records(directory / "rank.log", "PLACEMENT"):
                 rank = placement["rank"]
                 check(fixation.setdefault(rank, placement) == placement, "CPU placement changed between trials")

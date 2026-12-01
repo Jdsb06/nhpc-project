@@ -20,7 +20,7 @@ int main()
                         assert(action.microbatch == backwards++);
                         assert(backwards <= forwards);
                     }
-                    if (!serialized && count > 1 && count <= 8 && count != 1)
+                    if (!serialized && count > 1 && count <= 8)
                         std::printf("%d,%d,%s,%d,%s\n", count, rank,
                             action.pass == Pass::forward ? "F" : "B", action.microbatch,
                             action.phase == Phase::warmup ? "warmup" :
