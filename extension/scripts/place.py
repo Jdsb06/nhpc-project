@@ -25,12 +25,13 @@ for line in subprocess.check_output(['lscpu', '-p=CPU,CORE,SOCKET,NODE']).decode
     cpu, core, socket, numa = (int(field) for field in line.split(','))
     if mask[cpu // 8] & (1 << (cpu % 8)) and (nic_numa < 0 or numa == nic_numa):
         sockets.setdefault((socket, numa), {}).setdefault(core, cpu)
-eligible = [key for key in sorted(sockets) if len(sockets[key]) >= 9]
+required = int(os.environ.get('PIPELINE_PLACEMENT_CORES', '9'))
+eligible = [key for key in sorted(sockets) if len(sockets[key]) >= required]
 if not eligible:
-    raise SystemExit('need nine allowed physical cores on one NIC-local socket')
+    raise SystemExit('need {} allowed physical cores on one NIC-local socket'.format(required))
 socket, numa = eligible[0]
 cores = sockets[(socket, numa)]
-cpus = [cores[core] for core in sorted(cores)[:9]]
+cpus = [cores[core] for core in sorted(cores)[:required]]
 os.environ['NHPC_CPU_LIST'] = ','.join(map(str, cpus))
 print('PLACEMENT rank={} host={} nic={} nic_numa={} socket={} numa={} cpus={}'.format(
     rank, host, device, nic_numa, socket, numa, os.environ['NHPC_CPU_LIST']), file=sys.stderr)
