@@ -1,6 +1,9 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python
 """Launch independently pinned two-rank jobs within a PBS allocation."""
+from __future__ import print_function
+
 import argparse
+import glob
 import gzip
 import hashlib
 import json
@@ -9,8 +12,22 @@ import random
 import re
 import shutil
 import subprocess
+import sys
 import time
-from pathlib import Path
+from os.path import join
+
+clock = getattr(time, "monotonic", time.time)
+
+
+def read(path, binary=False):
+    with open(path, "rb" if binary else "r") as source:
+        return source.read()
+
+
+def write_json(path, data):
+    with open(path, "w") as output:
+        json.dump(data, output, indent=2)
+        output.write("\n")
 
 LIBRARIES = ("lci", "mpi")
 LAYOUTS = ("shared", "dedicated")
@@ -26,7 +43,11 @@ def matrix(config, phase):
     order = 0
     for block in range(1, section["repetitions"] + 1):
         shuffled = variants[:]
-        rng.shuffle(shuffled)
+        # Python 2 and Python 3 implement shuffle differently. Use the same
+        # Fisher-Yates draws when the laptop independently audits the plan.
+        for i in range(len(shuffled) - 1, 0, -1):
+            j = int(rng.random() * (i + 1))
+            shuffled[i], shuffled[j] = shuffled[j], shuffled[i]
         for case, library, layout in shuffled:
             order += 1
             yield {
@@ -47,13 +68,14 @@ def arguments(trial, directory):
 
 
 def records(path, prefix):
-    with path.open() as source:
+    with open(str(path)) as source:
         return [dict(item.split("=", 1) for item in line.split()[1:])
                 for line in source if line.startswith(prefix + " ")]
 
 
 def validate_log(directory, trial, hosts, pilot):
-    log = directory / "rank.log"
+    directory = str(directory)
+    log = join(directory, "rank.log")
     placements = sorted(records(log, "PLACEMENT"), key=lambda item: int(item["rank"]))
     threads = {(int(row["rank"]), row["role"], row["cpu"]) for row in records(log, "THREAD")}
     resources = records(log, "RESOURCE")
@@ -79,85 +101,89 @@ def validate_log(directory, trial, hosts, pilot):
         raise ValueError("unexpected correctness check mode")
     if pilot:
         if trial["library"] == "mpi":
-            logs = list(directory.glob("ucx.*.log"))
+            logs = glob.glob(join(directory, "ucx.*.log"))
             device = os.environ["UCX_NET_DEVICES"]
             if len(logs) < 2 or not all(re.search(r"(rc_verbs|rc_mlx5)/" + re.escape(device),
-                                                  path.read_text()) for path in logs):
+                                                  read(path)) for path in logs):
                 raise ValueError("UCX RC transport missing for one or both nodes")
         else:
             marker = "Select the best device " + os.environ["UCX_NET_DEVICES"] + "."
-            if log.read_text().count(marker) < 2:
+            if read(log).count(marker) < 2:
                 raise ValueError("LCI verbs device missing for one or both nodes")
     for rank in range(2):
         for suffix in ("steps", "events"):
-            if not (directory / ("rank{}-{}.csv".format(rank, suffix))).stat().st_size:
+            name = "rank{}-{}.csv".format(rank, suffix)
+            if trial.get("compressed"):
+                name += ".gz"
+            if not os.path.getsize(join(directory, name)):
                 raise ValueError("missing measurement rows")
 
 
 def launch(run, source, hosts, trial, pilot):
     trial["id"] = "{:04d}-{}-{}-{}".format(trial["order"], trial["case"],
                                           trial["library"], trial["layout"])
-    directory = run / "trials" / trial["id"]
-    directory.mkdir()
-    executable = run / "bin" / ("pipeline_" + trial["library"])
-    trial["binary_sha256"] = hashlib.sha256(executable.read_bytes()).hexdigest()
+    directory = join(run, "trials", trial["id"])
+    os.mkdir(directory)
+    executable = join(run, "bin", "pipeline_" + trial["library"])
+    trial["binary_sha256"] = hashlib.sha256(read(executable, True)).hexdigest()
     env = os.environ.copy()
     env["MPIR_CVAR_CH4_NUM_VCIS"] = "3" if trial["layout"] == "dedicated" else "1"
     if pilot and trial["library"] == "mpi":
-        env.update(UCX_LOG_LEVEL="info", UCX_LOG_FILE=str(directory / "ucx.%h.%p.log"))
+        env.update(UCX_LOG_LEVEL="info", UCX_LOG_FILE=join(directory, "ucx.%h.%p.log"))
     if pilot and trial["library"] == "lci":
         env.update(LCI_LOG_LEVEL="info", LCI_LOG_WHITELIST="ibv", LCI_LOG_OUTFILE="stderr")
     device = env["UCX_NET_DEVICES"].split(":")[0]
     command = ["timeout", "-k", "5", "75", "mpiexec", "-n", "2", "-ppn", "1", "-f",
-               str(run / "nodes"), "-bind-to", "none", "python3",
-               str(source / "extension/scripts/place.py"), device,
+               join(run, "nodes"), "-bind-to", "none", "python",
+               join(source, "extension/scripts/place.py"), device,
                ",".join(hosts), str(executable)] + arguments(trial, directory)
     trial["command"] = command
     trial["environment"] = {key: value for key, value in env.items()
                             if key.startswith(("MPIR_CVAR_", "LCI_", "UCX_"))}
-    start = time.monotonic()
+    start = clock()
     try:
-        with (directory / "rank.log").open("wb") as output:
-            subprocess.run(command, env=env, stdout=output, stderr=subprocess.STDOUT, check=True)
+        with open(join(directory, "rank.log"), "wb") as output:
+            subprocess.check_call(command, env=env, stdout=output, stderr=subprocess.STDOUT)
         validate_log(directory, trial, hosts, pilot)
         if not pilot:
-            for path in directory.glob("*.csv"):
-                with path.open("rb") as data, gzip.open(str(path) + ".gz", "wb", compresslevel=2) as file:
+            for path in glob.glob(join(directory, "*.csv")):
+                with open(path, "rb") as data, gzip.open(path + ".gz", "wb", compresslevel=2) as file:
                     shutil.copyfileobj(data, file)
-                path.unlink()
+                os.unlink(path)
         trial["status"] = "pass"
-    except (OSError, ValueError, subprocess.SubprocessError) as error:
+    except (IOError, OSError, ValueError, subprocess.CalledProcessError) as error:
         trial.update(status="fail", error=str(error))
-    trial["wall_seconds"] = time.monotonic() - start
+    trial["wall_seconds"] = clock() - start
     return trial
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("run", type=Path)
-    parser.add_argument("source", type=Path)
+    parser.add_argument("run")
+    parser.add_argument("source")
     parser.add_argument("phase")
     args = parser.parse_args()
-    config = json.loads((args.run / "matrix.json").read_text())
+    config = json.loads(read(join(args.run, "matrix.json")))
     plan = list(matrix(config, args.phase))
-    hosts = (args.run / "nodes").read_text().splitlines()
-    identity = json.loads((args.run / "provenance.json").read_text())
-    (args.run / "trials").mkdir()
-    (args.run / "plan.json").write_text(json.dumps(plan, indent=2) + "\n")
+    hosts = read(join(args.run, "nodes")).splitlines()
+    identity = json.loads(read(join(args.run, "provenance.json")))
+    os.mkdir(join(args.run, "trials"))
+    write_json(join(args.run, "plan.json"), plan)
     failures = 0
-    with (args.run / "manifest.jsonl").open("w") as manifest:
+    with open(join(args.run, "manifest.jsonl"), "w") as manifest:
         for trial in plan:
             trial.update(identity)
             row = launch(args.run, args.source, hosts, trial, args.phase == "pilot")
             failures += row["status"] != "pass"
             manifest.write(json.dumps(row, sort_keys=True) + "\n")
             manifest.flush()
-            print(row["id"], row["status"], row.get("error", ""), flush=True)
+            print(row["id"], row["status"], row.get("error", ""))
+            sys.stdout.flush()
             if failures and args.phase == "pilot":
                 break
     completion = dict(mode=args.phase, trials=len(plan), finished=trial["order"], failures=failures,
                       status="fail" if failures else "pass")
-    (args.run / "completion.json").write_text(json.dumps(completion, indent=2) + "\n")
+    write_json(join(args.run, "completion.json"), completion)
     return int(bool(failures))
 
 

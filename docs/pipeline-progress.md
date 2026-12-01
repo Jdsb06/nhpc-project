@@ -12,3 +12,5 @@ Baseline is Git revision `3d7160b`, the formal mixed-message report on `codex/mi
 The proposed design pins a stage thread and a progress thread to two physical cores on the NIC-local NUMA node. All layouts use the same scheduling, memory, and thread policy. Host-local clocks establish overlap of outstanding API requests and computation.
 
 The local two-process smoke tests passed all nine pilot workload shapes. The first PBS submission, `34037.master.local`, reached compute01 and compute02 and stopped during compilation. The archived LCI getter is non-const and its tag type is unsigned. Both API differences are corrected before resubmission. This job yielded no measurements.
+
+PBS job `34038.master.local` built both backends with GCC 9.3.1. Its initial regression launch established that the compute image lacks Python 3. The placement wrapper and PBS runner now use the installed Python 2.7. Local analysis and plotting use Python 3.

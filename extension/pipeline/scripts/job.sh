@@ -35,9 +35,9 @@ cp "$source_dir/provenance.json" "$run/provenance.json"
 cp "$source_dir/extension/pipeline/configs/matrix.json" "$run/matrix.json"
 if [[ "$phase" == pilot ]]; then
   timeout -k 5 45 mpiexec -n 2 -ppn 1 -f "$run/nodes" -bind-to none \
-    env PIPELINE_PLACEMENT_CORES=9 python3 "$source_dir/extension/scripts/place.py" "$device" \
+    env PIPELINE_PLACEMENT_CORES=9 python "$source_dir/extension/scripts/place.py" "$device" \
     "$(paste -sd, "$run/nodes")" "$run/bin/regression_mpi_latency" 64 10 20 \
     > "$run/regression.csv" 2> "$run/regression.log"
   test "$(wc -l < "$run/regression.csv")" -eq 21
 fi
-python3 "$source_dir/extension/pipeline/scripts/run.py" "$run" "$source_dir" "$phase"
+python "$source_dir/extension/pipeline/scripts/run.py" "$run" "$source_dir" "$phase"

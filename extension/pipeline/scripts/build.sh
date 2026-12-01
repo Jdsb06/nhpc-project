@@ -4,7 +4,7 @@ root=$(cd "$(dirname "$0")/../../.." && pwd)
 out=${1:?Usage: build.sh BUILD_DIR [local|cluster]}
 mode=${2:-local}
 mkdir -p "$out"
-flags=(-std=c++17 -O3 -Wall -Wextra -Werror -pthread)
+flags=(-std=c++17 -O3 -Wall -Wextra -Werror -pthread "-ffile-prefix-map=$root=.")
 src="$root/extension/pipeline/src"
 case "$mode" in
   local)
