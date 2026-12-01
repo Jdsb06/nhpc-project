@@ -4,8 +4,8 @@ Baseline is Git revision `3d7160b`, the formal mixed-message report on `codex/mi
 
 - [x] Inspect the historical workload, LCI and MPICH mapping, PBS route, report sources, and installed dependencies.
 - [x] Confirm that cluster login, PBS, compute01 and compute02 are available for pilot preparation.
-- [ ] Implement and locally validate 1F1B, serialized control, and asynchronous backends.
-- [ ] Validate physical placement, transport, mapping, overlap, and training correctness in the PBS pilot.
+- [x] Implement and locally validate 1F1B, serialized control, and asynchronous backends.
+- [x] Validate physical placement, transport, mapping, overlap, and training correctness in the PBS pilot.
 - [ ] Run and audit the synthetic and MLP campaigns. Evaluate secondary controls if justified.
 - [ ] Analyze, plot, update the report, and validate reproduction and Git delivery.
 
@@ -18,3 +18,5 @@ PBS job `34038.master.local` built both backends with GCC 9.3.1. Its initial reg
 PBS job `34039.master.local` passed all 36 pilot launches on compute01 and compute02. The independent audit verified active InfiniBand, NIC-local cores 0 and 1, both LCI device layouts, both MPI VCI layouts, request and compute overlap, schedule dependencies, and correctness. The older probe also passed its two-node MPI regression smoke test. Across two MLP shapes, maximum absolute error was 1.18 × 10⁻⁷ for outputs and 5.73 × 10⁻⁸ for updated parameters. The matrix for six blocks was recorded before campaign submission.
 
 Primary jobs submitted on compute01 and compute02 with the passing pilot as provenance: `34040.master.local` synthetic, `34041.master.local` MLP, and `34042.master.local` direction controls. The first 107 synthetic launches passed during monitoring. The scheduled synthetic binaries matched the pilot SHA-256 values. The optional three-core background controls passed local tests, including idle, CPU-only, both traffic directions, and isolated or shared resource mapping. They use separate PBS jobs and binaries from the primary experiments.
+
+PBS accepted the separate background pilot as `34043.master.local`. The primary synthetic job had passed 204 launches at the latest check, and the MLP, direction-control, and background-pilot jobs were queued on the same two nodes. The historical mixed-message campaign was independently reprocessed to a temporary directory. Its condition summaries and paired contrasts match the preserved files byte for byte. The portable pipeline and numerical tests and the reproduction's analysis integrity test passed.

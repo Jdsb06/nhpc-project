@@ -85,16 +85,13 @@ def architecture(output):
     save(fig, output, "01-architecture")
 
 
-def timeline(run, output):
-    with (run / "manifest.jsonl").open() as file:
-        trial = next(row for row in map(json.loads, file)
-                     if row["case"] == "trace-4" and row["library"] == "lci" and row["layout"] == "shared")
-    directory = run / "trials" / trial["id"]
+def timeline(directory, output):
+    events = [row for row in load_csv(directory, "traces") if row["case"] == "trace-4"]
     colors = {"F": "#189077", "B": "#954d88", "send": "#535e9d", "recv": "#535e9d", "wait": "#f2ac63"}
     fig, axs = plt.subplots(2, 1, figsize=(9.2, 4.8), layout="constrained")
     fig.suptitle("One measured 1F1B step", x=.01, ha="left", fontsize=16, fontweight="bold")
     for rank, ax in enumerate(axs):
-        rows = [row for row in load_csv(directory, "rank{}-events".format(rank)) if row["step"] == "0"]
+        rows = [row for row in events if int(row["rank"]) == rank]
         ax.set_title("Stage {} · local monotonic time".format("AB"[rank]), loc="left", fontsize=10)
         for row in rows:
             kind, stream = row["kind"], row["stream"]
@@ -188,7 +185,7 @@ def synthetic(directory, output):
     save(fig, output, "07-stage-breakdown")
 
 
-def mlp(directory, run, output):
+def mlp(directory, output):
     rows = load_csv(directory, "conditions")
     fig, axes = axes_grid("Real distributed MLP throughput")
     lines(axes[0], rows, ["mlp-1k", "mlp-16k", "mlp-64k", "mlp-256k"],
@@ -201,13 +198,11 @@ def mlp(directory, run, output):
     save(fig, output, "08-mlp-throughput")
 
     fig, axes = axes_grid("Training loss of the deterministic CPU MLP", cols=1, width=7.0)
-    with (run / "manifest.jsonl").open() as file:
-        rows = list(map(json.loads, file))
+    rows = load_csv(directory, "loss-series")
     for case, label, color in (("mlp-1k", "1 KiB", "#007766"), ("mlp-16k", "16 KiB", "#5878a4"),
                                ("mlp-256k", "256 KiB", "#a24623")):
-        row = next(row for row in rows if row["case"] == case)
-        steps = load_csv(run / "trials" / row["id"], "rank1-steps")
-        axes[0].plot([int(step["step"]) + row["warmup"] + 1 for step in steps],
+        steps = [row for row in rows if row["case"] == case]
+        axes[0].plot([int(step["completed_step"]) for step in steps],
                      [float(step["loss"]) for step in steps], color=color, label=label)
     axes[0].set_xlabel("Completed training step, including excluded warmup")
     axes[0].set_ylabel("Mean squared error")
@@ -227,6 +222,30 @@ def diagnostics(directory, output):
     save(fig, output, "10-direction-control")
 
 
+def background(directory, output):
+    rows = load_csv(directory, "conditions")
+    pairs = load_csv(directory, "matched-controls")
+    fig, axes = axes_grid("Pipeline training while bulk traffic shares the port", height=3.8)
+    cases = ["bg-none", "bg-idle", "bg-cpu", "bg-activation-shared", "bg-activation-isolated",
+             "bg-gradient-shared", "bg-gradient-isolated"]
+    lines(axes[0], rows, cases, ["None", "Idle", "CPU", "A share", "A isolate", "G share", "G isolate"],
+          "training_mean_us", "Local training completion (µs)")
+    axes[0].tick_params(axis="x", rotation=28)
+    legend(axes[0])
+    for offset, (library, layout, color, marker) in enumerate(SERIES):
+        data = {row["case"]: row for row in pairs if row["library"] == library and row["layout"] == layout
+                and row["comparison"].endswith("bulk shared / isolated")}
+        group = [data[key] for key in ("bg-activation-shared", "bg-gradient-shared")]
+        axes[1].errorbar(np.arange(2) + (offset - 1.5) * .11,
+                         [float(row["ratio_mean"]) for row in group],
+                         yerr=[float(row["ratio_sd"]) for row in group],
+                         fmt=marker, color=color, capsize=2.5)
+    axes[1].axhline(1, color="#6a737d", linestyle=":", linewidth=1)
+    axes[1].set_xticks([0, 1], ["Activation direction", "Gradient direction"])
+    axes[1].set_ylabel("Bulk shared / isolated training time")
+    save(fig, output, "11-background")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("results", type=Path)
@@ -236,15 +255,16 @@ def main():
     architecture(args.output)
     for directory in sorted((args.results / "processed").iterdir()):
         info = read_audit(directory)
-        raw = args.results / "raw" / directory.name
         if info["mode"] == "pilot":
-            timeline(raw, args.output)
+            timeline(directory, args.output)
         elif info["mode"] == "synthetic":
             synthetic(directory, args.output)
         elif info["mode"] == "mlp":
-            mlp(directory, raw, args.output)
+            mlp(directory, args.output)
         elif info["mode"] == "controls":
             diagnostics(directory, args.output)
+        elif info["mode"] == "background":
+            background(directory, args.output)
 
 
 if __name__ == "__main__":

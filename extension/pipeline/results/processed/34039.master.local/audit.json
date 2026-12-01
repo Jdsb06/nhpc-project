@@ -18,6 +18,7 @@
     "regression_mpi_latency": "44d742b141ecec8a1a7006475bd5ea00534ad7bee760b06b7a0cfc7074e361cb"
   },
   "manifest_sha256": "1210c213023c60ac4f813d9e31154328ba4424d4de08720621562a7c61bef0d8",
+  "raw_checksum_list_sha256": "2977d8ae11c9aff2dceff5f8ea2c3f473799cf3d81195fb99e9da95f8a2d08b9",
   "placement": {
     "0": {
       "rank": "0",

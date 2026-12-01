@@ -140,13 +140,14 @@ def timing_metrics(directory, trial, rank):
               "missing transfer")
         expected = [] if diagnostic else expected_actions(rank, count, trial["schedule"])
         check([entry[:3] for entry in actions] == expected, "pipeline ordering differs")
-        computation, phase_times = [], defaultdict(int)
+        computation, phase_times = [], {}
         previous = waits = 0
         for kind, mb, phase, ready, start, end in actions:
             check(previous <= ready, "overlapping stage compute events")
             previous = end
             computation.append((start, end))
-            phase_times[phase] += end - ready
+            first, _ = phase_times.get(phase, (ready, end))
+            phase_times[phase] = (first, end)
             delays["forward" if kind == "F" else "backward"].append((end - start) / 1000)
             if (rank, kind) in ((0, "B"), (1, "F")):
                 stream = 1 - rank
@@ -189,6 +190,7 @@ def timing_metrics(directory, trial, rank):
         means["compute_overlap_steps"].append(int(compute_overlap > 0))
         means["utilization_pct"].append(100 * compute / elapsed)
         means["compute_us"].append(compute / 1000)
+        means["non_compute_us"].append((elapsed - compute - update) / 1000)
         means["dependency_us"].append(waits / 1000)
         means["sync_us"].append(sync / 1000)
         means["update_us"].append(update / 1000)
@@ -197,7 +199,8 @@ def timing_metrics(directory, trial, rank):
         means["progress_iterations"].append(polls)
         means["post_retries"].append(retries)
         for phase in ("warmup", "steady", "drain"):
-            means[phase + "_action_us"].append(phase_times[phase] / 1000)
+            start, end = phase_times.get(phase, (0, 0))
+            means[phase + "_action_us"].append((end - start) / 1000)
     if background.get("activity") == "cpu":
         check(any(means["background_iterations"]), "CPU-only worker never executed")
     if 2 in counts:
@@ -255,6 +258,9 @@ def single_launch(run, trial):
                       loss_sha256=hashlib.sha256(repr(losses).encode()).hexdigest())
     result.update(metrics_a)
     result.update(metrics_b)
+    if trial["kind"] in ("synth", "mlp"):
+        work_us = metrics_a["rank0_compute_us_mean"] + metrics_b["rank1_compute_us_mean"]
+        result["stage_compute_efficiency_pct"] = 100 * work_us / (2 * result["step_mean_us"])
     return result
 
 
@@ -312,10 +318,95 @@ def compare(launches):
     return pairs, summaries
 
 
+def matched_controls(launches, phase):
+    """Measure contrasts within a block while holding other settings fixed."""
+    index = {(row["case"], row["library"], row["layout"], row["block"]): row for row in launches}
+    definitions = {
+        "synthetic": [("serialized / 1F1B", "serial-1024k", "size-1024k", "step_mean_us")],
+        "mlp": [("serialized / 1F1B", "mlp-16k-serial", "mlp-16k", "step_mean_us")],
+        "controls": [("one / both directions at {} KiB".format(size), "wire-{}k-one".format(size),
+                      "wire-{}k-both".format(size), "activation_payload_gbps") for size in (64, 1024)],
+        "background": [
+            ("idle buffer / no background buffer", "bg-idle", "bg-none", "training_mean_us"),
+            ("active CPU / idle", "bg-cpu", "bg-idle", "training_mean_us"),
+            ("bulk sharing activation / idle", "bg-activation-shared", "bg-idle", "training_mean_us"),
+            ("bulk sharing gradient / idle", "bg-gradient-shared", "bg-idle", "training_mean_us"),
+            ("activation-direction bulk shared / isolated", "bg-activation-shared",
+             "bg-activation-isolated", "training_mean_us"),
+            ("gradient-direction bulk shared / isolated", "bg-gradient-shared",
+             "bg-gradient-isolated", "training_mean_us"),
+        ],
+    }
+    pairs = []
+    for (case, library, layout, block), row in sorted(index.items()):
+        if library == "lci":
+            for metric in ("step_mean_us", "rank0_dependency_us_mean", "rank1_dependency_us_mean"):
+                other = index[case, "mpi", layout, block]
+                pairs.append(ratio_pair("LCI / MPI", case, "LCI and MPI", layout, block,
+                                        metric, row[metric], other[metric]))
+        for label, numerator, denominator, metric in definitions.get(phase, ()):
+            if case == numerator:
+                other = index[denominator, library, layout, block]
+                pairs.append(ratio_pair(label, case, library, layout, block, metric,
+                                        row[metric], other[metric]))
+    groups = defaultdict(list)
+    for pair in pairs:
+        fields = ("comparison", "case", "library", "layout", "metric")
+        groups[tuple(pair[field] for field in fields)].append(pair)
+    summaries = []
+    for key, group in sorted(groups.items()):
+        values = [row["ratio"] for row in group if row["ratio"] is not None]
+        differences = [row["difference"] for row in group]
+        summaries.append(dict(zip(fields, key), pairs=len(group), valid_ratios=len(values),
+                              ratio_mean=statistics.mean(values) if values else None,
+                              ratio_sd=statistics.stdev(values) if len(values) > 1 else None,
+                              ratio_above_one=sum(value > 1 for value in values),
+                              difference_mean=statistics.mean(differences),
+                              difference_sd=statistics.stdev(differences) if len(differences) > 1 else None))
+    return pairs, summaries
+
+
+def ratio_pair(label, case, library, layout, block, metric, left, right):
+    return dict(comparison=label, case=case, library=library, layout=layout, block=block,
+                metric=metric, ratio=left / right if right else None, difference=left - right)
+
+
+def example_records(run, phase, trials):
+    if phase == "pilot":
+        for trial in trials:
+            if (trial["library"], trial["layout"]) != ("lci", "shared") or trial["case"] not in (
+                    "trace-2", "trace-4", "trace-8"):
+                continue
+            for rank in range(2):
+                events = load_csv(run / "trials" / trial["id"], "rank{}-events".format(rank))
+                for event in events:
+                    if event["step"] == "0":
+                        yield dict(case=trial["case"], launch=trial["id"], rank=rank, **event)
+    if phase == "mlp":
+        saved = set()
+        for trial in trials:
+            if trial["case"] in saved:
+                continue
+            saved.add(trial["case"])
+            for step in load_csv(run / "trials" / trial["id"], "rank1-steps"):
+                yield dict(case=trial["case"], launch=trial["id"],
+                           completed_step=int(step["step"]) + trial["warmup"] + 1, loss=step["loss"])
+
+
+def raw_checksums(run):
+    for path in sorted(run.rglob("*")):
+        if path.is_file():
+            digest = hashlib.sha256()
+            with path.open("rb") as source:
+                for chunk in iter(lambda: source.read(1024 * 1024), b""):
+                    digest.update(chunk)
+            yield "{}  {}\n".format(digest.hexdigest(), path.relative_to(run))
+
+
 def write_csv(path, rows):
     fields = list(dict.fromkeys(key for row in rows for key in row))
     with path.open("w", newline="") as output:
-        writer = csv.DictWriter(output, fieldnames=fields)
+        writer = csv.DictWriter(output, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
@@ -386,17 +477,26 @@ def audit(run, output, pilot=None):
         else:
             os.environ["UCX_NET_DEVICES"] = old_device
     pairs, contrasts = compare(launches)
+    control_pairs, control_summaries = matched_controls(launches, phase)
+    checksums = "".join(raw_checksums(run))
     result = {"job_id": run.name, "mode": phase, "status": "pass", "nodes": hosts,
               "launches": len(launches), "cases": len(launches) // (expected[-1]["block"] * 4),
               "steps": sum(item["steps"] for item in launches), "world_size": 2,
               "repetitions": expected[-1]["block"], "binary_sha256": hashes,
-              "manifest_sha256": hashlib.sha256(manifest).hexdigest(), "placement": fixation,
+              "manifest_sha256": hashlib.sha256(manifest).hexdigest(),
+              "raw_checksum_list_sha256": hashlib.sha256(checksums.encode()).hexdigest(), "placement": fixation,
               "mlp_max_abs_error": dict(maxima), **provenance}
     output.mkdir(parents=True, exist_ok=True)
     write_csv(output / "launches.csv", launches)
     write_csv(output / "conditions.csv", aggregate(launches))
     write_csv(output / "pairs.csv", pairs)
     write_csv(output / "contrasts.csv", contrasts)
+    write_csv(output / "matched-control-pairs.csv", control_pairs)
+    write_csv(output / "matched-controls.csv", control_summaries)
+    if phase in ("pilot", "mlp"):
+        name = "traces.csv" if phase == "pilot" else "loss-series.csv"
+        write_csv(output / name, list(example_records(run, phase, observed)))
+    (output / "raw-files.sha256").write_text(checksums)
     (output / "audit.json").write_text(json.dumps(result, indent=2) + "\n")
     return result
 
