@@ -7,6 +7,8 @@ All audited jobs ran one rank per node on compute01 and compute02 over the QDR I
 | [34039.master.local](../extension/pipeline/results/processed/34039.master.local/audit.json) | Standard validation pilot | 36 | 216 |
 | [34040.master.local](../extension/pipeline/results/processed/34040.master.local/audit.json) | Synthetic pipeline | 480 | 57,600 |
 | [34041.master.local](../extension/pipeline/results/processed/34041.master.local/audit.json) | Real CPU MLP | 168 | 20,160 |
+| [34042.master.local](../extension/pipeline/results/processed/34042.master.local/audit.json) | Direction controls | 96 | 11,520 |
+| [34043.master.local](../extension/pipeline/results/processed/34043.master.local/audit.json) | Background validation pilot | 28 | 168 |
 
 ## Synthetic pipeline
 
@@ -21,3 +23,9 @@ With a fixed shared layout, 1F1B accelerated the 1 MiB synthetic step over seria
 All six launches per library and layout produced identical loss sequences for each model case. At 16 KiB with eight microbatches, mean throughput was 79.5 to 79.9 thousand samples/s across layouts. With a fixed shared layout, 1F1B accelerated this case by 1.267× for LCI and 1.239× for MPI over serialized training. Across the seven MLP cases, the largest paired dedicated gain was 1.018× for MPI at 1 KiB. The largest LCI difference across cases was a 0.22% slowdown in the paired speed ratio at 256 KiB.
 
 [MLP condition statistics](../extension/pipeline/results/processed/34041.master.local/conditions.csv) · [Paired MLP contrasts](../extension/pipeline/results/processed/34041.master.local/contrasts.csv) · [Training loss by step](../extension/pipeline/results/processed/34041.master.local/loss-series.csv)
+
+## Direction controls
+
+At 1 MiB, dependency-free bidirectional traffic with the shared layout delivered 29.86 Gb/s per direction in LCI and 30.24 Gb/s per direction in MPI. In each stack the bidirectional activation rate was within about 2.1% of the one-direction rate, and dedication changed the two-direction rate by about 0.1% or less.
+
+[Direction condition statistics](../extension/pipeline/results/processed/34042.master.local/conditions.csv) · [Paired direction comparisons](../extension/pipeline/results/processed/34042.master.local/matched-controls.csv)

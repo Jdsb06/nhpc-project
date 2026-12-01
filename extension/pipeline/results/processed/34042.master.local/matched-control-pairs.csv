@@ -1,0 +1,193 @@
+comparison,case,library,layout,block,metric,ratio,difference
+LCI / MPI,wire-1024k-both,LCI and MPI,dedicated,1,step_mean_us,1.0143215565092933,31.732883333333575
+LCI / MPI,wire-1024k-both,LCI and MPI,dedicated,1,rank0_dependency_us_mean,,0.0
+LCI / MPI,wire-1024k-both,LCI and MPI,dedicated,1,rank1_dependency_us_mean,,0.0
+LCI / MPI,wire-1024k-both,LCI and MPI,dedicated,2,step_mean_us,1.0135870750800826,30.140233333333526
+LCI / MPI,wire-1024k-both,LCI and MPI,dedicated,2,rank0_dependency_us_mean,,0.0
+LCI / MPI,wire-1024k-both,LCI and MPI,dedicated,2,rank1_dependency_us_mean,,0.0
+LCI / MPI,wire-1024k-both,LCI and MPI,dedicated,3,step_mean_us,1.014966979873977,33.16806666666662
+LCI / MPI,wire-1024k-both,LCI and MPI,dedicated,3,rank0_dependency_us_mean,,0.0
+LCI / MPI,wire-1024k-both,LCI and MPI,dedicated,3,rank1_dependency_us_mean,,0.0
+LCI / MPI,wire-1024k-both,LCI and MPI,dedicated,4,step_mean_us,1.0131074666023323,29.052400000000034
+LCI / MPI,wire-1024k-both,LCI and MPI,dedicated,4,rank0_dependency_us_mean,,0.0
+LCI / MPI,wire-1024k-both,LCI and MPI,dedicated,4,rank1_dependency_us_mean,,0.0
+LCI / MPI,wire-1024k-both,LCI and MPI,dedicated,5,step_mean_us,1.0144476636978434,32.01708333333363
+LCI / MPI,wire-1024k-both,LCI and MPI,dedicated,5,rank0_dependency_us_mean,,0.0
+LCI / MPI,wire-1024k-both,LCI and MPI,dedicated,5,rank1_dependency_us_mean,,0.0
+LCI / MPI,wire-1024k-both,LCI and MPI,dedicated,6,step_mean_us,1.0138895148535885,30.79747499999985
+LCI / MPI,wire-1024k-both,LCI and MPI,dedicated,6,rank0_dependency_us_mean,,0.0
+LCI / MPI,wire-1024k-both,LCI and MPI,dedicated,6,rank1_dependency_us_mean,,0.0
+LCI / MPI,wire-1024k-both,LCI and MPI,shared,1,step_mean_us,1.0142500436724433,31.61514166666666
+LCI / MPI,wire-1024k-both,LCI and MPI,shared,1,rank0_dependency_us_mean,,0.0
+LCI / MPI,wire-1024k-both,LCI and MPI,shared,1,rank1_dependency_us_mean,,0.0
+LCI / MPI,wire-1024k-both,LCI and MPI,shared,2,step_mean_us,1.0135337935731201,30.01706666666678
+LCI / MPI,wire-1024k-both,LCI and MPI,shared,2,rank0_dependency_us_mean,,0.0
+LCI / MPI,wire-1024k-both,LCI and MPI,shared,2,rank1_dependency_us_mean,,0.0
+LCI / MPI,wire-1024k-both,LCI and MPI,shared,3,step_mean_us,1.0123686222655524,27.446766666666463
+LCI / MPI,wire-1024k-both,LCI and MPI,shared,3,rank0_dependency_us_mean,,0.0
+LCI / MPI,wire-1024k-both,LCI and MPI,shared,3,rank1_dependency_us_mean,,0.0
+LCI / MPI,wire-1024k-both,LCI and MPI,shared,4,step_mean_us,1.0137373776871936,30.493766666666488
+LCI / MPI,wire-1024k-both,LCI and MPI,shared,4,rank0_dependency_us_mean,,0.0
+LCI / MPI,wire-1024k-both,LCI and MPI,shared,4,rank1_dependency_us_mean,,0.0
+LCI / MPI,wire-1024k-both,LCI and MPI,shared,5,step_mean_us,1.0125242869350173,27.80342500000006
+LCI / MPI,wire-1024k-both,LCI and MPI,shared,5,rank0_dependency_us_mean,,0.0
+LCI / MPI,wire-1024k-both,LCI and MPI,shared,5,rank1_dependency_us_mean,,0.0
+LCI / MPI,wire-1024k-both,LCI and MPI,shared,6,step_mean_us,1.0114861521528915,25.478099999999813
+LCI / MPI,wire-1024k-both,LCI and MPI,shared,6,rank0_dependency_us_mean,,0.0
+LCI / MPI,wire-1024k-both,LCI and MPI,shared,6,rank1_dependency_us_mean,,0.0
+LCI / MPI,wire-1024k-one,LCI and MPI,dedicated,1,step_mean_us,1.023806615158778,51.71178333333319
+LCI / MPI,wire-1024k-one,LCI and MPI,dedicated,1,rank0_dependency_us_mean,,0.0
+LCI / MPI,wire-1024k-one,LCI and MPI,dedicated,1,rank1_dependency_us_mean,,0.0
+one / both directions at 1024 KiB,wire-1024k-one,lci,dedicated,1,activation_payload_gbps,1.0106136839520272,0.3169210376680702
+LCI / MPI,wire-1024k-one,LCI and MPI,dedicated,2,step_mean_us,1.0254209636288032,55.19830000000002
+LCI / MPI,wire-1024k-one,LCI and MPI,dedicated,2,rank0_dependency_us_mean,,0.0
+LCI / MPI,wire-1024k-one,LCI and MPI,dedicated,2,rank1_dependency_us_mean,,0.0
+one / both directions at 1024 KiB,wire-1024k-one,lci,dedicated,2,activation_payload_gbps,1.009824291883166,0.2932239538411423
+LCI / MPI,wire-1024k-one,LCI and MPI,dedicated,3,step_mean_us,1.0236373485764032,51.341366666666545
+LCI / MPI,wire-1024k-one,LCI and MPI,dedicated,3,rank0_dependency_us_mean,,0.0
+LCI / MPI,wire-1024k-one,LCI and MPI,dedicated,3,rank1_dependency_us_mean,,0.0
+one / both directions at 1024 KiB,wire-1024k-one,lci,dedicated,3,activation_payload_gbps,1.0116332797453875,0.34709164721325436
+LCI / MPI,wire-1024k-one,LCI and MPI,dedicated,4,step_mean_us,1.0245116806043575,53.221616666666705
+LCI / MPI,wire-1024k-one,LCI and MPI,dedicated,4,rank0_dependency_us_mean,,0.0
+LCI / MPI,wire-1024k-one,LCI and MPI,dedicated,4,rank1_dependency_us_mean,,0.0
+one / both directions at 1024 KiB,wire-1024k-one,lci,dedicated,4,activation_payload_gbps,1.0094548139469368,0.28256222592112223
+LCI / MPI,wire-1024k-one,LCI and MPI,dedicated,5,step_mean_us,1.024905284352724,54.07913333333363
+LCI / MPI,wire-1024k-one,LCI and MPI,dedicated,5,rank0_dependency_us_mean,,0.0
+LCI / MPI,wire-1024k-one,LCI and MPI,dedicated,5,rank1_dependency_us_mean,,0.0
+one / both directions at 1024 KiB,wire-1024k-one,lci,dedicated,5,activation_payload_gbps,1.0101638856405857,0.30340719009933537
+LCI / MPI,wire-1024k-one,LCI and MPI,dedicated,6,step_mean_us,1.0250916166492143,54.47185833333333
+LCI / MPI,wire-1024k-one,LCI and MPI,dedicated,6,rank0_dependency_us_mean,,0.0
+LCI / MPI,wire-1024k-one,LCI and MPI,dedicated,6,rank1_dependency_us_mean,,0.0
+one / both directions at 1024 KiB,wire-1024k-one,lci,dedicated,6,activation_payload_gbps,1.010211799532112,0.30483406761242193
+LCI / MPI,wire-1024k-one,LCI and MPI,shared,1,step_mean_us,1.0235075714612554,51.05994166666642
+LCI / MPI,wire-1024k-one,LCI and MPI,shared,1,rank0_dependency_us_mean,,0.0
+LCI / MPI,wire-1024k-one,LCI and MPI,shared,1,rank1_dependency_us_mean,,0.0
+one / both directions at 1024 KiB,wire-1024k-one,lci,shared,1,activation_payload_gbps,1.0121860858298657,0.3634294760369201
+LCI / MPI,wire-1024k-one,LCI and MPI,shared,2,step_mean_us,1.02266618122287,49.275274999999965
+LCI / MPI,wire-1024k-one,LCI and MPI,shared,2,rank0_dependency_us_mean,,0.0
+LCI / MPI,wire-1024k-one,LCI and MPI,shared,2,rank1_dependency_us_mean,,0.0
+one / both directions at 1024 KiB,wire-1024k-one,lci,shared,2,activation_payload_gbps,1.0111191623311693,0.33194415246172326
+LCI / MPI,wire-1024k-one,LCI and MPI,shared,3,step_mean_us,1.023096455398017,50.18425833333322
+LCI / MPI,wire-1024k-one,LCI and MPI,shared,3,rank0_dependency_us_mean,,0.0
+LCI / MPI,wire-1024k-one,LCI and MPI,shared,3,rank1_dependency_us_mean,,0.0
+one / both directions at 1024 KiB,wire-1024k-one,lci,shared,3,activation_payload_gbps,1.010577869960997,0.31598725865201516
+LCI / MPI,wire-1024k-one,LCI and MPI,shared,4,step_mean_us,1.022966758888549,49.94320000000016
+LCI / MPI,wire-1024k-one,LCI and MPI,shared,4,rank0_dependency_us_mean,,0.0
+LCI / MPI,wire-1024k-one,LCI and MPI,shared,4,rank1_dependency_us_mean,,0.0
+one / both directions at 1024 KiB,wire-1024k-one,lci,shared,4,activation_payload_gbps,1.0115666854261889,0.3449499749785474
+LCI / MPI,wire-1024k-one,LCI and MPI,shared,5,step_mean_us,1.0228221525050039,49.609100000000126
+LCI / MPI,wire-1024k-one,LCI and MPI,shared,5,rank0_dependency_us_mean,,0.0
+LCI / MPI,wire-1024k-one,LCI and MPI,shared,5,rank1_dependency_us_mean,,0.0
+one / both directions at 1024 KiB,wire-1024k-one,lci,shared,5,activation_payload_gbps,1.0109876912788727,0.3280466424564956
+LCI / MPI,wire-1024k-one,LCI and MPI,shared,6,step_mean_us,1.022568796603859,49.05549999999994
+LCI / MPI,wire-1024k-one,LCI and MPI,shared,6,rank0_dependency_us_mean,,0.0
+LCI / MPI,wire-1024k-one,LCI and MPI,shared,6,rank1_dependency_us_mean,,0.0
+one / both directions at 1024 KiB,wire-1024k-one,lci,shared,6,activation_payload_gbps,1.009440148739307,0.28236203943454896
+one / both directions at 1024 KiB,wire-1024k-one,mpi,dedicated,1,activation_payload_gbps,1.0200640697815915,0.6076865200872703
+one / both directions at 1024 KiB,wire-1024k-one,mpi,dedicated,2,activation_payload_gbps,1.0216142489749056,0.6538820299478836
+one / both directions at 1024 KiB,wire-1024k-one,mpi,dedicated,3,activation_payload_gbps,1.020275170270857,0.6139859233977099
+one / both directions at 1024 KiB,wire-1024k-one,mpi,dedicated,4,activation_payload_gbps,1.020817911252135,0.6303094013347916
+one / both directions at 1024 KiB,wire-1024k-one,mpi,dedicated,5,activation_payload_gbps,1.0205773461800698,0.623139252105279
+one / both directions at 1024 KiB,wire-1024k-one,mpi,dedicated,6,activation_payload_gbps,1.0213732675695197,0.6468785866788416
+one / both directions at 1024 KiB,wire-1024k-one,mpi,shared,1,activation_payload_gbps,1.0214247749238197,0.6480629875670765
+one / both directions at 1024 KiB,wire-1024k-one,mpi,shared,2,activation_payload_gbps,1.020229793085715,0.6121003477987763
+one / both directions at 1024 KiB,wire-1024k-one,mpi,shared,3,activation_payload_gbps,1.0212867269107924,0.6437524754762443
+one / both directions at 1024 KiB,wire-1024k-one,mpi,shared,4,activation_payload_gbps,1.0207763039683104,0.6281175726668877
+one / both directions at 1024 KiB,wire-1024k-one,mpi,shared,5,activation_payload_gbps,1.0212699289219973,0.6429846963505135
+one / both directions at 1024 KiB,wire-1024k-one,mpi,shared,6,activation_payload_gbps,1.020500375554274,0.6202249481445108
+LCI / MPI,wire-64k-both,LCI and MPI,dedicated,1,step_mean_us,1.6929660712301824,136.7039
+LCI / MPI,wire-64k-both,LCI and MPI,dedicated,1,rank0_dependency_us_mean,,0.0
+LCI / MPI,wire-64k-both,LCI and MPI,dedicated,1,rank1_dependency_us_mean,,0.0
+LCI / MPI,wire-64k-both,LCI and MPI,dedicated,2,step_mean_us,1.7019789819379356,138.42485
+LCI / MPI,wire-64k-both,LCI and MPI,dedicated,2,rank0_dependency_us_mean,,0.0
+LCI / MPI,wire-64k-both,LCI and MPI,dedicated,2,rank1_dependency_us_mean,,0.0
+LCI / MPI,wire-64k-both,LCI and MPI,dedicated,3,step_mean_us,1.6899715624415992,136.51198333333332
+LCI / MPI,wire-64k-both,LCI and MPI,dedicated,3,rank0_dependency_us_mean,,0.0
+LCI / MPI,wire-64k-both,LCI and MPI,dedicated,3,rank1_dependency_us_mean,,0.0
+LCI / MPI,wire-64k-both,LCI and MPI,dedicated,4,step_mean_us,1.6948986456606023,137.36201666666668
+LCI / MPI,wire-64k-both,LCI and MPI,dedicated,4,rank0_dependency_us_mean,,0.0
+LCI / MPI,wire-64k-both,LCI and MPI,dedicated,4,rank1_dependency_us_mean,,0.0
+LCI / MPI,wire-64k-both,LCI and MPI,dedicated,5,step_mean_us,1.6927752701096364,137.47396666666668
+LCI / MPI,wire-64k-both,LCI and MPI,dedicated,5,rank0_dependency_us_mean,,0.0
+LCI / MPI,wire-64k-both,LCI and MPI,dedicated,5,rank1_dependency_us_mean,,0.0
+LCI / MPI,wire-64k-both,LCI and MPI,dedicated,6,step_mean_us,1.6960492271840484,137.55500000000004
+LCI / MPI,wire-64k-both,LCI and MPI,dedicated,6,rank0_dependency_us_mean,,0.0
+LCI / MPI,wire-64k-both,LCI and MPI,dedicated,6,rank1_dependency_us_mean,,0.0
+LCI / MPI,wire-64k-both,LCI and MPI,shared,1,step_mean_us,1.605933740780103,120.7027333333333
+LCI / MPI,wire-64k-both,LCI and MPI,shared,1,rank0_dependency_us_mean,,0.0
+LCI / MPI,wire-64k-both,LCI and MPI,shared,1,rank1_dependency_us_mean,,0.0
+LCI / MPI,wire-64k-both,LCI and MPI,shared,2,step_mean_us,1.5803528869372492,117.58323333333337
+LCI / MPI,wire-64k-both,LCI and MPI,shared,2,rank0_dependency_us_mean,,0.0
+LCI / MPI,wire-64k-both,LCI and MPI,shared,2,rank1_dependency_us_mean,,0.0
+LCI / MPI,wire-64k-both,LCI and MPI,shared,3,step_mean_us,1.608945494147564,121.70805833333333
+LCI / MPI,wire-64k-both,LCI and MPI,shared,3,rank0_dependency_us_mean,,0.0
+LCI / MPI,wire-64k-both,LCI and MPI,shared,3,rank1_dependency_us_mean,,0.0
+LCI / MPI,wire-64k-both,LCI and MPI,shared,4,step_mean_us,1.6053870151988296,120.78599999999997
+LCI / MPI,wire-64k-both,LCI and MPI,shared,4,rank0_dependency_us_mean,,0.0
+LCI / MPI,wire-64k-both,LCI and MPI,shared,4,rank1_dependency_us_mean,,0.0
+LCI / MPI,wire-64k-both,LCI and MPI,shared,5,step_mean_us,1.604843209249424,121.01628333333335
+LCI / MPI,wire-64k-both,LCI and MPI,shared,5,rank0_dependency_us_mean,,0.0
+LCI / MPI,wire-64k-both,LCI and MPI,shared,5,rank1_dependency_us_mean,,0.0
+LCI / MPI,wire-64k-both,LCI and MPI,shared,6,step_mean_us,1.5808763847979972,117.8390666666667
+LCI / MPI,wire-64k-both,LCI and MPI,shared,6,rank0_dependency_us_mean,,0.0
+LCI / MPI,wire-64k-both,LCI and MPI,shared,6,rank1_dependency_us_mean,,0.0
+LCI / MPI,wire-64k-one,LCI and MPI,dedicated,1,step_mean_us,0.973242031780859,-4.73748333333333
+LCI / MPI,wire-64k-one,LCI and MPI,dedicated,1,rank0_dependency_us_mean,,0.0
+LCI / MPI,wire-64k-one,LCI and MPI,dedicated,1,rank1_dependency_us_mean,,0.0
+one / both directions at 64 KiB,wire-64k-one,lci,dedicated,1,activation_payload_gbps,1.9382141933948764,11.782697159512814
+LCI / MPI,wire-64k-one,LCI and MPI,dedicated,2,step_mean_us,0.9702460954665897,-5.26821666666666
+LCI / MPI,wire-64k-one,LCI and MPI,dedicated,2,rank0_dependency_us_mean,,0.0
+LCI / MPI,wire-64k-one,LCI and MPI,dedicated,2,rank1_dependency_us_mean,,0.0
+one / both directions at 64 KiB,wire-64k-one,lci,dedicated,2,activation_payload_gbps,1.9536311831569042,11.917803026572797
+LCI / MPI,wire-64k-one,LCI and MPI,dedicated,3,step_mean_us,0.981322158725054,-3.283366666666666
+LCI / MPI,wire-64k-one,LCI and MPI,dedicated,3,rank0_dependency_us_mean,,0.0
+LCI / MPI,wire-64k-one,LCI and MPI,dedicated,3,rank1_dependency_us_mean,,0.0
+one / both directions at 64 KiB,wire-64k-one,lci,dedicated,3,activation_payload_gbps,1.9382717755054475,11.76981333844766
+LCI / MPI,wire-64k-one,LCI and MPI,dedicated,4,step_mean_us,0.9755559491978325,-4.308850000000007
+LCI / MPI,wire-64k-one,LCI and MPI,dedicated,4,rank0_dependency_us_mean,,0.0
+LCI / MPI,wire-64k-one,LCI and MPI,dedicated,4,rank1_dependency_us_mean,,0.0
+one / both directions at 64 KiB,wire-64k-one,lci,dedicated,4,activation_payload_gbps,1.9482673206752437,11.871395203066804
+LCI / MPI,wire-64k-one,LCI and MPI,dedicated,5,step_mean_us,0.9792080262387817,-3.658891666666676
+LCI / MPI,wire-64k-one,LCI and MPI,dedicated,5,rank0_dependency_us_mean,,0.0
+LCI / MPI,wire-64k-one,LCI and MPI,dedicated,5,rank1_dependency_us_mean,,0.0
+one / both directions at 64 KiB,wire-64k-one,lci,dedicated,5,activation_payload_gbps,1.949389382143558,11.854326413789781
+LCI / MPI,wire-64k-one,LCI and MPI,dedicated,6,step_mean_us,0.9749024576353877,-4.432616666666661
+LCI / MPI,wire-64k-one,LCI and MPI,dedicated,6,rank0_dependency_us_mean,,0.0
+LCI / MPI,wire-64k-one,LCI and MPI,dedicated,6,rank1_dependency_us_mean,,0.0
+one / both directions at 64 KiB,wire-64k-one,lci,dedicated,6,activation_payload_gbps,1.9466359280443657,11.84589855258349
+LCI / MPI,wire-64k-one,LCI and MPI,shared,1,step_mean_us,0.9803122303186648,-3.48688333333331
+LCI / MPI,wire-64k-one,LCI and MPI,shared,1,rank0_dependency_us_mean,,0.0
+LCI / MPI,wire-64k-one,LCI and MPI,shared,1,rank1_dependency_us_mean,,0.0
+one / both directions at 64 KiB,wire-64k-one,lci,shared,1,activation_payload_gbps,1.842528752679368,11.046508833455558
+LCI / MPI,wire-64k-one,LCI and MPI,shared,2,step_mean_us,0.9593464134849847,-7.203616666666676
+LCI / MPI,wire-64k-one,LCI and MPI,shared,2,rank0_dependency_us_mean,,0.0
+LCI / MPI,wire-64k-one,LCI and MPI,shared,2,rank1_dependency_us_mean,,0.0
+one / both directions at 64 KiB,wire-64k-one,lci,shared,2,activation_payload_gbps,1.8835629469494528,11.574175846369428
+LCI / MPI,wire-64k-one,LCI and MPI,shared,3,step_mean_us,0.9573458295364349,-7.591108333333352
+LCI / MPI,wire-64k-one,LCI and MPI,shared,3,rank0_dependency_us_mean,,0.0
+LCI / MPI,wire-64k-one,LCI and MPI,shared,3,rank1_dependency_us_mean,,0.0
+one / both directions at 64 KiB,wire-64k-one,lci,shared,3,activation_payload_gbps,1.8874250109340456,11.574688835972736
+LCI / MPI,wire-64k-one,LCI and MPI,shared,4,step_mean_us,0.9615056495735712,-6.836783333333329
+LCI / MPI,wire-64k-one,LCI and MPI,shared,4,rank0_dependency_us_mean,,0.0
+LCI / MPI,wire-64k-one,LCI and MPI,shared,4,rank1_dependency_us_mean,,0.0
+one / both directions at 64 KiB,wire-64k-one,lci,shared,4,activation_payload_gbps,1.8756706464635664,11.46667366566399
+LCI / MPI,wire-64k-one,LCI and MPI,shared,5,step_mean_us,0.966123775649197,-5.996158333333341
+LCI / MPI,wire-64k-one,LCI and MPI,shared,5,rank0_dependency_us_mean,,0.0
+LCI / MPI,wire-64k-one,LCI and MPI,shared,5,rank1_dependency_us_mean,,0.0
+one / both directions at 64 KiB,wire-64k-one,lci,shared,5,activation_payload_gbps,1.877685051341092,11.464760735427557
+LCI / MPI,wire-64k-one,LCI and MPI,shared,6,step_mean_us,0.9598382842412394,-7.13262499999999
+LCI / MPI,wire-64k-one,LCI and MPI,shared,6,rank0_dependency_us_mean,,0.0
+LCI / MPI,wire-64k-one,LCI and MPI,shared,6,rank1_dependency_us_mean,,0.0
+one / both directions at 64 KiB,wire-64k-one,lci,shared,6,activation_payload_gbps,1.881344307303763,11.526621251560293
+one / both directions at 64 KiB,wire-64k-one,mpi,dedicated,1,activation_payload_gbps,1.1142287796916237,2.4286588172636527
+one / both directions at 64 KiB,wire-64k-one,mpi,dedicated,2,activation_payload_gbps,1.113705308676298,2.4185256270261632
+one / both directions at 64 KiB,wire-64k-one,mpi,dedicated,3,activation_payload_gbps,1.1255035795909016,2.6605806762287045
+one / both directions at 64 KiB,wire-64k-one,mpi,dedicated,4,activation_payload_gbps,1.1213908160105124,2.5757312225671924
+one / both directions at 64 KiB,wire-64k-one,mpi,dedicated,5,activation_payload_gbps,1.1276498203662912,2.698062619233202
+one / both directions at 64 KiB,wire-64k-one,mpi,dedicated,6,activation_payload_gbps,1.1189416674672128,2.524396106471336
+one / both directions at 64 KiB,wire-64k-one,mpi,shared,1,activation_payload_gbps,1.1247372323642495,2.626419172010383
+one / both directions at 64 KiB,wire-64k-one,mpi,shared,2,activation_payload_gbps,1.1434087744991834,2.9688098343221796
+one / both directions at 64 KiB,wire-64k-one,mpi,shared,3,activation_payload_gbps,1.1230451680016624,2.582162415557576
+one / both directions at 64 KiB,wire-64k-one,mpi,shared,4,activation_payload_gbps,1.1233851440430822,2.5938166843073347
+one / both directions at 64 KiB,wire-64k-one,mpi,shared,5,activation_payload_gbps,1.130375952508249,2.733105507493427
+one / both directions at 64 KiB,wire-64k-one,mpi,shared,6,activation_payload_gbps,1.1422691295500682,2.9414739443323334

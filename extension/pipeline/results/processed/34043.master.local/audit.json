@@ -1,0 +1,54 @@
+{
+  "job_id": "34043.master.local",
+  "mode": "background-pilot",
+  "status": "pass",
+  "nodes": [
+    "compute01.local",
+    "compute02.local"
+  ],
+  "launches": 28,
+  "cases": 7,
+  "steps": 168,
+  "world_size": 2,
+  "repetitions": 1,
+  "binary_sha256": {
+    "pipeline_lci": "79d1b2c09ccf5a5711bf1dda6e003923f4fb26a4ef435c298f7da2d43857e397",
+    "pipeline_mpi": "a7c7d5acc94af4bb3c9f484e66e34d8422a341a6efe29737c6693fdd8a1e2f36",
+    "pipeline_schedule": "86209eebea754f9199b79a3cd559bd02efa54f4698cffb8bb6071d7c426b6fe7",
+    "regression_mpi_latency": "44d742b141ecec8a1a7006475bd5ea00534ad7bee760b06b7a0cfc7074e361cb"
+  },
+  "stack_metadata_sha256": {
+    "compiler.txt": "e75bb98126852a625c8cea2b1bc9094d3db5b558eecbf75b63b5a6fdbea6ad8b",
+    "mpichversion.txt": "4a200cb734ab2769e324ced5a87ec48b5a22a0c0592e22531c24e0e81ba9bd98",
+    "ucx-version.txt": "592b4a45ee80f27dc4b60b3cbf04471c0e4e508929a4673421149286e0af2b72",
+    "lci-library.sha256": "ba941fb8616c0ff00c49c902ee9e498d3efbcc620613fbdd68f3e2984691a159"
+  },
+  "manifest_sha256": "dcba5dd2d679fd9e4f13f3e1033fb1de3b79aaa8154371518cd2af6b575ac5c8",
+  "raw_checksum_list_sha256": "31132b3a076828fbcbbd8081b3fab459a2dc46db5d3f14a433aac0d848900209",
+  "placement": {
+    "0": {
+      "rank": "0",
+      "host": "compute01",
+      "nic": "mlx5_0",
+      "nic_numa": "0",
+      "socket": "0",
+      "numa": "0",
+      "cpus": "0,1,2"
+    },
+    "1": {
+      "rank": "1",
+      "host": "compute02",
+      "nic": "mlx5_0",
+      "nic_numa": "0",
+      "socket": "0",
+      "numa": "0",
+      "cpus": "0,1,2"
+    }
+  },
+  "mlp_max_abs_error": {},
+  "revision": "42d4bf9cf5b6ba152156f7d7353d128169a49430",
+  "snapshot": "42d4bf9cf5-20261201T222753-575350",
+  "staged_source_sha256": "5a2b14c8dd2423cd71b7d6a512abe977ae3e721c17461d5d18decea5f37674d6",
+  "pilot": "",
+  "pbs_selection": "compute01+compute02"
+}

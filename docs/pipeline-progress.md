@@ -24,3 +24,9 @@ PBS accepted the separate background pilot as `34043.master.local`. The primary 
 Synthetic job `34040.master.local` passed the independent audit on 480 launches and 57,600 measured steps. All 2,417 collected data and metadata files are indexed by job-specific checksums. The 1 MiB and 4 MiB synthetic cases showed LCI paired speedups of 1.323× and 1.626× with eight microbatches, while MPI changed by less than 0.1% at those sizes. The MLP job began on the same nodes after the synthetic job ended.
 
 The real MLP job `34041.master.local` passed 168 launches and 20,160 measured steps. The audit found matching pilot binaries, stable placement, and identical per-shape loss sequences across all four configurations and repetitions. All five portable tests also passed under AddressSanitizer and UndefinedBehaviorSanitizer. The original reproduction re-audit passed with 468 measured launches.
+
+The direction-control job `34042.master.local` passed 96 independent launches and 11,520 measured steps. At 1 MiB, the shared layouts delivered 29.86 Gb/s per direction for LCI and 30.24 Gb/s per direction for MPI when both directions were active. The separate background pilot began after this job with the same physical node pair.
+
+The three-core background pilot `34043.master.local` passed all 28 launches. The audit checked the idle and CPU workloads, overlap of active bulk requests with training, and the third stream mapping in both directions. The six-block background campaign was submitted after validating the pilot.
+
+PBS accepted the final background campaign as `34044.master.local`. It uses the same compute nodes and the audited background pilot as its binary and software-stack reference.
