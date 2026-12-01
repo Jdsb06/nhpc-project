@@ -69,6 +69,10 @@ python3 report/build_pdf.py report/final-report.md report/final-report.pdf
 
 The figure generator can regenerate the report figures from the committed processed results. The underlying rank event files and logs stay under `results/raw/<JOB_ID>` in this checkout and under `$NHPC_ROOT/pipeline/results/<JOB_ID>` on the cluster. In each collected raw directory, `sha256sum -c` with the matching processed `raw-files.sha256` verifies every downloaded file. The source and PDF of the pre-pipeline report are preserved at Git revision `3d7160b`.
 
+## Recorded jobs
+
+The [audited results index](../../docs/pipeline-results.md) links every PBS job to its provenance and data. The exact code snapshot for the synthetic, MLP, and direction runs was Git revision `3c9d5d9`, which uses the same binaries as standard pilot `34039.master.local`. The background pilot `34043.master.local` validates the later third-stream implementation. To reanalyze an existing job, use its recorded ID with the collection and audit commands above.
+
 ## Resource mapping
 
 The two ranks use identical bounded progress loops and stage placement. LCI gives the streams one shared device or two distinct devices and always uses separate completion objects per stream. The MPI build uses the existing MPICH CH4/UCX communicator-selection method and tests live receive request-pool IDs. In the primary shared layout both streams use VCI 0. The dedicated layout assigns VCI 1 to activations and VCI 2 to gradients. Both logical layouts use the same physical InfiniBand port per node. The background suite separately controls whether its third stream shares the resource used by pipeline messages in the same direction or uses another device or VCI.

@@ -1,4 +1,4 @@
-# NHPC mixed-message results
+# Mixed-message results on InfiniBand
 
 PBS job `31411.master.local` completed all 684 launches on compute01 and compute02 with zero failures. Six launches per condition produced 6,840,000 audited RTT samples across 114 conditions. This includes 54 distinct primary conditions, 48 secondary active conditions, and 12 idle controls. The pilot is separate. [Campaign audit](../extension/results/processed/campaign/audit.json) · [Analysis tables](../extension/results/processed/campaign/summary.csv)
 

@@ -1,4 +1,4 @@
-# Mixed-message latency on NHPC
+# Mixed-message latency on InfiniBand
 
 The extension measures 8, 64, and 256 byte request/reply RTTs while pinned worker threads send 1 MiB or 64 KiB messages. It uses the existing MPICH and LCI installations and a separate set of sources, job snapshots, and results. See the [methodology](../docs/methodology.md) and [experiment log](../docs/experiment-log.md).
 
@@ -13,7 +13,7 @@ bash extension/scripts/submit.sh lci        # LCI, 1,000 RTTs at 64 B
 bash extension/scripts/submit.sh pilot      # Verify mixed traffic and maps
 ```
 
-Run the jobs in sequence. The submit command returns the PBS ID. Check `ssh nhpc qstat` while a job is active and inspect the job-specific `completion.json` after the pilot. The default allocation is compute01 and compute02 with exclusive placement. To reproduce on other compatible hosts, set `NHPC_FIRST` and `NHPC_SECOND` at submission. The job requires `mlx5_0:1` on both hosts and nine distinct physical cores on one NIC-local socket per host. `NHPC_ROOT` can point at an existing private installation under an `IMT2024022` directory on NHPC to use a different workspace with the same PBS permissions.
+Run the jobs in sequence. The submit command returns the PBS ID. Check `ssh nhpc qstat` while a job is active and inspect the job-specific `completion.json` after the pilot. The default allocation is compute01 and compute02 with exclusive placement. To reproduce on other compatible hosts, set `NHPC_FIRST` and `NHPC_SECOND` at submission. The job requires `mlx5_0:1` on both hosts and nine distinct physical cores on one NIC-local socket per host. `NHPC_ROOT` can point at an existing private installation under an `IMT2024022` directory on the compute cluster to use a different workspace with the same PBS permissions.
 
 The executable syntax for an individual case inside a PBS allocation is:
 

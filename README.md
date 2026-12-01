@@ -1,13 +1,23 @@
-# LCI vs MPI on NHPC
+# LCI vs MPI on InfiniBand
 
-The project contains a preserved SC 2025 reproduction and a mixed-message latency extension.
+The project contains the SC 2025 reproduction, the mixed-message latency study, and a two-stage training pipeline experiment.
 
 - [Build, run, and analyze the latency extension](extension/README.md)
+- [Build, run, and analyze the training pipeline](extension/pipeline/README.md)
 - [Mixed-message findings and figures](docs/results-summary.md)
 - [Final research report](report/final-report.pdf) and [professor-facing summary](presentation/final-summary.md)
-- [Final validation checklist](docs/final-validation.md)
+- [Historical reproduction and mixed-message validation](docs/final-validation.md)
+- [Pipeline results and audit index](docs/pipeline-results.md)
 - [Latency experiment methodology](docs/methodology.md)
 - [PBS experiment log](docs/experiment-log.md)
+
+## Research reports
+
+This work was completed for Networking in High Performance Computing (NHPC). The
+[project report](report/final-report.pdf) combines the SC 2025 reproduction, the
+[mixed-message latency experiment](extension/README.md), and the
+[two-stage training pipeline](extension/pipeline/README.md). The original
+mixed-message report is preserved at Git revision `3d7160b`.
 
 ## SC 2025 reproduction
 
@@ -18,7 +28,7 @@ Multithreaded Communication**, SC 2025,
 
 ## Execution status
 
-**Completed on NHPC.** PBS job `30875.master.local` finished with zero failed
+**Completed on the InfiniBand cluster.** PBS job `30875.master.local` finished with zero failed
 launches: **78 configurations, 78 correctness checks, 78 excluded warmups, and
 468 measured trials**. Every plotted point has six successful independent
 launches. Figure 3 has 14 points, Figure 4 has 28, and Figure 5 has 36.
@@ -65,7 +75,7 @@ Python 3 requirement on the compute nodes. Their hashes are recorded in
 
 ## Hardware and software
 
-| Item | Paper: SDSC Expanse | NHPC: measured allocation |
+| Item | Paper: SDSC Expanse | Compute cluster: measured allocation |
 | --- | --- | --- |
 | CPU | 2 x AMD EPYC 7742 | 2 x Intel Xeon E5-2630 v4 |
 | Physical cores/socket | 64 | 10 |
