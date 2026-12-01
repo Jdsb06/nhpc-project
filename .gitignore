@@ -9,3 +9,7 @@ __pycache__/
 /extension/build/
 /extension/results/raw/
 /extension/logs/runs/
+
+# Pipeline PBS work and unpacked trials
+/extension/pipeline/build/
+/extension/pipeline/results/raw/
