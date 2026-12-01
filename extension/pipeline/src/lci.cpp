@@ -60,12 +60,12 @@ public:
     }
     bool poll(Transfer& task) override
     {
-        const auto status = lci::cq_pop(queues_[task.stream]);
+        auto status = lci::cq_pop(queues_[task.stream]);
         if (status.is_retry())
             return false;
         require(status.is_done() && status.user_context == &task, "incorrect LCI completion context");
         if (task.receive) {
-            require(status.rank == 1 - rank() && status.tag == task.tag && status.is_buffer(),
+            require(status.rank == 1 - rank() && status.tag == lci::tag_t(task.tag) && status.is_buffer(),
                     "incorrect LCI receive metadata");
             const auto data = status.data.get_buffer(lci::data_t::get_semantic_t::view);
             require(data.base == task.buffer && data.size == size_t(task.bytes),
