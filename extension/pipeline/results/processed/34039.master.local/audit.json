@@ -1,0 +1,53 @@
+{
+  "job_id": "34039.master.local",
+  "mode": "pilot",
+  "status": "pass",
+  "nodes": [
+    "compute01.local",
+    "compute02.local"
+  ],
+  "launches": 36,
+  "cases": 9,
+  "steps": 216,
+  "world_size": 2,
+  "repetitions": 1,
+  "binary_sha256": {
+    "pipeline_lci": "df6af895a1f477c8e1b003798f04314cd33087440ac4021bcbc71873128d72a2",
+    "pipeline_mpi": "d166b6a9ec2cee6dfb655588810ff2cfc6fa2aebb657d709846a5cf563b972a0",
+    "pipeline_schedule": "86209eebea754f9199b79a3cd559bd02efa54f4698cffb8bb6071d7c426b6fe7",
+    "regression_mpi_latency": "44d742b141ecec8a1a7006475bd5ea00534ad7bee760b06b7a0cfc7074e361cb"
+  },
+  "manifest_sha256": "1210c213023c60ac4f813d9e31154328ba4424d4de08720621562a7c61bef0d8",
+  "placement": {
+    "0": {
+      "rank": "0",
+      "host": "compute01",
+      "nic": "mlx5_0",
+      "nic_numa": "0",
+      "socket": "0",
+      "numa": "0",
+      "cpus": "0,1"
+    },
+    "1": {
+      "rank": "1",
+      "host": "compute02",
+      "nic": "mlx5_0",
+      "nic_numa": "0",
+      "socket": "0",
+      "numa": "0",
+      "cpus": "0,1"
+    }
+  },
+  "mlp_max_abs_error": {
+    "output": 1.17524373e-07,
+    "loss": 2.40139637e-09,
+    "activation_gradient": 7.85741293e-10,
+    "parameter_gradient": 1.43594554e-08,
+    "parameter": 5.72585888e-08
+  },
+  "revision": "2e27903dc62789260e789d105bae1db322cd1669",
+  "snapshot": "2e27903dc6-20261201T221358-563497",
+  "staged_source_sha256": "b53d29cd117678654699df3e326df65098944700e5b05fb8f3ca1d4c3fb9e450",
+  "pilot": "",
+  "pbs_selection": "compute01+compute02"
+}

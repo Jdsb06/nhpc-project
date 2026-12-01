@@ -1,17 +1,612 @@
 {
   "seed": 4022,
   "pilot": {
-    "repetitions": 1, "warmup": 1, "steps": 6,
+    "repetitions": 1,
+    "warmup": 1,
+    "steps": 6,
     "cases": [
-      {"name": "singleton", "kind": "synth", "mb": 1, "tensor": [1024, 1024]},
-      {"name": "trace-2", "kind": "synth", "mb": 2, "tensor": [1024, 1024], "compute": [20, 20, 20, 20]},
-      {"name": "trace-4", "kind": "synth", "mb": 4, "tensor": [65536, 65536], "compute": [50, 50, 50, 50]},
-      {"name": "trace-8", "kind": "synth", "mb": 8, "tensor": [1048576, 1048576], "compute": [50, 50, 50, 50]},
-      {"name": "serial", "kind": "synth", "mb": 4, "tensor": [65536, 65536], "schedule": "serial"},
-      {"name": "wire-one", "kind": "unidir", "mb": 8, "tensor": [1048576, 1048576]},
-      {"name": "wire-both", "kind": "bidir", "mb": 8, "tensor": [1048576, 1048576]},
-      {"name": "mlp-small", "kind": "mlp", "mb": 2, "shape": [8, 12, 32, 4, 8]},
-      {"name": "mlp-medium", "kind": "mlp", "mb": 8, "shape": [16, 32, 128, 8, 32]}
+      {
+        "name": "singleton",
+        "kind": "synth",
+        "mb": 1,
+        "tensor": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "name": "trace-2",
+        "kind": "synth",
+        "mb": 2,
+        "tensor": [
+          1024,
+          1024
+        ],
+        "compute": [
+          20,
+          20,
+          20,
+          20
+        ]
+      },
+      {
+        "name": "trace-4",
+        "kind": "synth",
+        "mb": 4,
+        "tensor": [
+          65536,
+          65536
+        ],
+        "compute": [
+          50,
+          50,
+          50,
+          50
+        ]
+      },
+      {
+        "name": "trace-8",
+        "kind": "synth",
+        "mb": 8,
+        "tensor": [
+          1048576,
+          1048576
+        ],
+        "compute": [
+          50,
+          50,
+          50,
+          50
+        ]
+      },
+      {
+        "name": "serial",
+        "kind": "synth",
+        "mb": 4,
+        "tensor": [
+          65536,
+          65536
+        ],
+        "schedule": "serial"
+      },
+      {
+        "name": "wire-one",
+        "kind": "unidir",
+        "mb": 8,
+        "tensor": [
+          1048576,
+          1048576
+        ]
+      },
+      {
+        "name": "wire-both",
+        "kind": "bidir",
+        "mb": 8,
+        "tensor": [
+          1048576,
+          1048576
+        ]
+      },
+      {
+        "name": "mlp-small",
+        "kind": "mlp",
+        "mb": 2,
+        "shape": [
+          8,
+          12,
+          32,
+          4,
+          8
+        ]
+      },
+      {
+        "name": "mlp-medium",
+        "kind": "mlp",
+        "mb": 8,
+        "shape": [
+          16,
+          32,
+          128,
+          8,
+          32
+        ]
+      }
+    ]
+  },
+  "synthetic": {
+    "repetitions": 6,
+    "warmup": 15,
+    "steps": 120,
+    "cases": [
+      {
+        "name": "size-1k",
+        "kind": "synth",
+        "mb": 8,
+        "tensor": [
+          1024,
+          1024
+        ],
+        "compute": [
+          50,
+          50,
+          50,
+          50
+        ],
+        "schedule": "1f1b"
+      },
+      {
+        "name": "size-4k",
+        "kind": "synth",
+        "mb": 8,
+        "tensor": [
+          4096,
+          4096
+        ],
+        "compute": [
+          50,
+          50,
+          50,
+          50
+        ],
+        "schedule": "1f1b"
+      },
+      {
+        "name": "size-16k",
+        "kind": "synth",
+        "mb": 8,
+        "tensor": [
+          16384,
+          16384
+        ],
+        "compute": [
+          50,
+          50,
+          50,
+          50
+        ],
+        "schedule": "1f1b"
+      },
+      {
+        "name": "size-64k",
+        "kind": "synth",
+        "mb": 8,
+        "tensor": [
+          65536,
+          65536
+        ],
+        "compute": [
+          50,
+          50,
+          50,
+          50
+        ],
+        "schedule": "1f1b"
+      },
+      {
+        "name": "size-256k",
+        "kind": "synth",
+        "mb": 8,
+        "tensor": [
+          262144,
+          262144
+        ],
+        "compute": [
+          50,
+          50,
+          50,
+          50
+        ],
+        "schedule": "1f1b"
+      },
+      {
+        "name": "size-1024k",
+        "kind": "synth",
+        "mb": 8,
+        "tensor": [
+          1048576,
+          1048576
+        ],
+        "compute": [
+          50,
+          50,
+          50,
+          50
+        ],
+        "schedule": "1f1b"
+      },
+      {
+        "name": "size-4096k",
+        "kind": "synth",
+        "mb": 8,
+        "tensor": [
+          4194304,
+          4194304
+        ],
+        "compute": [
+          50,
+          50,
+          50,
+          50
+        ],
+        "schedule": "1f1b"
+      },
+      {
+        "name": "compute-64k-0us",
+        "kind": "synth",
+        "mb": 8,
+        "tensor": [
+          65536,
+          65536
+        ],
+        "compute": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "schedule": "1f1b"
+      },
+      {
+        "name": "compute-64k-500us",
+        "kind": "synth",
+        "mb": 8,
+        "tensor": [
+          65536,
+          65536
+        ],
+        "compute": [
+          500,
+          500,
+          500,
+          500
+        ],
+        "schedule": "1f1b"
+      },
+      {
+        "name": "compute-1024k-0us",
+        "kind": "synth",
+        "mb": 8,
+        "tensor": [
+          1048576,
+          1048576
+        ],
+        "compute": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "schedule": "1f1b"
+      },
+      {
+        "name": "compute-1024k-500us",
+        "kind": "synth",
+        "mb": 8,
+        "tensor": [
+          1048576,
+          1048576
+        ],
+        "compute": [
+          500,
+          500,
+          500,
+          500
+        ],
+        "schedule": "1f1b"
+      },
+      {
+        "name": "mb-2",
+        "kind": "synth",
+        "mb": 2,
+        "tensor": [
+          1048576,
+          1048576
+        ],
+        "compute": [
+          50,
+          50,
+          50,
+          50
+        ],
+        "schedule": "1f1b"
+      },
+      {
+        "name": "mb-4",
+        "kind": "synth",
+        "mb": 4,
+        "tensor": [
+          1048576,
+          1048576
+        ],
+        "compute": [
+          50,
+          50,
+          50,
+          50
+        ],
+        "schedule": "1f1b"
+      },
+      {
+        "name": "mb-16",
+        "kind": "synth",
+        "mb": 16,
+        "tensor": [
+          1048576,
+          1048576
+        ],
+        "compute": [
+          50,
+          50,
+          50,
+          50
+        ],
+        "schedule": "1f1b"
+      },
+      {
+        "name": "mb-32",
+        "kind": "synth",
+        "mb": 32,
+        "tensor": [
+          1048576,
+          1048576
+        ],
+        "compute": [
+          50,
+          50,
+          50,
+          50
+        ],
+        "schedule": "1f1b"
+      },
+      {
+        "name": "serial-1024k",
+        "kind": "synth",
+        "mb": 8,
+        "tensor": [
+          1048576,
+          1048576
+        ],
+        "compute": [
+          50,
+          50,
+          50,
+          50
+        ],
+        "schedule": "serial"
+      },
+      {
+        "name": "stage-a-heavy",
+        "kind": "synth",
+        "mb": 8,
+        "tensor": [
+          1048576,
+          1048576
+        ],
+        "compute": [
+          300,
+          150,
+          25,
+          25
+        ],
+        "schedule": "1f1b"
+      },
+      {
+        "name": "stage-b-heavy",
+        "kind": "synth",
+        "mb": 8,
+        "tensor": [
+          1048576,
+          1048576
+        ],
+        "compute": [
+          25,
+          25,
+          150,
+          300
+        ],
+        "schedule": "1f1b"
+      },
+      {
+        "name": "activation-heavy",
+        "kind": "synth",
+        "mb": 8,
+        "tensor": [
+          1048576,
+          65536
+        ],
+        "compute": [
+          50,
+          50,
+          50,
+          50
+        ],
+        "schedule": "1f1b"
+      },
+      {
+        "name": "gradient-heavy",
+        "kind": "synth",
+        "mb": 8,
+        "tensor": [
+          65536,
+          1048576
+        ],
+        "compute": [
+          50,
+          50,
+          50,
+          50
+        ],
+        "schedule": "1f1b"
+      }
+    ]
+  },
+  "mlp": {
+    "repetitions": 6,
+    "warmup": 15,
+    "steps": 120,
+    "cases": [
+      {
+        "name": "mlp-1k",
+        "kind": "mlp",
+        "mb": 8,
+        "shape": [
+          8,
+          12,
+          32,
+          4,
+          8
+        ],
+        "schedule": "1f1b"
+      },
+      {
+        "name": "mlp-16k-mb2",
+        "kind": "mlp",
+        "mb": 2,
+        "shape": [
+          16,
+          32,
+          128,
+          8,
+          32
+        ],
+        "schedule": "1f1b"
+      },
+      {
+        "name": "mlp-16k",
+        "kind": "mlp",
+        "mb": 8,
+        "shape": [
+          16,
+          32,
+          128,
+          8,
+          32
+        ],
+        "schedule": "1f1b"
+      },
+      {
+        "name": "mlp-16k-mb16",
+        "kind": "mlp",
+        "mb": 16,
+        "shape": [
+          16,
+          32,
+          128,
+          8,
+          32
+        ],
+        "schedule": "1f1b"
+      },
+      {
+        "name": "mlp-16k-serial",
+        "kind": "mlp",
+        "mb": 8,
+        "shape": [
+          16,
+          32,
+          128,
+          8,
+          32
+        ],
+        "schedule": "serial"
+      },
+      {
+        "name": "mlp-64k",
+        "kind": "mlp",
+        "mb": 8,
+        "shape": [
+          8,
+          16,
+          256,
+          8,
+          64
+        ],
+        "schedule": "1f1b"
+      },
+      {
+        "name": "mlp-256k",
+        "kind": "mlp",
+        "mb": 8,
+        "shape": [
+          16,
+          32,
+          512,
+          16,
+          128
+        ],
+        "schedule": "1f1b"
+      }
+    ]
+  },
+  "controls": {
+    "repetitions": 6,
+    "warmup": 15,
+    "steps": 120,
+    "cases": [
+      {
+        "name": "wire-64k-one",
+        "kind": "unidir",
+        "mb": 8,
+        "tensor": [
+          65536,
+          65536
+        ],
+        "compute": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "schedule": "1f1b"
+      },
+      {
+        "name": "wire-64k-both",
+        "kind": "bidir",
+        "mb": 8,
+        "tensor": [
+          65536,
+          65536
+        ],
+        "compute": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "schedule": "1f1b"
+      },
+      {
+        "name": "wire-1024k-one",
+        "kind": "unidir",
+        "mb": 8,
+        "tensor": [
+          1048576,
+          1048576
+        ],
+        "compute": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "schedule": "1f1b"
+      },
+      {
+        "name": "wire-1024k-both",
+        "kind": "bidir",
+        "mb": 8,
+        "tensor": [
+          1048576,
+          1048576
+        ],
+        "compute": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "schedule": "1f1b"
+      }
     ]
   }
 }
