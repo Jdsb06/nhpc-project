@@ -9,6 +9,8 @@ export LC_ALL=C
 export TMPDIR="$ROOT/pipeline/tmp/$PBS_JOBID" TMP="$ROOT/pipeline/tmp/$PBS_JOBID"
 export TEMP="$TMPDIR" UCX_POSIX_DIR="$TMPDIR"
 mkdir -p "$run" "$TMPDIR"
+cd "$run"
+ulimit -c 0
 exec > "$run/job.log" 2>&1
 trap 'rc=$?; printf "%s\n" "$rc" > "$run/job-exit"; exit "$rc"' EXIT
 source "$source_dir/scripts/env.sh"

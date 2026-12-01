@@ -432,6 +432,9 @@ def audit(run, output, pilot=None):
     provenance = json.loads((run / "provenance.json").read_text())
     hashes = {Path(path).name: digest for digest, path in
               (line.split() for line in (run / "binary.sha256").read_text().splitlines())}
+    stack_files = ("compiler.txt", "mpichversion.txt", "ucx-version.txt", "lci-library.sha256")
+    stack_hashes = {name: hashlib.sha256((run / name).read_bytes()).hexdigest()
+                    for name in stack_files}
     if phase not in PILOTS:
         pilot_mode = "background-pilot" if phase == "background" else "pilot"
         check(pilot is not None and pilot["status"] == "pass" and pilot["mode"] == pilot_mode and
@@ -439,6 +442,8 @@ def audit(run, output, pilot=None):
               "missing audited pilot on the same nodes")
         check(all(hashes[key] == pilot["binary_sha256"][key] for key in ("pipeline_lci", "pipeline_mpi")),
               "campaign backend binaries differ from the audited pilot")
+        check(stack_hashes == pilot["stack_metadata_sha256"],
+              "campaign software environment differs from the audited pilot")
     old_device = os.environ.get("UCX_NET_DEVICES")
     try:
         launches = []
@@ -483,6 +488,7 @@ def audit(run, output, pilot=None):
               "launches": len(launches), "cases": len(launches) // (expected[-1]["block"] * 4),
               "steps": sum(item["steps"] for item in launches), "world_size": 2,
               "repetitions": expected[-1]["block"], "binary_sha256": hashes,
+              "stack_metadata_sha256": stack_hashes,
               "manifest_sha256": hashlib.sha256(manifest).hexdigest(),
               "raw_checksum_list_sha256": hashlib.sha256(checksums.encode()).hexdigest(), "placement": fixation,
               "mlp_max_abs_error": dict(maxima), **provenance}

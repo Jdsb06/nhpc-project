@@ -123,8 +123,8 @@ def validate_log(directory, trial, hosts, pilot):
         if trial["library"] == "mpi":
             logs = glob.glob(join(directory, "ucx.*.log"))
             device = os.environ["UCX_NET_DEVICES"]
-            if len(logs) < 2 or not all(re.search(r"(rc_verbs|rc_mlx5)/" + re.escape(device),
-                                                  read(path)) for path in logs):
+            transport = r"inter-node[^\n]*?(rc_verbs|rc_mlx5)/" + re.escape(device)
+            if len(logs) < 2 or not all(re.search(transport, read(path)) for path in logs):
                 raise ValueError("UCX RC transport missing for one or both nodes")
         else:
             marker = "Select the best device " + os.environ["UCX_NET_DEVICES"] + "."

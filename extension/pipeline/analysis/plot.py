@@ -32,8 +32,9 @@ def read_audit(directory):
 
 
 def save(fig, output, name):
-    for suffix in ("png", "pdf"):
-        fig.savefig(output / (name + "." + suffix), bbox_inches="tight", facecolor="white")
+    fig.savefig(output / (name + ".png"), bbox_inches="tight", facecolor="white")
+    fig.savefig(output / (name + ".pdf"), bbox_inches="tight", facecolor="white",
+                metadata={"CreationDate": None, "ModDate": None})
     plt.close(fig)
 
 
@@ -74,7 +75,7 @@ def architecture(output):
                                     ec="#bacbd0", fc="#edf6f4", linewidth=1.2))
         ax.text(x + 1.43, 2.98, title, ha="center", weight="bold")
         ax.text(x + 1.43, 2.55, model, ha="center", fontsize=8.4)
-        ax.text(x + 1.43, 1.84, "Stage thread + pinned progress thread", ha="center", fontsize=7.8)
+        ax.text(x + 1.43, 1.84, "Pinned stage and progress threads", ha="center", fontsize=7.8)
     ax.annotate("forward activations", xy=(6.73, 2.53), xytext=(3.34, 2.53), ha="left",
                 va="center", color="#007766", arrowprops=dict(arrowstyle="->", color="#007766"))
     ax.annotate("activation gradients", xy=(3.27, 1.89), xytext=(6.64, 1.89), ha="right",

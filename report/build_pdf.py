@@ -74,13 +74,13 @@ def inline(element):
     return value
 
 
-def header_footer(canvas, doc):
+def header_footer(canvas, doc, running_title):
     width, height = A4
     canvas.saveState()
     canvas.setFillColor(MUTED)
     canvas.setFont("Lato", 8)
     if doc.page > 1:
-        canvas.drawString(MARGIN, height - 34, "Singh | Small-message latency on InfiniBand")
+        canvas.drawString(MARGIN, height - 34, f"Singh | {running_title}")
     canvas.drawCentredString(width / 2, 29, str(doc.page))
     canvas.restoreState()
 
@@ -105,7 +105,7 @@ def table(element, look):
 
 def build(source, output, fonts):
     look = styles(fonts)
-    html = markdown.markdown(source.read_text(), extensions=["tables", "fenced_code"], output_format="xhtml")
+    html = markdown.markdown(source.read_text(), extensions=["markdown.extensions.tables", "markdown.extensions.fenced_code"], output_format="xhtml")
     root = ET.fromstring("<report>" + html + "</report>")
     title = root.find("h1").text
     has_front_matter = len(root) >= 3 and [block.tag for block in root[:3]] == ["h1", "p", "p"]
@@ -119,16 +119,20 @@ def build(source, output, fonts):
             image.hAlign = "CENTER"
             story.append(KeepTogether([image, Paragraph(escape(figure.attrib["alt"]), look["caption"])]))
         elif element.tag == "p":
+            if position + 1 < len(root) and root[position + 1].tag == "table":
+                continue
             style = "p"
             if has_front_matter and position in (1, 2):
                 style = "subtitle" if position == 1 else "author"
-            elif position + 1 < len(root) and root[position + 1].tag == "table":
-                style = "table_caption"
             story.append(Paragraph(inline(element), look[style]))
         elif element.tag in ("h1", "h2", "h3"):
             story.append(Paragraph(inline(element), look[element.tag]))
         elif element.tag == "table":
-            story.append(KeepTogether([table(element, look)]))
+            table_block = [table(element, look)]
+            if position and root[position - 1].tag == "p":
+                caption = Paragraph(inline(root[position - 1]), look["table_caption"])
+                table_block.insert(0, caption)
+            story.append(KeepTogether(table_block))
         elif element.tag == "pre":
             code = Preformatted("".join(element.itertext()).rstrip(), look["code"], maxLineLength=94)
             story.append(KeepTogether([code]))
@@ -140,9 +144,13 @@ def build(source, output, fonts):
             raise ValueError(f"unsupported Markdown block {element.tag}")
     doc = SimpleDocTemplate(
         str(output), pagesize=A4, leftMargin=MARGIN, rightMargin=MARGIN, topMargin=55,
-        bottomMargin=53, title=title, author="Jashandeep Singh",
+        bottomMargin=53, title=title, author="Jashandeep Singh", invariant=1,
     )
-    doc.build(story, onFirstPage=header_footer, onLaterPages=header_footer)
+    running_title = "Communication resource isolation on InfiniBand"
+    if title.startswith("Small-Message Latency"):
+        running_title = "Small-message latency on InfiniBand"
+    decorate = partial(header_footer, running_title=running_title)
+    doc.build(story, onFirstPage=decorate, onLaterPages=decorate)
 
 
 if __name__ == "__main__":

@@ -60,7 +60,7 @@ python3 extension/pipeline/analysis/summarize.py "$base/raw/$job" "$base/process
   --pilot "$base/processed/$bg_pilot/audit.json"
 ```
 
-Read the job-specific `job.log` and `job-exit` on the shared filesystem for build, launch, or verification failures. Each rank has an auditable timing record, and failed attempts stay in their own PBS directories. After a new audit, regenerate figures and the report:
+Read the job-specific `job.log` and `job-exit` on the shared filesystem for build, launch, or verification failures. Each rank has an auditable timing record, and failed attempts stay in their own PBS directories. After a new audit, regenerate figures and the report. The PDF builder requires Markdown, ReportLab, and the Lato font family.
 
 ```bash
 python3 extension/pipeline/analysis/plot.py "$base" "$base/plots"
