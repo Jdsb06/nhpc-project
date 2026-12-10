@@ -1,6 +1,6 @@
 # Communication resource isolation on InfiniBand
 
-**Jashandeep Singh · IMT2024022 · Networking in High Performance Computing**
+**Jashandeep Singh · IMT2024022 · Network-based Computing for HPC and AI**
 
 ## Reproduction and mixed-message traffic
 

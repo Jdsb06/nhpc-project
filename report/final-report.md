@@ -2,7 +2,7 @@
 
 **From Small-Message Latency to Pipeline-Parallel Training with LCI and MPI**
 
-Jashandeep Singh · IMT2024022 · Networking in High Performance Computing · December 2026
+Jashandeep Singh · IMT2024022 · Network-based Computing for HPC and AI · December 2026
 
 ## Abstract
 
@@ -14,7 +14,7 @@ Latency-sensitive and bulk messages can compete for communication resources with
 
 Multithreaded communication runtimes may exchange small control messages while transferring large application buffers. These operations can share software progress paths and network interface resources. A high aggregate transfer rate can therefore coexist with substantial delays for individual control messages. Characterizing this interference requires measuring both the distribution of probe RTTs and the bulk traffic delivered during the same interval.
 
-This NHPC course project extends a reproduction of the SC 2025 evaluation by Yan and Snir. It compares LCI and MPICH under shared and dedicated resource configurations, varies the number of bulk workers, and measures median and tail RTT alongside delivered payload throughput. The primary question is whether resource separation lowers RTT under load while maintaining bulk throughput. Secondary questions concern the relative performance of the libraries, the effect of idle workers, and the evidence for contention along the shared communication path. [\[1\]](https://doi.org/10.1145/3712285.3759881)
+This project extends a reproduction of the SC 2025 evaluation by Yan and Snir. It compares LCI and MPICH under shared and dedicated resource configurations, varies the number of bulk workers, and measures median and tail RTT alongside delivered payload throughput. The primary question is whether resource separation lowers RTT under load while maintaining bulk throughput. Secondary questions concern the relative performance of the libraries, the effect of idle workers, and the evidence for contention along the shared communication path. [\[1\]](https://doi.org/10.1145/3712285.3759881)
 
 The application study asks whether reducing communication delay reduces pipeline stage stalls and changes complete training-step time. It separates the effect of pipeline scheduling, the use of both communication directions, and the assignment of logical communication resources. The tests include a configurable synthetic workload and a small two-stage CPU neural network.
 

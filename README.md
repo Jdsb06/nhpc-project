@@ -2,7 +2,7 @@
 
 **From tail latency to pipeline-parallel training**
 
-This NHPC project compares the Lightweight Communication Interface (LCI) over verbs with MPICH over UCX on a two-node QDR InfiniBand cluster. It adapts the SC 2025 LCI benchmarks, measures how bulk transfers affect small-message latency, and tests when dedicated communication resources speed up a two-stage training pipeline.
+This project for **Network-based Computing for HPC and AI** compares the Lightweight Communication Interface (LCI) over verbs with MPICH over UCX on a two-node QDR InfiniBand cluster. It adapts the SC 2025 LCI benchmarks, measures how bulk transfers affect small-message latency, and tests when dedicated communication resources speed up a two-stage training pipeline.
 
 [Short paper (PDF)](report/submission/IMT2024022_NHPC_short_paper.pdf) · [Full research report (PDF)](report/final-report.pdf) · [Project summary](presentation/final-summary.md)
 

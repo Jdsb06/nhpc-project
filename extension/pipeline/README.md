@@ -1,6 +1,6 @@
 # Two-stage training pipeline
 
-This NHPC course experiment measures what changes when forward activations and backward gradients share or use separate logical communication resources. It includes a synthetic pipeline with configurable compute and a CPU MLP trained with actual forward and backward operations. The [experiment methodology](../../docs/pipeline-methodology.md) specifies the timing, validation, and statistical units. The [project report](../../report/final-report.md) connects the application results to the SC 2025 reproduction and the mixed-message experiment.
+This experiment for Network-based Computing for HPC and AI measures what changes when forward activations and backward gradients share or use separate logical communication resources. It includes a synthetic pipeline with configurable compute and a CPU MLP trained with actual forward and backward operations. The [experiment methodology](../../docs/pipeline-methodology.md) specifies the timing, validation, and statistical units. The [project report](../../report/final-report.md) connects the application results to the SC 2025 reproduction and the mixed-message experiment.
 
 ## Build and validate locally
 
