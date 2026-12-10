@@ -5,6 +5,10 @@ __pycache__/
 *.tar.gz
 .venv/
 
+# Local recording materials
+/presentation/five-minute-recording.md
+/presentation/NHPC_recording_visuals.pdf
+
 # Mixed-traffic campaign work files
 /extension/build/
 /extension/results/raw/

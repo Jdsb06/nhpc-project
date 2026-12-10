@@ -1,0 +1,120 @@
+\documentclass[conference,letterpaper]{IEEEtran}
+\usepackage{times,microtype,booktabs}
+\usepackage{tikz,pgfplots}
+\usepackage[hidelinks]{hyperref}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{lcicolor}{HTML}{076F61}
+\definecolor{mpicolor}{HTML}{9C4124}
+
+\title{Communication Resource Isolation on InfiniBand:\\
+From Tail Latency to Pipeline-Parallel Training}
+\author{\IEEEauthorblockN{Jashandeep Singh (IMT2024022)}
+\IEEEauthorblockA{Networking in High Performance Computing\\
+International Institute of Information Technology Bangalore, India}}
+\hypersetup{pdftitle={Communication Resource Isolation on InfiniBand: From Tail Latency to Pipeline-Parallel Training},pdfauthor={Jashandeep Singh}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We adapt the SC 2025 Lightweight Communication Interface (LCI) benchmarks and compare LCI over verbs with MPICH over UCX on two InfiniBand nodes. With shared resources, an eight-worker bulk workload yields a 64-byte probe p99 round-trip time of 2,129~$\mu$s for LCI and 6,907~$\mu$s for MPI. Dedicated logical resources reduce these to 22.2 and 19.8~$\mu$s, respectively, at comparable bulk throughput near 31.6~Gb/s. In a synthetic two-stage pipeline, dedicated LCI improves step rate by 1.32$\times$ at 1~MiB and 1.63$\times$ at 4~MiB. MPI changes by less than 0.1\% in those cases. For a CPU multilayer perceptron at 16~KiB, changing the training schedule produces the larger gain.
+\end{abstract}
+
+\section{Introduction}
+Yan and Snir introduce LCI for asynchronous, multithreaded communication and evaluate message rate and bandwidth across communication libraries~\cite{lci}. We adapt their Figs.~3--5 to a QDR InfiniBand cluster, then extend the comparison to two situations: small probes competing with bulk traffic and pipeline stages exchanging tensors. The first asks how a shared network path affects tail latency. The second asks whether shorter communication delays lead to faster training.
+
+We compare shared and dedicated LCI devices and MPICH virtual communication interfaces (VCIs)~\cite{vci}, using the same physical port. Serialized training, direction-only exchanges, and injected bulk traffic help isolate scheduling and contention effects. The \href{https://github.com/Jdsb06/nhpc-project}{project repository} contains code, configurations, and audits.
+
+\section{Design}
+\textbf{Mixed traffic.} One rank per node runs the probe exchange. Workers on rank~1 send bulk messages in the same direction as probe replies. We vary probe size, bulk size, and worker count, with zero-worker and idle-worker controls. A local monotonic clock measures each round trip. Payload and completion checks verify probe replies and check that bulk traffic overlaps the measurement window.
+
+\textbf{Training pipeline.} Stage A sends activations and stage B returns gradients (Fig.~\ref{fig:pipeline}). After warmup, stage A alternates the next forward action with a prior backward action in a one-forward, one-backward (1F1B) schedule~\cite{pipeline}. A pinned progress thread polls asynchronous requests while the stage thread computes. The pipeline preposts receives where possible and bounds each stream to one outstanding local request. The synthetic variant controls tensor size and compute delay. The real variant trains an FP32 CPU multilayer perceptron (MLP) with deterministic data and synchronous updates. A full-batch FP64 reference validates outputs and accumulated gradients.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[font=\footnotesize,>=Stealth]
+\node[draw,minimum width=16mm,minimum height=9mm,align=center] (a) {Stage A};
+\node[draw,minimum width=16mm,minimum height=9mm,align=center,right=30mm of a] (b) {Stage B};
+\draw[->,thick,lcicolor] ([yshift=2mm]a.east) -- node[above,black] {activations} ([yshift=2mm]b.west);
+\draw[<-,thick,mpicolor] ([yshift=-2mm]a.east) -- node[below,black] {gradients} ([yshift=-2mm]b.west);
+\end{tikzpicture}
+\caption{Pipeline streams travel in opposite directions and use one logical resource or separate resources on the same port.}
+\label{fig:pipeline}
+\end{figure}
+
+\textbf{Resource mapping.} LCI uses a single device or distinct device IDs. An initial MPICH pilot using reserved stream VCIs stalled during UCX initialization. We switched to communicator-based assignment and verified the VCI from live receive request-pool IDs. The shared path uses VCI~0, and the dedicated path uses VCIs~1 and~2 for the activation and gradient streams. Both layouts use the same schedule, buffers, and core assignments.
+
+\section{Experimental Method}
+The reproduction spans 78 conditions and 468 measured launches on compute01 and compute05. The extensions run on compute01 and compute02 with one QDR InfiniBand port per node (40~Gb/s signaling, 32~Gb/s after line coding), LCI over verbs, and MPICH~4.3.0 over UCX~1.17.0. The mixed-traffic study logs 6.84 million round trips across 114 conditions. We compute p99 within each launch and average across six launches. The pipeline uses NIC-local cores and six randomized blocks per condition, with 15 warmup and 120 measured steps per launch. Six audited jobs cover 976 launches and 109,824 measured steps including pilots. Step time includes the end barrier and any parameter update. Rank-local clocks measure how long each stage waits for the receive needed by its next action. We compare durations within each matched block.
+
+\begin{figure*}[!t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=.92\textwidth,height=1.80in,
+    only marks,mark size=3pt,
+    ymin=0.86,ymax=2.1,axis x line*=bottom,axis y line*=left,
+    ylabel={Paired speedup ($\times$)},
+    ytick={1,1.3,1.6,1.9},
+    xmin=0.55,xmax=4.45,xtick={1,2,3,4},
+    xticklabels={{Synthetic 1 MiB},{Synthetic 4 MiB},{CPU MLP 16 KiB},{Activation-direction bulk}},
+    tick label style={font=\footnotesize},
+    label style={font=\footnotesize},
+    legend style={at={(.02,.96)},anchor=north west,draw=none,fill=white,font=\footnotesize,legend columns=2},
+    point meta=y,
+    nodes near coords={\pgfmathprintnumber[fixed,fixed zerofill,precision=2]{\pgfplotspointmeta}},
+    every node near coord/.append style={font=\scriptsize,anchor=west,xshift=2pt,yshift=4pt},
+]
+\draw[densely dashed,gray] (axis cs:.55,1) -- (axis cs:4.45,1);
+\addplot[lcicolor,mark=*] coordinates {(.89,1.32331) (1.89,1.62650) (2.89,1.26658) (3.89,1.33184)};
+\addplot[mpicolor,mark=square*] coordinates {(1.11,1.00057) (2.11,.99972) (3.11,1.23894) (4.11,1.94459)};
+\legend{LCI,MPI}
+\end{axis}
+\end{tikzpicture}
+\caption{Baseline duration divided by intervention duration across four workloads. The synthetic cases dedicate the activation and gradient resources. The CPU MLP replaces serial execution with 1F1B while keeping resources shared. The bulk control isolates the third stream while keeping the pipeline layout shared.}
+\label{fig:results}
+\end{figure*}
+
+\section{Results}
+\textbf{Reproduction.} At ten threads, shared LCI and MPI reached 0.679 and 0.143 million messages/s, respectively, and 2.36 and 1.98 million with dedication. Dedicated 1~MiB bandwidth was 3.74 and 3.59~GB/s. Dedicated MPI fell from 2.42 million messages/s at 16 threads to 26,800 at 20 in all six runs. At 20 threads, all cores were occupied and MPICH provisioned 400 UCX endpoint entries per peer, up from 256. The larger endpoint footprint may have slowed request progress at full occupancy. One slow worker can hold up final synchronization and lower the reported rate. The sweep changed occupancy and VCI count together, leaving the cause unresolved.
+
+\newpage
+\textbf{Mixed traffic.} Dedicated resources lowered p95 and p99 RTT in all 48 matched active-bulk comparisons. For a 64-byte probe and eight 1~MiB workers, shared MPI's p99 was 3.24 times that of shared LCI. With dedication, the p99s were 19.81 and 22.21~$\mu$s, respectively (Table~\ref{tab:probe}). Under shared LCI, probe times clustered near multiples of the estimated 265~$\mu$s bulk serialization interval, consistent with bulk traffic delaying probe replies. The queue location remains unresolved.
+
+\begin{table}[!t]
+\caption{64-byte probe with eight 1~MiB bulk workers.}
+\label{tab:probe}
+\centering
+\footnotesize
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{2}{c}{Probe p99 ($\mu$s)} & \multicolumn{2}{c}{Bulk (Gb/s)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Library & Shared & Dedicated & Shared & Dedicated \\
+\midrule
+LCI & 2129.28 & 22.21 & 31.689 & 31.711 \\
+MPI & 6907.40 & 19.81 & 31.540 & 31.532 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Synthetic pipeline.} At 1~MiB with eight microbatches and 50~$\mu$s of compute per action, dedicated LCI reduced the step from 4.491 to 3.394~ms and shortened waits on stages A and B by 1.097 and 0.930~ms. MPI changed from 3.291 to 3.289~ms. At 4~MiB the LCI gain reached 1.63$\times$ (Fig.~\ref{fig:results}). With 500~$\mu$s of compute per action at 1~MiB, the layout effect was below 0.05\% for both libraries. In the 1~MiB direction-only test, both shared libraries sustained about 30~Gb/s per direction.
+
+\textbf{Real training.} For eight microbatches at a 16~KiB boundary, all layouts delivered 79.5--79.9 thousand samples/s. 1F1B sped up the shared-layout MLP by 1.27$\times$ for LCI and 1.24$\times$ for MPI versus serial execution. Resource isolation changed this case by less than 0.1\%. Matched configurations produced identical loss sequences. Stage A spent about 3.17~ms per step on forward and backward computation, compared with 0.59~ms on stage B. Stage B waited about 2.05~ms per step for activations. This imbalance helps explain why small communication gains rarely changed the end-to-end step. The pilot's maximum absolute output difference versus FP64 was $1.18\times10^{-7}$.
+
+\newpage
+\textbf{Background control.} With eight 1~MiB transfers injected in the activation direction, isolating that stream sped up synthetic training completion by 1.33$\times$ for LCI and 1.94$\times$ for MPI. The pipeline stages kept their own shared layout for this comparison. Including the bulk drain reduced the benefit to approximately 1\% and 5\%. Isolating bulk in the gradient direction also improved training completion, by 1.20$\times$ for LCI and 1.85$\times$ for MPI. A CPU-only worker changed the training interval by at most 0.25\% relative to idle.
+
+\section{Conclusion}
+Resource isolation lowered probe p99 at comparable bulk throughput. End-to-end gains were strongest for the large-tensor synthetic LCI pipeline and synthetic training with injected bulk. For the real CPU MLP, scheduling made the bigger difference. The pipeline results cover one node pair, one stack, and a small CPU model. Identifying the queue and confirming wire-level overlap would require transport instrumentation. Testing larger models and faster fabrics would show how these results change with computation and link speed.
+
+\section*{Acknowledgment}
+OpenAI Codex assisted with implementation, experiment automation, analysis, and editing. Numerical results come from recorded benchmark runs.
+
+\begin{thebibliography}{3}
+\bibitem{lci} J. Yan and M. Snir, \emph{LCI: A Lightweight Communication Interface for Efficient Asynchronous Multithreaded Communication}, SC, 2025. \href{https://doi.org/10.1145/3712285.3759881}{doi:10.1145/3712285.3759881}.
+\bibitem{vci} R. Zambre, A. Chandramowlishwaran, and P. Balaji, \emph{How I Learned to Stop Worrying About User-Visible Endpoints and Love MPI}, ICS, 2020. \href{https://arxiv.org/abs/2005.00263}{arXiv:2005.00263}.
+\bibitem{pipeline} D. Narayanan \emph{et al.}, \emph{Efficient Large-Scale Language Model Training on GPU Clusters Using Megatron-LM}, SC, 2021. \href{https://arxiv.org/abs/2104.04473}{arXiv:2104.04473}.
+\end{thebibliography}
+\end{document}
